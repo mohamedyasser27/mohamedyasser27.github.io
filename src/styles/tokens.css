@@ -9,16 +9,21 @@
 */
 
 :root {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+  /*
+    --font-sans and --font-mono are defined by Astro's Fonts API (astro.config.mjs),
+    including metric-matched fallbacks to avoid layout shift.
+  */
 
   --text-display: clamp(2.5rem, 6vw, 3.5rem);
   --text-h1: clamp(1.75rem, 3.5vw, 2.25rem);
-  --text-h2: 1.375rem;
   --text-title: 1.0625rem;
   --text-body: 1rem;
   --text-meta: 0.8125rem;
   --text-label: 0.75rem;
+
+  --tracking-display: -0.035em;
+  --tracking-title: -0.025em;
+  --tracking-label: 0.14em;
 
   --leading-tight: 1.15;
   --leading-snug: 1.4;
@@ -33,11 +38,17 @@
   --s-12: 3rem;
   --s-16: 4rem;
   --s-24: 6rem;
-  --s-32: 8rem;
 
   --measure: 68ch;
   --page-max: 1140px;
   --radius: 3px;
+
+  /* Small fixed sizes: stack logos, theme dot, rule marks (list dash, nav rule). */
+  --icon-size: 1.125rem;
+  --dot-size: 9px;
+  --rule-dash: 12px;
+  --rule-nav: 28px;
+  --rule-nav-active: 52px;
 
   /* Minimum hit area for links and buttons (WCAG 2.5.8); larger on touch. */
   --target-min: 1.5rem;
@@ -61,6 +72,9 @@
   --text-muted: #6c6c72;
   --accent: #9c3d17;
   --selection: #f0dbd0;
+  /* The sidebar name's shimmer: edge → middle → edge. */
+  --shine-edge: var(--text);
+  --shine-mid: var(--text-muted);
 }
 
 [data-theme="dark"] {
@@ -72,4 +86,6 @@
   --text-muted: #97979e;
   --accent: #ef8a5f;
   --selection: #3a2419;
+  --shine-edge: #ffffff;
+  --shine-mid: #f99999;
 }

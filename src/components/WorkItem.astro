@@ -18,7 +18,7 @@ const { title, summary, period, figure, stack } = entry.data;
   <p class="meta row-meta">{String(index + 1).padStart(2, "0")}</p>
   <div>
     <h3 class="row-title">
-      <a href={routes.work(entry.id)} class="work-link">
+      <a href={routes.work(entry.id)} class="work-link" data-astro-prefetch>
         {title}
       </a>
     </h3>

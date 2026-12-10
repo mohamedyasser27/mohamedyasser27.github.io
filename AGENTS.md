@@ -27,6 +27,10 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - Theme: the inline head script sets `data-theme` and adds `.js` to `<html>`; JS-only
   controls are hidden until `.js` is present.
 - Integrations: `@astrojs/sitemap` and the local `src/integrations/build-guards.ts`.
+- Fonts: Astro Fonts API (`fonts` in `astro.config.mjs`, local provider reading the
+  latin woff2 from the `@fontsource-variable/*` packages) defines `--font-sans` and
+  `--font-mono`; `<Font>` in `Layout.astro` emits them and preloads Inter.
+- Prefetch is opt-in (`data-astro-prefetch`, hover strategy); the work list uses it.
 
 ## Where things live
 

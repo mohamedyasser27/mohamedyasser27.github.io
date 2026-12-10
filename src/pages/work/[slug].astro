@@ -39,7 +39,7 @@ const base = Astro.site ?? new URL(Astro.url.origin);
   <article class="article">
     <header class="head">
       <WorkMeta period={period} figure={figure} />
-      <h1 class="title">{title}</h1>
+      <h1 class="page-title title">{title}</h1>
       <p class="summary">{summary}</p>
       <TagList items={stack} class="tag-list" />
     </header>
@@ -79,10 +79,6 @@ const base = Astro.site ?? new URL(Astro.url.origin);
 
   .title {
     margin-top: var(--s-3);
-    font-size: var(--text-h1);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: var(--leading-tight);
   }
 
   .summary {

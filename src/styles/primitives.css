@@ -3,9 +3,17 @@
 .label {
   font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--text-muted);
+}
+
+/* The <h1> of a sub page (case study, 404). */
+.page-title {
+  font-size: var(--text-h1);
+  font-weight: 700;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-tight);
 }
 
 .meta {
@@ -70,7 +78,7 @@
   position: absolute;
   left: 0;
   top: 0.7em;
-  width: 12px;
+  width: var(--rule-dash);
   height: 1px;
   background: var(--line);
 }
@@ -128,7 +136,7 @@
   margin-bottom: var(--s-4);
   font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--text-muted);
 }

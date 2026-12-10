@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import "../styles/global.css";
 import { pageHead, pageMeta, serializeJsonLd, type JsonLdRecord } from "../lib/seo";
 import { site } from "../data/site";
@@ -41,6 +42,8 @@ const head = pageHead(
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-mono" />
     <title>{head.title}</title>
     <meta name="description" content={head.description} />
     {head.canonical && <link rel="canonical" href={head.canonical} />}
@@ -49,6 +52,7 @@ const head = pageHead(
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="color-scheme" content="light dark" />
+    {/* Meta tags can't read CSS variables: these mirror --bg in tokens.css. */}
     <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f0f11" media="(prefers-color-scheme: dark)" />
 

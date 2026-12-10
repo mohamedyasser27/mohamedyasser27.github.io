@@ -1,75 +1,105 @@
 # Design rules
 
 The point of this file is that you shouldn't have to make visual decisions while
-building. Everything is already decided. If a value isn't in `src/styles/global.css`,
-it doesn't go in a component.
+building. Everything is already decided. Colours, type sizes, tracking, spacing, motion
+and small fixed sizes live as tokens in `src/styles/tokens.css`; if one isn't there, it
+doesn't go in a component. The only raw values allowed in components are 1px hairlines
+and one-off layout measurements (a column width, a `ch` cap, a grid minimum, a
+breakpoint).
 
 ## Structure
 
 Two columns above 1024px, 44/56 split, `1140px` max width. The left column is sticky and
-full height: name, role, tagline, section nav, socials, theme toggle. The right column
-scrolls: About, Experience, Selected work, Stack. Below 1024px it collapses to one
-column and the sidebar scrolls away normally.
+full height: name, role, tagline, section nav, socials, theme toggle. On short screens
+(under 800px tall) it tightens its spacing and scrolls internally rather than clipping.
+The right column scrolls: About, Experience, Selected work, Stack.
 
-Case studies get their own page at `/work/<slug>`, driven by markdown in
-`src/content/work/`. The home page only lists them. This matters because every work
-repo is private, so the site itself has to carry the evidence — there's nothing to link
-out to.
+Below 1024px it collapses to one column and the sidebar scrolls away normally. The
+section nav is hidden there, since in-page links only help while they stay in view.
+
+Case studies get their own page at `/work/<slug>/`, driven by markdown in
+`src/content/work/`, and end with previous/next links. The home page only lists them.
+This matters because every work repo is private, so the site itself has to carry the
+evidence — there's nothing to link out to.
+
+Breakpoints are 640px (rows gain a meta column), 1024px (two columns) and an 800px
+max-height for the sticky sidebar. They're listed at the top of `tokens.css`.
 
 ## Type
 
-One typeface for everything: **Inter Variable**. **JetBrains Mono** is used only for
-metadata — dates, counts, section labels, stack names. Both are self-hosted through
-Fontsource, so there's no third-party request and no layout shift.
+One typeface for everything: **Inter**. **JetBrains Mono** is used only for metadata —
+dates, counts, stack names. Both are self-hosted (latin subset) through Astro's Fonts API
+from the Fontsource packages, with metric-matched fallbacks, so there's no third-party
+request and minimal layout shift. Inter is preloaded.
 
-Six sizes exist and that's all: display, h1, h2, title, body, meta, label. Body text is
-capped at `68ch`.
+Six sizes exist and that's all: display, h1, title, body, meta, label. Body text is
+capped at `68ch`. Tracking has three tokens: display, title (page `<h1>`) and label
+(uppercase labels).
 
 ## Colour
 
 Light and dark are both first-class, toggled in the sidebar and persisted to
-`localStorage`. An inline script in `<head>` sets the theme before first paint, so
-there's no flash.
+`localStorage`. Until a visitor chooses, the site follows the OS setting, including live
+changes. An inline script in `<head>` sets the theme before first paint, so there's no
+flash.
 
-Per theme there are exactly six tokens: `--bg`, `--bg-subtle`, `--line`, `--text`,
-`--text-muted`, `--accent`. The accent is a warm rust — `#9C3D17` on light, `#EF8A5F` on
-dark — and it appears only on interactive elements: link hover, focus rings, active nav.
+Per theme there are these tokens: `--bg`, `--bg-subtle`, `--line`, `--text`,
+`--text-muted`, `--accent`, `--selection`, plus `--shine-edge` / `--shine-mid` for the
+name shimmer (see Motion). The accent is a warm rust — `#9C3D17` on light, `#EF8A5F` on
+dark — and it appears only on interactive elements: link hover, focus rings, the hovered
+work title.
 
-Brand colours in the Stack section are the one exception. Those come from Simple Icons
+Brand colours in the Stack section are the other exception. Those come from Simple Icons
 and are per-logo, not part of the palette.
+
+## Links and targets
+
+Links inside running text are underlined (muted underline, accent on hover), so they
+never rely on colour alone. Every link and button has at least a 24px hit area, 44px on
+touch screens (`--target-min`).
 
 ## Motion
 
-Originally this file said no animation beyond 150ms colour transitions. That rule is now
-amended for exactly one case: **the stack logos pulse from muted to brand colour as they
-scroll into view**, staggered 55ms apart, 1200ms each, once per entry. Hovering mid-pulse
-cancels the animation and holds the brand colour. Everything is disabled under
-`prefers-reduced-motion: reduce`.
+Transitions are 225ms (`--duration`), colour and size only. Two animations are
+deliberate exceptions:
 
-The general rule still stands everywhere else: transitions are 150ms, colour only.
+- **The sidebar name shimmers**: a slow gradient sweep (6s loop) between `--shine-edge`
+  and `--shine-mid`. On sub pages it stops on hover, where the name is a link home. In
+  forced-colours mode it becomes plain text.
+- **The stack logos pulse** from muted to brand colour as they scroll into view, 1200ms
+  each. Logos that enter together are staggered 55ms apart. Hovering mid-pulse cancels
+  the animation and holds the brand colour.
+
+Everything is disabled under `prefers-reduced-motion: reduce`.
 
 ## Do not
 
-- No cards, drop shadows, or gradients.
+- No cards or drop shadows. The name shimmer is the only gradient.
 - No border radius above 4px.
 - No second accent colour.
 - No icon grids anywhere except the Stack section.
-- No animation on page load, scroll reveal of text, or parallax.
+- No animation on page load other than the name shimmer, no scroll reveal of text, no
+  parallax.
 - No third-party fonts, analytics, or embeds without deciding it's worth the request.
 
 ## Adding a case study
 
 Drop a markdown file in `src/content/work/`. Frontmatter is validated by
-`src/content.config.ts` — `title`, `summary`, `period`, `order`, `stack`, optional
-`figure`, optional `draft`. Quote year values so YAML doesn't parse them as numbers.
-`order` controls position in the list; `draft: true` hides it from both the list and the
-build.
+`src/content.config.ts` — `title`, `summary` (max 160 characters; it's also the meta
+description), `period`, `order` (integer), `stack` (at least one), optional `figure`,
+optional `draft`, optional `notes`. Quote year values so YAML doesn't parse them as
+numbers. `order` controls position in the list; `draft: true` hides it from both the list
+and the build.
+
+Put unfinished to-dos in `notes:`, never in HTML comments: Markdown copies comments into
+the page, and the build fails if a page contains `TODO`.
 
 ## Adding a stack item
 
 Add an entry to `stack` in `src/data/site.ts` with the export name from `simple-icons`
-(for example `siRedis`). Omit `icon` and it renders a bordered initial instead, which is
-what `gqlgen` and `Zustand` do since they have no Simple Icons entry.
+(for example `siRedis`). The name is type-checked, so a typo fails `bun run check`. Omit
+`icon` and it renders a bordered initial instead, which is what `gqlgen` and `Zustand` do
+since they have no Simple Icons entry.
 
 If a brand's official colour is black, near-black, or too pale to read, set a `light` or
 `dark` override on that entry. That's why Bun, Radix, Temporal, Next.js, OpenTelemetry,

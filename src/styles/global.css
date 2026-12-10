@@ -1,6 +1,4 @@
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/jetbrains-mono";
-
+/* Fonts are registered in astro.config.mjs and loaded by <Font> in Layout.astro. */
 @import "./tokens.css";
 @import "./base.css";
 @import "./primitives.css";
