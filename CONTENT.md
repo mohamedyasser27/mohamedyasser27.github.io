@@ -128,8 +128,8 @@ scope rather than specialisation. Write four; six is greedy.
 
 ### 1. A dashboard from an empty directory
 
-*React 19 · TypeScript 5.9 · Vite 7 · Tailwind v4 · shadcn/ui · Ory Kratos · MSW · Vitest*
-*March 2026 – present · 142 of 142 commits (sole author)*
+_React 19 · TypeScript 5.9 · Vite 7 · Tailwind v4 · shadcn/ui · Ory Kratos · MSW · Vitest_
+_March 2026 – present · 142 of 142 commits (sole author)_
 
 **Lead with this one.** It is the purest version of your positioning: handed nothing,
 produced a working foundation, made every decision, still maintaining it.
@@ -168,8 +168,8 @@ diagram of the auth flow, so the next engineer doesn't have to reverse-engineer 
 
 ### 2. The product with the least room for error
 
-*React · TypeScript · Vite · TanStack Query · i18next · Sentry · October 2024 – present*
-*735 of 794 commits (93%)*
+_React · TypeScript · Vite · TanStack Query · i18next · Sentry · October 2024 – present_
+_735 of 794 commits (93%)_
 
 **The problem.** Flash needed a checkout that worked across several payment methods, for
 merchants with different branding, in two languages and two text directions, on phones
@@ -201,7 +201,7 @@ real. If you have no number, say what shipped and to whom. Never invent one.]]
 
 ### 3. One feature, Postgres to pixels
 
-*Go · gqlgen · Postgres · React · GraphQL Codegen · across three repositories*
+_Go · gqlgen · Postgres · React · GraphQL Codegen · across three repositories_
 
 **Why this one matters.** Every candidate for a senior role claims to work across the
 stack. This is where you show the receipts, so write it even though it sounds like
@@ -229,7 +229,7 @@ other engineers have shipped filters with it" is worth stating.]]
 
 ### 4. Working inside someone else's codebase
 
-*Go · gqlgen · Postgres · Temporal · Auth0 · 441 commits among 49 engineers*
+_Go · gqlgen · Postgres · Temporal · Auth0 · 441 commits among 49 engineers_
 
 **Include this because you're targeting backend-leaning roles.** The first three case
 studies are ownership stories; this one proves you also operate carefully in a large,
@@ -253,7 +253,7 @@ you can defend in depth, not the one that sounds most impressive.]]
 
 ### 5. Tools nobody asked me to build
 
-*Bun · React · Octokit · Docker · Docusaurus*
+_Bun · React · Octokit · Docker · Docusaurus_
 
 **An API documentation editor.** Our API docs live as YAML inside a backend repository,
 which meant editing them required a checkout, a branch, and a pull request — so they
@@ -276,8 +276,8 @@ differently" is a strong senior answer, not a weak one.]]
 
 ### 6. Yanabea — proof I can do visual work
 
-*Next.js 15 · React 19 · Tailwind 4 · GSAP ScrollTrigger · next-intl · Cloudflare Pages*
-*161 commits*
+_Next.js 15 · React 19 · Tailwind 4 · GSAP ScrollTrigger · next-intl · Cloudflare Pages_
+_161 commits_
 
 Keep this one **short**, with images, near the bottom. Its whole job is to answer the
 unspoken question "can this person make something look good," and one screenshot answers
@@ -331,16 +331,16 @@ reflects that filter based on commit volume — [[FILL: cut anything you disagre
 
 ## Numbers, all verified from git
 
-| Claim | Figure |
-|---|---|
-| Authored commits, 11 repos | ~2,589 |
-| Active months, no gaps | 24 (Sep 2024 – Aug 2026) |
-| Repos created from root commit | 5 |
-| Checkout ownership | 735 / 794 commits (93%) |
-| Operations console ownership | 342 / 388 commits (88%) |
-| Merchant dashboard ownership | 142 / 142 commits (100%) |
-| Blink contribution | 830 / 1,864 commits, top of 19 contributors |
-| Backend monolith contribution | 441 commits among 49 engineers |
+| Claim                          | Figure                                      |
+| ------------------------------ | ------------------------------------------- |
+| Authored commits, 11 repos     | ~2,589                                      |
+| Active months, no gaps         | 24 (Sep 2024 – Aug 2026)                    |
+| Repos created from root commit | 5                                           |
+| Checkout ownership             | 735 / 794 commits (93%)                     |
+| Operations console ownership   | 342 / 388 commits (88%)                     |
+| Merchant dashboard ownership   | 142 / 142 commits (100%)                    |
+| Blink contribution             | 830 / 1,864 commits, top of 19 contributors |
+| Backend monolith contribution  | 441 commits among 49 engineers              |
 
 Use two or three, not all eight. "Five products from the first commit" and the 100%
 sole-authorship figure do the most work for the positioning you've chosen.

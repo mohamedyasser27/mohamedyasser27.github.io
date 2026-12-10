@@ -25,33 +25,27 @@ const groups = stack.map((group) => ({
 ---
 
 <div class="stack">
-  {
-    groups.map((group) => (
-      <section class="group">
-        <h3 class="meta group-label">{group.label}</h3>
-        <ul class="grid">
-          {group.items.map(({ item, path, light, dark, i }) => (
-            <li
-              class="chip"
-              data-chip
-              style={`--brand-light:${light};--brand-dark:${dark};--i:${i}`}
-            >
-              {path ? (
-                <svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d={path} fill="currentColor" />
-                </svg>
-              ) : (
-                <span class="logo initial" aria-hidden="true">
-                  {item.name.charAt(0)}
-                </span>
-              )}
-              <span class="name">{item.name}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+  {groups.map((group) => (
+    <section class="group">
+      <h3 class="meta group-label">{group.label}</h3>
+      <ul class="grid">
+        {group.items.map(({ item, path, light, dark, i }) => (
+          <li class="chip" data-chip style={`--brand-light:${light};--brand-dark:${dark};--i:${i}`}>
+            {path ? (
+              <svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d={path} fill="currentColor" />
+              </svg>
+            ) : (
+              <span class="logo initial" aria-hidden="true">
+                {item.name.charAt(0)}
+              </span>
+            )}
+            <span class="name">{item.name}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </div>
 
 <style>
@@ -91,7 +85,9 @@ const groups = stack.map((group) => ({
     height: 1.125rem;
     /* Slightly muted at rest so the hover reveal reads as a change in state. */
     opacity: 0.75;
-    transition: opacity var(--duration) ease, transform var(--duration) ease;
+    transition:
+      opacity var(--duration) ease,
+      transform var(--duration) ease;
   }
 
   .initial {

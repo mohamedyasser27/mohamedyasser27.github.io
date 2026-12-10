@@ -17,59 +17,57 @@ const NameTag = variant === "home" ? "h1" : "p";
 <header class="sidebar">
   <div class="top">
     <NameTag class="name">
-      {
-        variant === "home" ? (
-          <span class="name-gradient">{site.name}</span>
-        ) : (
-          <a href="/" class="name-gradient">
-            {site.name}
-          </a>
-        )
-      }
+      {variant === "home" ? (
+        <span class="name-gradient">{site.name}</span>
+      ) : (
+        <a href="/" class="name-gradient">
+          {site.name}
+        </a>
+      )}
     </NameTag>
     <p class="role">{site.role}</p>
     <p class="tagline">{site.tagline}</p>
 
-    {
-      variant === "home" ? (
-        <nav class="nav" aria-label="Sections">
-          <ul>
-            {sections.map((section) => (
-              <li>
-                <a href={`#${section.id}`} data-nav-link={section.id}>
-                  <span class="rule" aria-hidden="true" />
-                  <span class="nav-text">{section.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ) : (
-        <nav class="nav" aria-label="Breadcrumb">
-          <ul>
+    {variant === "home" ? (
+      <nav class="nav" aria-label="Sections">
+        <ul>
+          {sections.map((section) => (
             <li>
-              <a href="/#work" class="is-active">
+              <a href={`#${section.id}`} data-nav-link={section.id}>
                 <span class="rule" aria-hidden="true" />
-                <span class="nav-text">Back to all work</span>
+                <span class="nav-text">{section.label}</span>
               </a>
             </li>
-          </ul>
-        </nav>
-      )
-    }
+          ))}
+        </ul>
+      </nav>
+    ) : (
+      <nav class="nav" aria-label="Breadcrumb">
+        <ul>
+          <li>
+            <a href="/#work" class="is-active">
+              <span class="rule" aria-hidden="true" />
+              <span class="nav-text">Back to all work</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    )}
   </div>
 
   <div class="bottom">
     <ul class="socials">
-      {
-        socials.map((social) => (
-          <li>
-            <a href={social.href} target={social.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
-              {social.label}
-            </a>
-          </li>
-        ))
-      }
+      {socials.map((social) => (
+        <li>
+          <a
+            href={social.href}
+            target={social.href.startsWith("http") ? "_blank" : undefined}
+            rel="noreferrer"
+          >
+            {social.label}
+          </a>
+        </li>
+      ))}
     </ul>
     <ThemeToggle />
   </div>
@@ -165,7 +163,9 @@ const NameTag = variant === "home" ? "h1" : "p";
     width: 28px;
     height: 1px;
     background: var(--text-muted);
-    transition: width var(--duration) ease, background-color var(--duration) ease;
+    transition:
+      width var(--duration) ease,
+      background-color var(--duration) ease;
   }
 
   .nav-text {

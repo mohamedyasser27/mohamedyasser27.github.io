@@ -70,7 +70,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  transition: color var(--duration) ease, background-color var(--duration) ease;
+  transition:
+    color var(--duration) ease,
+    background-color var(--duration) ease;
 }
 
 body {
@@ -83,7 +85,9 @@ body {
   font-synthesis-weight: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  transition: color var(--duration) ease, background-color var(--duration) ease;
+  transition:
+    color var(--duration) ease,
+    background-color var(--duration) ease;
 }
 
 ::selection {
@@ -149,7 +153,7 @@ svg {
   max-width: var(--measure);
 }
 
-.prose p+p {
+.prose p + p {
   margin-top: var(--s-4);
 }
 
@@ -157,7 +161,9 @@ svg {
 .inline-link {
   color: var(--text);
   border-bottom: 1px solid var(--line);
-  transition: border-color var(--duration) ease, color var(--duration) ease;
+  transition:
+    border-color var(--duration) ease,
+    color var(--duration) ease;
 }
 
 .prose a:hover,

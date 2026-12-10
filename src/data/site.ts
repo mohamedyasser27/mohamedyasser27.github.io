@@ -2,12 +2,12 @@
 // TODO markers mirror the [[FILL]] items in CONTENT.md.
 
 export const site = {
-  name: "Mohamed Yasser", 
+  name: "Mohamed Yasser",
   role: "Full-Stack Engineer",
   tagline: "I start web products and own them.",
   description:
     "Full-stack engineer. Five products started from an empty repository, and still maintained. React and TypeScript on the front, Go and Postgres behind.",
-  email: "mohamed.yasser2725@gmail.com", 
+  email: "mohamed.yasser2725@gmail.com",
   location: "Egypt",
 };
 
@@ -48,8 +48,7 @@ export const experience: Role[] = [
     title: "Full-Stack Engineer", // TODO confirm title
     company: "Flash",
     href: "https://github.com/useflashapp",
-    summary:
-      "Flash builds digital payment products for merchants and consumers in Egypt.",
+    summary: "Flash builds digital payment products for merchants and consumers in Egypt.",
     points: [
       "Created five applications from the first commit and still own them, including the customer-facing checkout (735 of 794 commits) and the second-generation merchant dashboard (sole author).",
       "Largest contributor to an internal operations console with 19 contributors that predates my joining by two years — 830 of 1,864 commits.",
