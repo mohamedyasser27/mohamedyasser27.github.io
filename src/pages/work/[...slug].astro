@@ -23,7 +23,7 @@ const { Content } = await render(entry);
         {entry.data.period}
         {entry.data.figure ? ` · ${entry.data.figure}` : ""}
       </p>
-      <h2 class="title">{entry.data.title}</h2>
+      <h1 class="title">{entry.data.title}</h1>
       <p class="summary">{entry.data.summary}</p>
       <ul class="tags">
         {entry.data.stack.map((item) => <li>{item}</li>)}

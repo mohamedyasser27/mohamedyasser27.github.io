@@ -14,6 +14,9 @@ const work = defineCollection({
     // Optional headline figure, e.g. "735 of 794 commits".
     figure: z.string().optional(),
     draft: z.boolean().default(false),
+    // Editorial to-dos. Validated, never rendered — keep them here, not in
+    // HTML comments, which Markdown passes straight through to the page.
+    notes: z.array(z.string()).default([]),
   }),
 });
 

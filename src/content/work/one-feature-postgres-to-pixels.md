@@ -5,6 +5,10 @@ period: "2026"
 order: 3
 figure: Three repositories, one day
 stack: ["Go", "gqlgen", "PostgreSQL", "GraphQL Codegen", "React"]
+notes:
+  - >-
+    Outcome: how many engineers use these? did turnaround change?
+    Even "three other engineers have shipped filters with it" is worth stating.
 ---
 
 Every candidate for a senior role claims to work across the stack. This is where I show
@@ -31,6 +35,3 @@ separate frontends — schema, resolvers, storage, regenerated clients, both UIs
 I didn't stop at shipping it. I wrote the pattern up as executable generators that walk an
 engineer through the same six steps in the right order. The convention now spreads without
 me being in the review.
-
-<!-- TODO Outcome: how many engineers use these? did turnaround change? -->
-<!-- Even "three other engineers have shipped filters with it" is worth stating. -->

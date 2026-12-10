@@ -8,11 +8,15 @@ interface Props {
 }
 
 const { variant = "home" } = Astro.props;
+
+// The name is the page heading only on home. Sub pages own their <h1>
+// (e.g. the case-study title), so here it is a plain link back home.
+const NameTag = variant === "home" ? "h1" : "p";
 ---
 
 <header class="sidebar">
   <div class="top">
-    <h1 class="name">
+    <NameTag class="name">
       {
         variant === "home" ? (
           <span class="name-gradient">{site.name}</span>
@@ -22,7 +26,7 @@ const { variant = "home" } = Astro.props;
           </a>
         )
       }
-    </h1>
+    </NameTag>
     <p class="role">{site.role}</p>
     <p class="tagline">{site.tagline}</p>
 

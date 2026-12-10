@@ -5,6 +5,11 @@ period: 2025 — 2026
 order: 5
 figure: Sole author
 stack: ["Bun", "React", "Octokit", "Docker", "Docusaurus"]
+notes:
+  - >-
+    Outcome: is anyone using the editor? did docs actually get updated more?
+    If it's shelved, say so. "Built it, the team never adopted it, here's what I'd do
+    differently" is a strong senior answer, not a weak one.
 ---
 
 ## An API documentation editor
@@ -26,10 +31,3 @@ response panels.
 Both were unprompted. The gap between an engineer who completes tickets and one who
 notices the documentation is drifting and builds the thing that stops it is most of the
 distance between mid and senior.
-
-<!--
-TODO Outcome: is anyone using the editor? did docs actually get updated more?
-
-If it's shelved, say so. "Built it, the team never adopted it, here's what I'd do
-differently" is a strong senior answer, not a weak one.
--->

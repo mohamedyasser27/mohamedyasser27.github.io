@@ -5,6 +5,9 @@ period: 2026 — Present
 order: 1
 figure: Sole author, 142 commits
 stack: ["React 19", "TypeScript", "Vite", "Tailwind v4", "shadcn/ui", "Ory Kratos", "MSW", "Vitest"]
+notes:
+  - "Outcome: is it in production? who uses it? what did it replace?"
+  - "Add a screenshot. Mock or blur any real data."
 ---
 
 ## The problem
@@ -46,6 +49,3 @@ it replaces, and cells that size to content instead of fixed widths.
 
 Also the README. I wrote the architecture guide, including a sequence diagram of the auth
 flow, so the next engineer doesn't have to reverse-engineer it.
-
-<!-- TODO Outcome: is it in production? who uses it? what did it replace? -->
-<!-- TODO Add a screenshot. Mock or blur any real data. -->
