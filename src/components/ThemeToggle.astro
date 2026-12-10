@@ -1,0 +1,57 @@
+---
+---
+
+<button type="button" class="toggle" data-theme-toggle aria-label="Toggle colour theme">
+  <span class="dot" aria-hidden="true"></span>
+  <span class="text" data-theme-label></span>
+</button>
+
+<style>
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    transition: color var(--duration) ease;
+  }
+
+  .toggle:hover {
+    color: var(--accent);
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    background: currentColor;
+  }
+
+  :global([data-theme="dark"]) .dot {
+    background: none;
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const label = document.querySelector<HTMLElement>("[data-theme-label]");
+
+  const render = () => {
+    if (label) label.textContent = document.documentElement.dataset.theme === "dark" ? "Dark" : "Light";
+  };
+
+  button?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    render();
+  });
+
+  render();
+</script>

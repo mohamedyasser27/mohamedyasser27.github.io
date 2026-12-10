@@ -1,0 +1,179 @@
+---
+import * as simpleIcons from "simple-icons";
+import { stack, type StackItem } from "../data/site";
+
+type SimpleIcon = { path: string; hex: string; title: string };
+
+function resolve(item: StackItem) {
+  const icon = item.icon
+    ? ((simpleIcons as unknown as Record<string, SimpleIcon>)[item.icon] ?? null)
+    : null;
+  const base = icon ? `#${icon.hex}` : "currentColor";
+  return {
+    path: icon?.path ?? null,
+    light: item.light ?? base,
+    dark: item.dark ?? base,
+  };
+}
+
+// A flat index across all groups keeps the reveal stagger continuous.
+let index = 0;
+const groups = stack.map((group) => ({
+  label: group.label,
+  items: group.items.map((item) => ({ item, ...resolve(item), i: index++ })),
+}));
+---
+
+<div class="stack">
+  {
+    groups.map((group) => (
+      <section class="group">
+        <h3 class="meta group-label">{group.label}</h3>
+        <ul class="grid">
+          {group.items.map(({ item, path, light, dark, i }) => (
+            <li
+              class="chip"
+              data-chip
+              style={`--brand-light:${light};--brand-dark:${dark};--i:${i}`}
+            >
+              {path ? (
+                <svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d={path} fill="currentColor" />
+                </svg>
+              ) : (
+                <span class="logo initial" aria-hidden="true">
+                  {item.name.charAt(0)}
+                </span>
+              )}
+              <span class="name">{item.name}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-8);
+  }
+
+  .group-label {
+    margin-bottom: var(--s-4);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: var(--s-3) var(--s-4);
+  }
+
+  .chip {
+    --brand: var(--brand-light);
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-width: 0;
+    color: var(--text-muted);
+    transition: color var(--duration) ease;
+  }
+
+  :global([data-theme="dark"]) .chip {
+    --brand: var(--brand-dark);
+  }
+
+  .logo {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    /* Slightly muted at rest so the hover reveal reads as a change in state. */
+    opacity: 0.75;
+    transition: opacity var(--duration) ease, transform var(--duration) ease;
+  }
+
+  .initial {
+    display: grid;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1;
+  }
+
+  .name {
+    font-size: var(--text-meta);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chip:hover {
+    color: var(--brand);
+  }
+
+  .chip:hover .logo {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+
+  /* One-shot colour pulse as each chip enters the viewport. */
+  @keyframes brand-pulse {
+    0% {
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+    40% {
+      color: var(--brand);
+      opacity: 1;
+    }
+    100% {
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+  }
+
+  .chip.is-pulsing {
+    animation: brand-pulse 1200ms ease-out both;
+    animation-delay: calc(var(--i) * 55ms);
+  }
+
+  /* Hovering mid-pulse should win. */
+  .chip.is-pulsing:hover {
+    animation: none;
+    color: var(--brand);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chip.is-pulsing {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLElement>("[data-chip]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (chips.length && !reduced) {
+    // The class is removed once the animation finishes so hover takes over again,
+    // and so the pulse can replay if the section is scrolled back into view.
+    chips.forEach((chip) =>
+      chip.addEventListener("animationend", () => chip.classList.remove("is-pulsing"))
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("is-pulsing");
+        });
+      },
+      { threshold: 0.6 }
+    );
+
+    chips.forEach((chip) => observer.observe(chip));
+  }
+</script>

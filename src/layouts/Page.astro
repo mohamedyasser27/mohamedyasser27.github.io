@@ -1,0 +1,47 @@
+---
+import Layout from "./Layout.astro";
+import Sidebar from "../components/Sidebar.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  variant?: "home" | "sub";
+}
+
+const { title, description, variant = "home" } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <div class="shell">
+    <Sidebar variant={variant} />
+    <main id="main" class="main">
+      <slot />
+    </main>
+  </div>
+</Layout>
+
+<style>
+  .shell {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 var(--s-6);
+  }
+
+  .main {
+    padding-bottom: var(--s-24);
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      display: grid;
+      grid-template-columns: 44fr 56fr;
+      gap: var(--s-16);
+      align-items: start;
+      padding: 0 var(--s-8);
+    }
+
+    .main {
+      padding-top: var(--s-24);
+    }
+  }
+</style>
