@@ -1,16 +1,39 @@
 ---
 import "../styles/global.css";
+import { pageHead, pageMeta, serializeJsonLd, type JsonLdRecord } from "../lib/seo";
 import { site } from "../data/site";
 
-interface Props {
+export interface Props {
+  /** Page title; omit for the bare "Name — Role" title. */
   title?: string;
   description?: string;
+  /** Canonical path. Defaults to the current URL path. */
+  path?: string;
+  /** Share image path or URL. Defaults to the site-wide image. */
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  ogType?: "website" | "article" | "profile";
+  jsonLd?: JsonLdRecord;
 }
 
-const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`;
+const {
+  title,
+  description = pageMeta.home.description,
+  path = Astro.url.pathname,
+  image,
+  imageAlt,
+  noindex,
+  ogType,
+  jsonLd,
+} = Astro.props;
+
 // Astro.site is always set in production builds (enforced by build-guards).
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const head = pageHead(
+  { title, description, path, image, imageAlt, noindex, ogType },
+  Astro.site,
+  new URL(Astro.url.origin)
+);
 ---
 
 <!doctype html>
@@ -18,26 +41,54 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{head.title}</title>
+    <meta name="description" content={head.description} />
+    {head.canonical && <link rel="canonical" href={head.canonical} />}
+    {head.noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {canonical && <link rel="canonical" href={canonical} />}
-    {canonical && <meta property="og:url" content={canonical} />}
-    <title>{pageTitle}</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f11" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content={head.ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={head.title} />
+    <meta property="og:description" content={head.description} />
+    {head.canonical && <meta property="og:url" content={head.canonical} />}
+    <meta property="og:image" content={head.image} />
+    {head.imageWidth && <meta property="og:image:width" content={String(head.imageWidth)} />}
+    {head.imageHeight && <meta property="og:image:height" content={String(head.imageHeight)} />}
+    <meta property="og:image:alt" content={head.imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={head.title} />
+    <meta name="twitter:description" content={head.description} />
+    <meta name="twitter:image" content={head.image} />
+    <meta name="twitter:image:alt" content={head.imageAlt} />
+
+    {jsonLd && <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />}
     <meta name="generator" content={Astro.generator} />
+
     {/* Runs before first paint so the theme never flashes. */}
     <script is:inline>
       (() => {
-        const stored = localStorage.getItem("theme");
+        let stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch {
+          // Storage can be blocked (privacy modes); fall back to the system theme.
+        }
         const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.theme = stored ?? (prefersDark ? "dark" : "light");
       })();
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <slot />
   </body>
 </html>

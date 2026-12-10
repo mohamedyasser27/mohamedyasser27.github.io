@@ -3,85 +3,90 @@ import { getCollection } from "astro:content";
 import Page from "../layouts/Page.astro";
 import StackGrid from "../components/StackGrid.astro";
 import { bio, experience } from "../data/site";
+import { homeJsonLd, pageMeta } from "../lib/seo";
 
 const work = (await getCollection("work", ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order
 );
+const base = Astro.site ?? new URL(Astro.url.origin);
 ---
 
-<Page>
+<Page
+  description={pageMeta.home.description}
+  path={pageMeta.home.path}
+  ogType="profile"
+  jsonLd={homeJsonLd(base)}
+>
   <section id="about" class="section" aria-label="About">
     <h2 class="label section-label">About</h2>
     <div class="prose">
-      {bio.map((paragraph) => <p>{paragraph}</p>)}
+      {bio.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
     </div>
   </section>
 
   <section id="experience" class="section" aria-label="Experience">
     <h2 class="label section-label">Experience</h2>
     <ol class="rows">
-      {
-        experience.map((role) => (
-          <li class="row">
-            <p class="meta row-meta">
-              {role.from} — {role.to}
-            </p>
-            <div class="row-body">
-              <h3 class="row-title">
-                {role.title} ·{" "}
-                {role.href ? (
-                  <a href={role.href} target="_blank" rel="noreferrer" class="inline-link">
-                    {role.company}
-                  </a>
-                ) : (
-                  role.company
-                )}
-              </h3>
-              <p class="muted row-summary">{role.summary}</p>
-              <ul class="points">
-                {role.points.map((point) => (
-                  <li>{point}</li>
-                ))}
-              </ul>
-              <ul class="tags">
-                {role.stack.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))
-      }
+      {experience.map((role) => (
+        <li class="row">
+          <p class="meta row-meta">
+            {role.from} — {role.to}
+          </p>
+          <div class="row-body">
+            <h3 class="row-title">
+              {role.title} ·{" "}
+              {role.href ? (
+                <a href={role.href} target="_blank" rel="noreferrer" class="inline-link">
+                  {role.company}
+                </a>
+              ) : (
+                role.company
+              )}
+            </h3>
+            <p class="muted row-summary">{role.summary}</p>
+            <ul class="points">
+              {role.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <ul class="tags">
+              {role.stack.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
     </ol>
   </section>
 
   <section id="work" class="section" aria-label="Selected work">
     <h2 class="label section-label">Selected work</h2>
     <ol class="rows">
-      {
-        work.map((entry, index) => (
-          <li class="row work-row">
-            <p class="meta row-meta">{String(index + 1).padStart(2, "0")}</p>
-            <div class="row-body">
-              <h3 class="row-title">
-                <a href={`/work/${entry.id}/`} class="work-link">
-                  {entry.data.title}
-                </a>
-              </h3>
-              <p class="muted row-summary">{entry.data.summary}</p>
-              <p class="meta figure">
-                {entry.data.period}
-                {entry.data.figure ? ` · ${entry.data.figure}` : ""}
-              </p>
-              <ul class="tags">
-                {entry.data.stack.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))
-      }
+      {work.map((entry, index) => (
+        <li class="row work-row">
+          <p class="meta row-meta">{String(index + 1).padStart(2, "0")}</p>
+          <div class="row-body">
+            <h3 class="row-title">
+              <a href={`/work/${entry.id}/`} class="work-link">
+                {entry.data.title}
+              </a>
+            </h3>
+            <p class="muted row-summary">{entry.data.summary}</p>
+            <p class="meta figure">
+              {entry.data.period}
+              {entry.data.figure ? ` · ${entry.data.figure}` : ""}
+            </p>
+            <ul class="tags">
+              {entry.data.stack.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
     </ol>
   </section>
 

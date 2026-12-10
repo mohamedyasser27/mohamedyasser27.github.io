@@ -1,12 +1,14 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const work = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/work" }),
   schema: z.object({
     title: z.string(),
     // Shown under the title in the list — one line, no marketing.
-    summary: z.string(),
+    // Also the page's meta description, so keep it within snippet length.
+    summary: z.string().max(160),
     period: z.string(),
     // Controls list order on the home page. Lowest first.
     order: z.number(),

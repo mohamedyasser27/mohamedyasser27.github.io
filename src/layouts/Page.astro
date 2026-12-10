@@ -1,17 +1,15 @@
 ---
-import Layout from "./Layout.astro";
+import Layout, { type Props as LayoutProps } from "./Layout.astro";
 import Sidebar from "../components/Sidebar.astro";
 
-interface Props {
-  title?: string;
-  description?: string;
+interface Props extends LayoutProps {
   variant?: "home" | "sub";
 }
 
-const { title, description, variant = "home" } = Astro.props;
+const { variant = "home", ...head } = Astro.props;
 ---
 
-<Layout title={title} description={description}>
+<Layout {...head}>
   <div class="shell">
     <Sidebar variant={variant} />
     <main id="main" class="main">
