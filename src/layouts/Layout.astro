@@ -74,6 +74,8 @@ const head = pageHead(
     {/* Runs before first paint so the theme never flashes. */}
     <script is:inline>
       (() => {
+        // Lets CSS show JS-only controls (e.g. the theme toggle) only when they work.
+        document.documentElement.classList.add("js");
         let stored = null;
         try {
           stored = localStorage.getItem("theme");

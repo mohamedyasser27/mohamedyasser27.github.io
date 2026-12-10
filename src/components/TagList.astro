@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** Inline monospace list of technologies. Spacing around it is the caller's. */
+interface Props extends HTMLAttributes<"ul"> {
+  items: readonly string[];
+}
+
+const { items, class: className, ...rest } = Astro.props;
+---
+
+<ul class:list={["tags", className]} {...rest}>
+  {items.map((item) => (
+    <li>{item}</li>
+  ))}
+</ul>
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+  }
+
+  .tags li {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    color: var(--text-muted);
+  }
+</style>

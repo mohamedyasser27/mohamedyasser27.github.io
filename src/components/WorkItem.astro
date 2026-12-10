@@ -1,0 +1,59 @@
+---
+import TagList from "./TagList.astro";
+import WorkMeta from "./WorkMeta.astro";
+import { routes } from "../lib/routes";
+import type { WorkEntry } from "../lib/work";
+
+interface Props {
+  entry: WorkEntry;
+  /** Zero-based position in the list, shown as 01, 02, … */
+  index: number;
+}
+
+const { entry, index } = Astro.props;
+const { title, summary, period, figure, stack } = entry.data;
+---
+
+<li class="row work-row">
+  <p class="meta row-meta">{String(index + 1).padStart(2, "0")}</p>
+  <div>
+    <h3 class="row-title">
+      <a href={routes.work(entry.id)} class="work-link">
+        {title}
+      </a>
+    </h3>
+    <p class="muted row-summary">{summary}</p>
+    <WorkMeta period={period} figure={figure} class="figure" />
+    <TagList items={stack} class="tag-list" />
+  </div>
+</li>
+
+<style>
+  .figure {
+    margin-top: var(--s-3);
+  }
+
+  .tag-list {
+    margin-top: var(--s-4);
+  }
+
+  /* The whole row is the click target; the colour change follows the title. */
+  .work-row {
+    position: relative;
+  }
+
+  .work-link {
+    transition: color var(--duration) ease;
+  }
+
+  .work-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .work-row:hover .work-link,
+  .work-row:focus-within .work-link {
+    color: var(--accent);
+  }
+</style>

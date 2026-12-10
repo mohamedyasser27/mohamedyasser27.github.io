@@ -11,8 +11,8 @@ const work = defineCollection({
     summary: z.string().max(160),
     period: z.string(),
     // Controls list order on the home page. Lowest first.
-    order: z.number(),
-    stack: z.array(z.string()),
+    order: z.number().int(),
+    stack: z.array(z.string()).nonempty(),
     // Optional headline figure, e.g. "735 of 794 commits".
     figure: z.string().optional(),
     draft: z.boolean().default(false),

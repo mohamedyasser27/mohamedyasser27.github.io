@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** "period · figure" line shown with a case study. */
+interface Props extends HTMLAttributes<"p"> {
+  period: string;
+  figure?: string;
+}
+
+const { period, figure, class: className, ...rest } = Astro.props;
+---
+
+<p class:list={["meta", className]} {...rest}>
+  {figure ? `${period} · ${figure}` : period}
+</p>

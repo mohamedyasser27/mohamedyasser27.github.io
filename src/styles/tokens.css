@@ -1,0 +1,75 @@
+/*
+  Design tokens. These are the whole design system — if a value isn't here,
+  it shouldn't appear in a component. See DESIGN.md for the rules.
+
+  Breakpoints (media queries can't read custom properties, so they're listed here):
+    640px  — rows switch to a meta column + body
+    1024px — two-column layout with the sticky sidebar
+    800px  — max-height under which the sticky sidebar tightens its spacing
+*/
+
+:root {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --text-display: clamp(2.5rem, 6vw, 3.5rem);
+  --text-h1: clamp(1.75rem, 3.5vw, 2.25rem);
+  --text-h2: 1.375rem;
+  --text-title: 1.0625rem;
+  --text-body: 1rem;
+  --text-meta: 0.8125rem;
+  --text-label: 0.75rem;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.4;
+  --leading-body: 1.65;
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+  --s-24: 6rem;
+  --s-32: 8rem;
+
+  --measure: 68ch;
+  --page-max: 1140px;
+  --radius: 3px;
+
+  /* Minimum hit area for links and buttons (WCAG 2.5.8); larger on touch. */
+  --target-min: 1.5rem;
+
+  --duration: 225ms;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-min: 2.75rem;
+  }
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fcfcfa;
+  --bg-subtle: #f3f3f0;
+  --line: #e3e3dd;
+  --text: #17171a;
+  --text-muted: #6c6c72;
+  --accent: #9c3d17;
+  --selection: #f0dbd0;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f0f11;
+  --bg-subtle: #17171a;
+  --line: #272729;
+  --text: #ececee;
+  --text-muted: #97979e;
+  --accent: #ef8a5f;
+  --selection: #3a2419;
+}

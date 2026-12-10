@@ -1,0 +1,46 @@
+---
+import TagList from "./TagList.astro";
+import type { Role } from "../data/site";
+
+interface Props {
+  role: Role;
+}
+
+const { role } = Astro.props;
+---
+
+<li class="row">
+  <p class="meta row-meta">
+    {role.from} — {role.to}
+  </p>
+  <div>
+    <h3 class="row-title">
+      {role.title} ·{" "}
+      {role.href ? (
+        <a href={role.href} target="_blank" rel="noreferrer" class="inline-link">
+          {role.company}
+        </a>
+      ) : (
+        role.company
+      )}
+    </h3>
+    <p class="muted row-summary">{role.summary}</p>
+    <ul class="dash-list muted points">
+      {role.points.map((point) => (
+        <li>{point}</li>
+      ))}
+    </ul>
+    <TagList items={role.stack} class="tag-list" />
+  </div>
+</li>
+
+<style>
+  .points {
+    margin-top: var(--s-4);
+    max-width: var(--measure);
+  }
+
+  .tag-list {
+    margin-top: var(--s-4);
+  }
+</style>

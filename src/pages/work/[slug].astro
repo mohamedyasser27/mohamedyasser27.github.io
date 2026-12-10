@@ -1,0 +1,136 @@
+---
+import { render } from "astro:content";
+import Page from "../../layouts/Page.astro";
+import TagList from "../../components/TagList.astro";
+import WorkMeta from "../../components/WorkMeta.astro";
+import { routes } from "../../lib/routes";
+import { caseStudyJsonLd } from "../../lib/seo";
+import { getAdjacentWork, getPublishedWork, type WorkEntry } from "../../lib/work";
+
+export async function getStaticPaths() {
+  const work = await getPublishedWork();
+  return work.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, ...getAdjacentWork(work, entry.id) },
+  }));
+}
+
+interface Props {
+  entry: WorkEntry;
+  previous?: WorkEntry;
+  next?: WorkEntry;
+}
+
+const { entry, previous, next } = Astro.props;
+const { title, summary, period, figure, stack } = entry.data;
+const { Content } = await render(entry);
+const path = routes.work(entry.id);
+const base = Astro.site ?? new URL(Astro.url.origin);
+---
+
+<Page
+  title={title}
+  description={summary}
+  path={path}
+  ogType="article"
+  jsonLd={caseStudyJsonLd({ title, summary, path, stack }, base)}
+  variant="sub"
+>
+  <article class="article">
+    <header class="head">
+      <WorkMeta period={period} figure={figure} />
+      <h1 class="title">{title}</h1>
+      <p class="summary">{summary}</p>
+      <TagList items={stack} class="tag-list" />
+    </header>
+
+    <div class="body prose">
+      <Content />
+    </div>
+  </article>
+
+  {(previous || next) && (
+    <nav class="pager" aria-label="More case studies">
+      {previous && (
+        <a href={routes.work(previous.id)} class="pager-link" rel="prev">
+          <span class="label">← Previous</span>
+          <span class="pager-title">{previous.data.title}</span>
+        </a>
+      )}
+      {next && (
+        <a href={routes.work(next.id)} class="pager-link pager-next" rel="next">
+          <span class="label">Next →</span>
+          <span class="pager-title">{next.data.title}</span>
+        </a>
+      )}
+    </nav>
+  )}
+</Page>
+
+<style>
+  .article {
+    padding: var(--s-12) 0 var(--s-16);
+  }
+
+  .head {
+    padding-bottom: var(--s-8);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .title {
+    margin-top: var(--s-3);
+    font-size: var(--text-h1);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: var(--leading-tight);
+  }
+
+  .summary {
+    margin-top: var(--s-4);
+    max-width: var(--measure);
+    color: var(--text-muted);
+  }
+
+  .tag-list {
+    margin-top: var(--s-6);
+  }
+
+  .body {
+    padding-top: var(--s-8);
+  }
+
+  .pager {
+    display: grid;
+    gap: var(--s-6);
+    padding-top: var(--s-8);
+    border-top: 1px solid var(--line);
+  }
+
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+  }
+
+  .pager-title {
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: var(--leading-snug);
+    transition: color var(--duration) ease;
+  }
+
+  .pager-link:hover .pager-title {
+    color: var(--accent);
+  }
+
+  @media (min-width: 640px) {
+    .pager {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pager-next {
+      grid-column: 2;
+      text-align: right;
+    }
+  }
+</style>

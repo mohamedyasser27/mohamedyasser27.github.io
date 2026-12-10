@@ -1,3 +1,5 @@
+import type * as SimpleIcons from "simple-icons";
+
 // Single source of truth for everything on the home page.
 // TODO markers mirror the [[FILL]] items in CONTENT.md.
 
@@ -61,10 +63,13 @@ export const experience: Role[] = [
   // TODO add anything before September 2024. Your history currently starts abruptly.
 ];
 
+/** An icon export name from `simple-icons`, e.g. "siRedis". Typos fail type-checking. */
+export type SimpleIconName = Extract<keyof typeof SimpleIcons, `si${string}`>;
+
 export interface StackItem {
   name: string;
   /** Export name from `simple-icons`. Omit to render a text-only chip. */
-  icon?: string;
+  icon?: SimpleIconName;
   /**
    * Override the Simple Icons brand colour per theme. Needed for brands whose
    * official colour is black or near-black, which would be invisible on one side.

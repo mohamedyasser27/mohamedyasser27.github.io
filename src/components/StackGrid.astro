@@ -2,12 +2,9 @@
 import * as simpleIcons from "simple-icons";
 import { stack, type StackItem } from "../data/site";
 
-type SimpleIcon = { path: string; hex: string; title: string };
-
 function resolve(item: StackItem) {
-  const icon = item.icon
-    ? ((simpleIcons as unknown as Record<string, SimpleIcon>)[item.icon] ?? null)
-    : null;
+  // `icon` is typed as a real export name, so this lookup can't miss.
+  const icon = item.icon ? simpleIcons[item.icon] : null;
   const base = icon ? `#${icon.hex}` : "currentColor";
   return {
     path: icon?.path ?? null,
@@ -16,21 +13,24 @@ function resolve(item: StackItem) {
   };
 }
 
-// A flat index across all groups keeps the reveal stagger continuous.
-let index = 0;
+const slug = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 const groups = stack.map((group) => ({
   label: group.label,
-  items: group.items.map((item) => ({ item, ...resolve(item), i: index++ })),
+  headingId: `stack-${slug(group.label)}`,
+  items: group.items.map((item) => ({ item, ...resolve(item) })),
 }));
 ---
 
 <div class="stack">
   {groups.map((group) => (
-    <section class="group">
-      <h3 class="meta group-label">{group.label}</h3>
+    <section class="group" aria-labelledby={group.headingId}>
+      <h3 id={group.headingId} class="meta group-label">
+        {group.label}
+      </h3>
       <ul class="grid">
-        {group.items.map(({ item, path, light, dark, i }) => (
-          <li class="chip" data-chip style={`--brand-light:${light};--brand-dark:${dark};--i:${i}`}>
+        {group.items.map(({ item, path, light, dark }) => (
+          <li class="chip" data-chip style={`--brand-light:${light};--brand-dark:${dark}`}>
             {path ? (
               <svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d={path} fill="currentColor" />
@@ -134,7 +134,8 @@ const groups = stack.map((group) => ({
 
   .chip.is-pulsing {
     animation: brand-pulse 1200ms ease-out both;
-    animation-delay: calc(var(--i) * 55ms);
+    /* --i is the chip's position within the batch that entered the viewport together. */
+    animation-delay: calc(var(--i, 0) * 55ms);
   }
 
   /* Hovering mid-pulse should win. */
@@ -163,9 +164,15 @@ const groups = stack.map((group) => ({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add("is-pulsing");
-        });
+        // Stagger only the chips that arrived together, so a chip never waits on
+        // others that entered the viewport earlier (or are still below it).
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach((entry, i) => {
+            const chip = entry.target as HTMLElement;
+            chip.style.setProperty("--i", String(i));
+            chip.classList.add("is-pulsing");
+          });
       },
       { threshold: 0.6 }
     );

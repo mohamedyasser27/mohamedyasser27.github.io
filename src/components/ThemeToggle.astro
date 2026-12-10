@@ -1,16 +1,25 @@
 ---
+/*
+  Shows the current theme and switches it on click. The accessible name
+  ("Colour theme: Light") contains the visible text, so voice control can
+  target it. Hidden without JS, since it can't work then.
+*/
 ---
 
-<button type="button" class="toggle" data-theme-toggle aria-label="Toggle colour theme">
+<button type="button" class="toggle" data-theme-toggle>
   <span class="dot" aria-hidden="true"></span>
-  <span class="text" data-theme-label></span>
+  <span class="sr-only">Colour theme:</span>
+  <span data-theme-label aria-live="polite">
+    Light
+  </span>
 </button>
 
 <style>
   .toggle {
-    display: inline-flex;
+    display: none;
     align-items: center;
     gap: var(--s-2);
+    min-block-size: var(--target-min);
     padding: 0;
     border: 0;
     background: none;
@@ -19,6 +28,10 @@
     font-family: var(--font-mono);
     font-size: var(--text-meta);
     transition: color var(--duration) ease;
+  }
+
+  :global(.js) .toggle {
+    display: inline-flex;
   }
 
   .toggle:hover {
@@ -39,20 +52,41 @@
 </style>
 
 <script>
+  type Theme = "light" | "dark";
+
+  const root = document.documentElement;
   const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
   const label = document.querySelector<HTMLElement>("[data-theme-label]");
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
 
-  const render = () => {
-    if (label)
-      label.textContent = document.documentElement.dataset.theme === "dark" ? "Dark" : "Light";
+  const stored = (): Theme | null => {
+    try {
+      const value = localStorage.getItem("theme");
+      return value === "light" || value === "dark" ? value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const apply = (theme: Theme) => {
+    root.dataset.theme = theme;
+    if (label) label.textContent = theme === "dark" ? "Dark" : "Light";
   };
 
   button?.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem("theme", next);
-    render();
+    const next: Theme = root.dataset.theme === "dark" ? "light" : "dark";
+    apply(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Storage blocked: the choice lasts for this page view only.
+    }
   });
 
-  render();
+  // Follow the OS setting live until the visitor makes an explicit choice.
+  system.addEventListener("change", (event) => {
+    if (!stored()) apply(event.matches ? "dark" : "light");
+  });
+
+  apply(root.dataset.theme === "dark" ? "dark" : "light");
 </script>

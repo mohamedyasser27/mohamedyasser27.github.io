@@ -1,6 +1,7 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
 import { site, socials, sections } from "../data/site";
+import { routes } from "../lib/routes";
 
 interface Props {
   /** "home" shows the in-page nav; "sub" shows a back link instead. */
@@ -20,7 +21,7 @@ const NameTag = variant === "home" ? "h1" : "p";
       {variant === "home" ? (
         <span class="name-gradient">{site.name}</span>
       ) : (
-        <a href="/" class="name-gradient">
+        <a href={routes.home} class="name-gradient">
           {site.name}
         </a>
       )}
@@ -29,11 +30,11 @@ const NameTag = variant === "home" ? "h1" : "p";
     <p class="tagline">{site.tagline}</p>
 
     {variant === "home" ? (
-      <nav class="nav" aria-label="Sections">
+      <nav class="nav nav--sections" aria-label="Sections">
         <ul>
           {sections.map((section) => (
             <li>
-              <a href={`#${section.id}`} data-nav-link={section.id}>
+              <a class="nav-link" href={`#${section.id}`} data-nav-link={section.id}>
                 <span class="rule" aria-hidden="true" />
                 <span class="nav-text">{section.label}</span>
               </a>
@@ -42,16 +43,12 @@ const NameTag = variant === "home" ? "h1" : "p";
         </ul>
       </nav>
     ) : (
-      <nav class="nav" aria-label="Breadcrumb">
-        <ul>
-          <li>
-            <a href="/#work" class="is-active">
-              <span class="rule" aria-hidden="true" />
-              <span class="nav-text">Back to all work</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <p class="nav">
+        <a class="nav-link" href={routes.workIndex}>
+          <span class="rule" aria-hidden="true" />
+          <span class="nav-text">Back to all work</span>
+        </a>
+      </p>
     )}
   </div>
 
@@ -120,13 +117,24 @@ const NameTag = variant === "home" ? "h1" : "p";
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  /* Text painted through a background vanishes when forced colours drop backgrounds. */
+  @media (prefers-reduced-motion: reduce), (forced-colors: active) {
     .name-gradient {
       animation: none;
       background: none;
       -webkit-background-clip: unset;
       background-clip: unset;
       color: var(--text);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .name-gradient {
+      color: CanvasText;
+    }
+
+    a.name-gradient {
+      color: LinkText;
     }
   }
 
@@ -146,16 +154,21 @@ const NameTag = variant === "home" ? "h1" : "p";
     margin-top: var(--s-16);
   }
 
-  .nav li + li {
-    margin-top: var(--s-3);
+  /* In-page section links only help while the sidebar stays in view. */
+  .nav--sections {
+    display: none;
   }
 
-  .nav a {
+  .nav li + li {
+    margin-top: var(--s-2);
+  }
+
+  .nav-link {
     display: flex;
     align-items: center;
     gap: var(--s-3);
     width: fit-content;
-    padding: var(--s-1) 0;
+    min-block-size: var(--target-min);
   }
 
   .rule {
@@ -177,30 +190,33 @@ const NameTag = variant === "home" ? "h1" : "p";
     transition: color var(--duration) ease;
   }
 
-  .nav a:hover .rule,
-  .nav a.is-active .rule {
+  .nav-link:hover .rule,
+  .nav-link[aria-current] .rule {
     width: 52px;
     background: var(--text);
   }
 
-  .nav a:hover .nav-text,
-  .nav a.is-active .nav-text {
+  .nav-link:hover .nav-text,
+  .nav-link[aria-current] .nav-text {
     color: var(--text);
   }
 
   .bottom {
     display: flex;
     flex-direction: column;
-    gap: var(--s-4);
+    gap: var(--s-3);
   }
 
   .socials {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s-4);
+    column-gap: var(--s-4);
   }
 
   .socials a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-min);
     font-size: var(--text-meta);
     color: var(--text-muted);
     transition: color var(--duration) ease;
@@ -210,14 +226,31 @@ const NameTag = variant === "home" ? "h1" : "p";
     color: var(--accent);
   }
 
-  /* The sticky column only exists on wide screens; below that it scrolls away. */
+  /*
+    The sticky column only exists on wide screens; below that it scrolls away.
+    It scrolls internally rather than clipping when the viewport is short.
+  */
   @media (min-width: 1024px) {
     .sidebar {
       position: sticky;
       top: 0;
-      height: 100vh;
-      max-height: 100vh;
+      height: 100dvh;
+      overflow-y: auto;
       padding: var(--s-24) 0;
+    }
+
+    .nav--sections {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-height: 800px) {
+    .sidebar {
+      padding: var(--s-12) 0;
+    }
+
+    .nav {
+      margin-top: var(--s-8);
     }
   }
 </style>
@@ -231,9 +264,13 @@ const NameTag = variant === "home" ? "h1" : "p";
         entries
           .filter((entry) => entry.isIntersecting)
           .forEach((entry) => {
-            links.forEach((link) =>
-              link.classList.toggle("is-active", link.dataset.navLink === entry.target.id)
-            );
+            links.forEach((link) => {
+              if (link.dataset.navLink === entry.target.id) {
+                link.setAttribute("aria-current", "location");
+              } else {
+                link.removeAttribute("aria-current");
+              }
+            });
           });
       },
       // Trigger when a section reaches the upper third of the viewport.

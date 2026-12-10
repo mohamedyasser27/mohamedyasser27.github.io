@@ -1,5 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
+import { routes } from "../lib/routes";
 import { pageMeta } from "../lib/seo";
 
 const page = pageMeta.notFound;
@@ -20,12 +21,12 @@ const page = pageMeta.notFound;
     <p class="lead">The link may be broken, or the page may have moved.</p>
     <ul class="links">
       <li>
-        <a href="/" class="inline-link">
+        <a href={routes.home} class="inline-link">
           Go to the home page
         </a>
       </li>
       <li>
-        <a href="/#work" class="inline-link">
+        <a href={routes.workIndex} class="inline-link">
           See selected work
         </a>
       </li>

@@ -18,9 +18,14 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 - Astro 7, fully static, **no UI framework** and no islands. Small behaviours (active nav,
   theme toggle, stack pulse) are plain `<script>` blocks in their component.
-- Plain CSS. `src/styles/global.css` holds every design token and the shared primitives
-  (`.label`, `.meta`, `.muted`, `.prose`, `.inline-link`). Components use scoped `<style>`.
-  If a value isn't a token, it doesn't go in a component (see `DESIGN.md`).
+- Plain CSS. `src/styles/global.css` imports the fonts and three files: `tokens.css`
+  (every design token, plus the breakpoint list), `base.css` (reset, focus, skip link,
+  reduced motion) and `primitives.css` (`.label`, `.meta`, `.muted`, `.sr-only`,
+  `.inline-link`, `.dash-list`, `.rows`/`.row*`, `.prose` incl. Markdown output).
+  Components use scoped `<style>`. If a value isn't a token, it doesn't go in a component
+  (see `DESIGN.md`).
+- Theme: the inline head script sets `data-theme` and adds `.js` to `<html>`; JS-only
+  controls are hidden until `.js` is present.
 - Integrations: `@astrojs/sitemap` and the local `src/integrations/build-guards.ts`.
 
 ## Where things live
@@ -32,11 +37,19 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - `src/lib/seo.ts`: `pageMeta`, `pageTitle`, `pageHead`, `absoluteUrl`, `serializeJsonLd`
   and the JSON-LD builders (`homeJsonLd`, `caseStudyJsonLd`, `breadcrumbJsonLd`, …). Pure
   functions; they take the base URL as an argument (`Astro.site`).
-- `src/data/site.ts`: profile, socials, section nav, bio, experience, stack.
+- `src/lib/routes.ts`: every internal URL (`routes.home`, `routes.workIndex`,
+  `routes.work(id)`). Never hand-write internal paths.
+- `src/lib/work.ts`: `getPublishedWork()` (drafts excluded, sorted by `order`) and
+  `getAdjacentWork(list, id)`. Use these instead of calling `getCollection("work")`.
+- `src/components/`: `Sidebar`, `ThemeToggle`, `StackGrid`, `Section` (home section with
+  labelled heading), `ExperienceItem`, `WorkItem`, `TagList`, `WorkMeta`. `TagList` and
+  `WorkMeta` accept `class` for caller-side spacing.
+- `src/data/site.ts`: profile, socials, section nav, bio, experience, stack. Stack `icon`
+  is typed as a real `simple-icons` export name.
 - `src/content.config.ts` + `src/content/work/*.md`: case studies. `notes:` holds editorial
   to-dos and is never rendered. HTML comments in Markdown **are** rendered into the page,
   and the build guard rejects `TODO` in output, so don't use them for notes.
-- `src/pages/`: `index.astro`, `work/[...slug].astro`, `404.astro`, `robots.txt.ts`.
+- `src/pages/`: `index.astro`, `work/[slug].astro` (case study + prev/next), `404.astro`, `robots.txt.ts`.
 - `src/integrations/build-guards.ts`: fails `astro build` when `SITE_URL` is missing or
   built HTML contains `TODO`, `[[FILL` or `localhost:<port>`.
 - `public/og/default.png`: default 1200×630 share image.
