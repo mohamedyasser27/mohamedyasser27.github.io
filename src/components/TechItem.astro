@@ -1,0 +1,91 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { getTechIcon } from "../lib/tech";
+
+/**
+ * A technology as a list item: logo (or bordered initial) and name. Muted at rest, brand
+ * colour on hover. Inside an element with `data-tech-hover`, hovering or focusing that
+ * element colours the item too.
+ */
+interface Props extends Omit<HTMLAttributes<"li">, "style"> {
+  name: string;
+}
+
+const { name, class: className, ...rest } = Astro.props;
+const { path, light, dark } = getTechIcon(name);
+---
+
+<li
+  class:list={["tech", className]}
+  style={`--brand-light:${light};--brand-dark:${dark}`}
+  {...rest}
+>
+  {path ? (
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d={path} fill="currentColor" />
+    </svg>
+  ) : (
+    <span class="logo initial" aria-hidden="true">
+      {name.charAt(0)}
+    </span>
+  )}
+  <span class="name">{name}</span>
+</li>
+
+<style>
+  .tech {
+    --brand: var(--brand-light);
+    display: flex;
+    align-items: center;
+    gap: var(--tech-gap, var(--s-2));
+    min-width: 0;
+    font-size: var(--text-meta);
+    color: var(--text-muted);
+    transition: color var(--duration) ease;
+  }
+
+  :global([data-theme="dark"]) .tech {
+    --brand: var(--brand-dark);
+  }
+
+  .logo {
+    flex: none;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    /* Slightly muted at rest so the hover reveal reads as a change in state. */
+    opacity: 0.75;
+    transition:
+      opacity var(--duration) ease,
+      transform var(--duration) ease;
+  }
+
+  .initial {
+    display: grid;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1;
+  }
+
+  .name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tech:hover,
+  :global([data-tech-hover]:is(:hover, :focus-within)) .tech {
+    color: var(--brand);
+  }
+
+  .tech:hover .logo,
+  :global([data-tech-hover]:is(:hover, :focus-within)) .logo {
+    opacity: 1;
+  }
+
+  .tech:hover .logo {
+    transform: translateY(-1px);
+  }
+</style>

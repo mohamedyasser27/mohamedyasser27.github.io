@@ -45,8 +45,10 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   `routes.work(id)`). Never hand-write internal paths.
 - `src/lib/work.ts`: `getPublishedWork()` (drafts excluded, sorted by `order`) and
   `getAdjacentWork(list, id)`. Use these instead of calling `getCollection("work")`.
+- `src/lib/tech.ts`: `getTechIcon(name)`, the logo and brand colours for a technology.
 - `src/components/`: `Sidebar`, `ThemeToggle`, `StackGrid`, `Section` (home section with
-  labelled heading), `ExperienceItem`, `WorkItem`, `TagList`, `WorkMeta`. `TagList` and
+  labelled heading), `ExperienceItem`, `WorkItem`, `TagList`, `TechItem` (logo + name,
+  used by `StackGrid` and `TagList`), `WorkMeta`. `TagList` and
   `WorkMeta` accept `class` for caller-side spacing.
 - `src/data/site.ts`: profile, socials, section nav, bio, experience, stack. Stack `icon`
   is typed as a real `simple-icons` export name.

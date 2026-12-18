@@ -49,8 +49,9 @@ name shimmer (see Motion). The accent is a warm rust — `#9C3D17` on light, `#E
 dark — and it appears only on interactive elements: link hover, focus rings, the hovered
 work title.
 
-Brand colours in the Stack section are the other exception. Those come from Simple Icons
-and are per-logo, not part of the palette.
+Brand colours on technology logos are the other exception. Those come from Simple Icons
+and are per-logo, not part of the palette. In Experience and Selected work they show on
+hover only; hovering a work row colours all of its logos, because the whole row is one link.
 
 ## Links and targets
 
@@ -66,7 +67,7 @@ deliberate exceptions:
 - **The sidebar name shimmers**: a slow gradient sweep (6s loop) between `--shine-edge`
   and `--shine-mid`. On sub pages it stops on hover, where the name is a link home. In
   forced-colours mode it becomes plain text.
-- **The stack logos pulse** from muted to brand colour as they scroll into view, 1200ms
+- **The Stack section logos pulse** from muted to brand colour as they scroll into view, 1200ms
   each. Logos that enter together are staggered 55ms apart. Hovering mid-pulse cancels
   the animation and holds the brand colour.
 
@@ -77,7 +78,7 @@ Everything is disabled under `prefers-reduced-motion: reduce`.
 - No cards or drop shadows. The name shimmer is the only gradient.
 - No border radius above 4px.
 - No second accent colour.
-- No icon grids anywhere except the Stack section.
+- No icon grids anywhere except the Stack section. Elsewhere logos sit inline in `TagList`.
 - No animation on page load other than the name shimmer, no scroll reveal of text, no
   parallax.
 - No third-party fonts, analytics, or embeds without deciding it's worth the request.
@@ -104,3 +105,7 @@ since they have no Simple Icons entry.
 If a brand's official colour is black, near-black, or too pale to read, set a `light` or
 `dark` override on that entry. That's why Bun, Radix, Temporal, Next.js, OpenTelemetry,
 Sentry, Odoo, React, Go, Vitest, and GSAP carry overrides.
+
+Experience and case study `stack` names find their logo by name, ignoring a trailing
+version ("React 19" uses "React"). For a technology that isn't in the Stack section, add it
+to `otherTech` in the same file.

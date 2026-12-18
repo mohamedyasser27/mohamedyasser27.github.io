@@ -14,7 +14,7 @@ const { entry, index } = Astro.props;
 const { title, summary, period, figure, stack } = entry.data;
 ---
 
-<li class="row work-row">
+<li class="row work-row" data-tech-hover>
   <p class="meta row-meta">{String(index + 1).padStart(2, "0")}</p>
   <div>
     <h3 class="row-title">
@@ -37,7 +37,8 @@ const { title, summary, period, figure, stack } = entry.data;
     margin-top: var(--s-4);
   }
 
-  /* The whole row is the click target; the colour change follows the title. */
+  /* The whole row is the click target; the title and the stack logos (via
+     `data-tech-hover`, since the link covers them) change colour together. */
   .work-row {
     position: relative;
   }

@@ -128,3 +128,15 @@ export const stack: { label: string; items: StackItem[] }[] = [
     ],
   },
 ];
+
+/**
+ * Technologies named in experience or case studies that aren't in the Stack section.
+ * Only used to find their logo; a name listed in neither place renders as an initial.
+ */
+export const otherTech: StackItem[] = [
+  { name: "shadcn/ui", icon: "siShadcnui", dark: "#F5F5F5" },
+  { name: "GraphQL Codegen", icon: "siGraphql" },
+  { name: "GSAP ScrollTrigger", icon: "siGreensock", light: "#6B9E02" },
+  { name: "Docusaurus", icon: "siDocusaurus", light: "#2B9A45" },
+  { name: "Cloudflare Pages", icon: "siCloudflarepages" },
+];

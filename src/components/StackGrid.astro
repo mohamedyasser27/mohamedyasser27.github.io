@@ -1,24 +1,13 @@
 ---
-import * as simpleIcons from "simple-icons";
-import { stack, type StackItem } from "../data/site";
-
-function resolve(item: StackItem) {
-  // `icon` is typed as a real export name, so this lookup can't miss.
-  const icon = item.icon ? simpleIcons[item.icon] : null;
-  const base = icon ? `#${icon.hex}` : "currentColor";
-  return {
-    path: icon?.path ?? null,
-    light: item.light ?? base,
-    dark: item.dark ?? base,
-  };
-}
+import TechItem from "./TechItem.astro";
+import { stack } from "../data/site";
 
 const slug = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 const groups = stack.map((group) => ({
   label: group.label,
   headingId: `stack-${slug(group.label)}`,
-  items: group.items.map((item) => ({ item, ...resolve(item) })),
+  items: group.items,
 }));
 ---
 
@@ -29,19 +18,8 @@ const groups = stack.map((group) => ({
         {group.label}
       </h3>
       <ul class="grid">
-        {group.items.map(({ item, path, light, dark }) => (
-          <li class="chip" data-chip style={`--brand-light:${light};--brand-dark:${dark}`}>
-            {path ? (
-              <svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d={path} fill="currentColor" />
-              </svg>
-            ) : (
-              <span class="logo initial" aria-hidden="true">
-                {item.name.charAt(0)}
-              </span>
-            )}
-            <span class="name">{item.name}</span>
-          </li>
+        {group.items.map(({ name }) => (
+          <TechItem name={name} class="chip" data-chip />
         ))}
       </ul>
     </section>
@@ -66,54 +44,7 @@ const groups = stack.map((group) => ({
   }
 
   .chip {
-    --brand: var(--brand-light);
-    display: flex;
-    align-items: center;
-    gap: var(--s-3);
-    min-width: 0;
-    color: var(--text-muted);
-    transition: color var(--duration) ease;
-  }
-
-  :global([data-theme="dark"]) .chip {
-    --brand: var(--brand-dark);
-  }
-
-  .logo {
-    flex: none;
-    width: var(--icon-size);
-    height: var(--icon-size);
-    /* Slightly muted at rest so the hover reveal reads as a change in state. */
-    opacity: 0.75;
-    transition:
-      opacity var(--duration) ease,
-      transform var(--duration) ease;
-  }
-
-  .initial {
-    display: grid;
-    place-items: center;
-    border: 1px solid currentColor;
-    border-radius: var(--radius);
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    line-height: 1;
-  }
-
-  .name {
-    font-size: var(--text-meta);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .chip:hover {
-    color: var(--brand);
-  }
-
-  .chip:hover .logo {
-    opacity: 1;
-    transform: translateY(-1px);
+    --tech-gap: var(--s-3);
   }
 
   /* One-shot colour pulse as each chip enters the viewport. */
