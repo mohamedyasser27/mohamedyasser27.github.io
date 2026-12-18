@@ -67,9 +67,9 @@ deliberate exceptions:
 - **The sidebar name shimmers**: a slow gradient sweep (6s loop) between `--shine-edge`
   and `--shine-mid`. On sub pages it stops on hover, where the name is a link home. In
   forced-colours mode it becomes plain text.
-- **The Stack section logos pulse** from muted to brand colour as they scroll into view, 1200ms
-  each. Logos that enter together are staggered 55ms apart. Hovering mid-pulse cancels
-  the animation and holds the brand colour.
+- **The Stack section logos pulse** from muted to brand colour, all together, when the
+  section scrolls into view (1200ms, no stagger). Hovering mid-pulse cancels the animation
+  and holds the brand colour.
 
 Everything is disabled under `prefers-reduced-motion: reduce`.
 

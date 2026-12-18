@@ -11,7 +11,7 @@ const groups = stack.map((group) => ({
 }));
 ---
 
-<div class="stack">
+<div class="stack" data-stack>
   {groups.map((group) => (
     <section class="group" aria-labelledby={group.headingId}>
       <h3 id={group.headingId} class="meta group-label">
@@ -47,7 +47,7 @@ const groups = stack.map((group) => ({
     --tech-gap: var(--s-3);
   }
 
-  /* One-shot colour pulse as each chip enters the viewport. */
+  /* Colour pulse, played by every chip together when the section enters the viewport. */
   @keyframes brand-pulse {
     0% {
       color: var(--text-muted);
@@ -65,8 +65,6 @@ const groups = stack.map((group) => ({
 
   .chip.is-pulsing {
     animation: brand-pulse 1200ms ease-out both;
-    /* --i is the chip's position within the batch that entered the viewport together. */
-    animation-delay: calc(var(--i, 0) * 55ms);
   }
 
   /* Hovering mid-pulse should win. */
@@ -83,31 +81,26 @@ const groups = stack.map((group) => ({
 </style>
 
 <script>
+  const stack = document.querySelector<HTMLElement>("[data-stack]");
   const chips = document.querySelectorAll<HTMLElement>("[data-chip]");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (chips.length && !reduced) {
+  if (stack && !reduced) {
     // The class is removed once the animation finishes so hover takes over again,
     // and so the pulse can replay if the section is scrolled back into view.
     chips.forEach((chip) =>
       chip.addEventListener("animationend", () => chip.classList.remove("is-pulsing"))
     );
 
+    // Watch the section rather than each chip, so they all pulse at the same moment. The
+    // threshold is low enough to be reached when the section is taller than the screen.
     const observer = new IntersectionObserver(
-      (entries) => {
-        // Stagger only the chips that arrived together, so a chip never waits on
-        // others that entered the viewport earlier (or are still below it).
-        entries
-          .filter((entry) => entry.isIntersecting)
-          .forEach((entry, i) => {
-            const chip = entry.target as HTMLElement;
-            chip.style.setProperty("--i", String(i));
-            chip.classList.add("is-pulsing");
-          });
+      ([entry]) => {
+        if (entry?.isIntersecting) chips.forEach((chip) => chip.classList.add("is-pulsing"));
       },
-      { threshold: 0.6 }
+      { threshold: 0.35 }
     );
 
-    chips.forEach((chip) => observer.observe(chip));
+    observer.observe(stack);
   }
 </script>
