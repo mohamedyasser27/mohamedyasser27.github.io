@@ -39,6 +39,12 @@
   --s-16: 4rem;
   --s-24: 6rem;
 
+  /* Vertical rhythm for text: the closer two things belong, the closer they sit. */
+  --gap-tight: var(--s-1); /* heading → its text */
+  --gap-item: var(--s-2); /* list item → list item */
+  --gap-block: var(--s-4); /* paragraph → paragraph, list or date */
+  --gap-group: var(--s-6); /* text → a different kind of content, e.g. the stack */
+
   --measure: 68ch;
   --page-max: 1140px;
   --radius: 3px;

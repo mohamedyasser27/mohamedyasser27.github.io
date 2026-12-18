@@ -36,6 +36,14 @@ Six sizes exist and that's all: display, h1, title, body, meta, label. Body text
 capped at `68ch`. Tracking has three tokens: display, title (page `<h1>`) and label
 (uppercase labels).
 
+## Text spacing
+
+Spacing works like a Word document: a heading sits close to the text it introduces, and the
+gap grows as the content changes. Use the four `--gap-*` tokens between text, not raw
+spacing steps: `tight` (heading to its text, 4px), `item` (list items, 8px), `block`
+(paragraphs, lists, dates, 16px) and `group` (text to a different kind of content such as
+the stack, 24px).
+
 ## Colour
 
 Light and dark are both first-class, toggled in the sidebar and persisted to

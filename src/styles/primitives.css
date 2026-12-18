@@ -63,7 +63,7 @@
 .prose ul {
   display: flex;
   flex-direction: column;
-  gap: var(--s-3);
+  gap: var(--gap-item);
 }
 
 .dash-list > li,
@@ -111,7 +111,7 @@
 }
 
 .row-summary {
-  margin-top: var(--s-2);
+  margin-top: var(--gap-tight);
   max-width: var(--measure);
 }
 
@@ -128,12 +128,12 @@
 }
 
 .prose p + p {
-  margin-top: var(--s-4);
+  margin-top: var(--gap-block);
 }
 
 .prose h2 {
   margin-top: var(--s-12);
-  margin-bottom: var(--s-4);
+  margin-bottom: var(--gap-tight);
   font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: var(--tracking-label);
@@ -146,8 +146,7 @@
 }
 
 .prose ul {
-  margin: var(--s-4) 0;
-  gap: var(--s-2);
+  margin: var(--gap-block) 0;
 }
 
 .prose code {

@@ -20,17 +20,15 @@ const { items, hint, class: className, ...rest } = Astro.props;
 
 <style>
   .tags {
+    --tech-row-gap: var(--s-3);
+    --tech-column-gap: var(--s-4);
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s-2) var(--s-4);
+    gap: var(--tech-row-gap) var(--tech-column-gap);
   }
 
   .tag {
     font-family: var(--font-mono);
-  }
-
-  .tag[data-tech-hint] {
-    position: relative;
   }
 
   /* Sits under the name only, and is revealed left to right. */

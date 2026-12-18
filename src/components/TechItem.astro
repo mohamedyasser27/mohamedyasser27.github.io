@@ -41,6 +41,7 @@ const { description, path, light, dark } = getTech(name);
 <style>
   .tech {
     --brand: var(--brand-light);
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--tech-gap, var(--s-2));
@@ -48,6 +49,14 @@ const { description, path, light, dark } = getTech(name);
     font-size: var(--text-meta);
     color: var(--text-muted);
     transition: color var(--duration) ease;
+  }
+
+  /* Extends the hover area halfway into the list's gaps, so neighbouring items meet with
+     no dead space between them. The list sets both gaps. */
+  .tech::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--tech-row-gap, 0px) / -2) calc(var(--tech-column-gap, 0px) / -2);
   }
 
   /* Only items with a tooltip. In Selected work the row's link keeps its pointer cursor. */
