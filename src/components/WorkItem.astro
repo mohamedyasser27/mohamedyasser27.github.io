@@ -51,6 +51,8 @@ const { title, summary, period, figure, stack } = entry.data;
     content: "";
     position: absolute;
     inset: 0;
+    /* Above the logos, whose opacity would otherwise lift them over the link. */
+    z-index: 1;
   }
 
   .work-row:hover .work-link,
