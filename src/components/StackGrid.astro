@@ -49,32 +49,36 @@ const groups = stack.map((group) => ({
 
   /* Colour pulse, played by every chip together when the section enters the viewport. */
   @keyframes brand-pulse {
-    0% {
-      color: var(--text-muted);
-      opacity: 0.75;
-    }
     40% {
       color: var(--brand);
-      opacity: 1;
-    }
-    100% {
-      color: var(--text-muted);
-      opacity: 0.75;
     }
   }
 
+  @keyframes logo-pulse {
+    40% {
+      opacity: 1;
+    }
+  }
+
+  /* Both keyframes start and end at the resting style, so nothing jumps when the class
+     is removed. */
   .chip.is-pulsing {
-    animation: brand-pulse 1200ms ease-out both;
+    animation: brand-pulse 1200ms ease-out;
+  }
+
+  .chip.is-pulsing :global(.logo) {
+    animation: logo-pulse 1200ms ease-out;
   }
 
   /* Hovering mid-pulse should win. */
-  .chip.is-pulsing:hover {
+  .chip.is-pulsing:hover,
+  .chip.is-pulsing:hover :global(.logo) {
     animation: none;
-    color: var(--brand);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .chip.is-pulsing {
+    .chip.is-pulsing,
+    .chip.is-pulsing :global(.logo) {
       animation: none;
     }
   }
