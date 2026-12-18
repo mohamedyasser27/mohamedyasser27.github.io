@@ -72,6 +72,8 @@
   --text-muted: #6c6c72;
   --accent: #9c3d17;
   --selection: #f0dbd0;
+  /* Wavy tooltip hint in Experience. */
+  --hint: #c79a00;
   /* The sidebar name's shimmer: edge → middle → edge. */
   --shine-edge: var(--text);
   --shine-mid: var(--text-muted);
@@ -86,6 +88,7 @@
   --text-muted: #97979e;
   --accent: #ef8a5f;
   --selection: #3a2419;
+  --hint: #f5c542;
   --shine-edge: #ffffff;
   --shine-mid: #f99999;
 }

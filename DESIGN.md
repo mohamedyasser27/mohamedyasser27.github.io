@@ -59,9 +59,20 @@ Links inside running text are underlined (muted underline, accent on hover), so 
 never rely on colour alone. Every link and button has at least a 24px hit area, 44px on
 touch screens (`--target-min`).
 
+## Tooltips
+
+Only technology items have one: a single line saying what the thing is, above the item (or
+below when there's no room). It's flat, `--bg-subtle` with a hairline border. It appears on
+hover, or on tap on touch screens, and screen readers get the same text from the item.
+
+To hint that they exist, a yellow wavy line (`--hint`) draws itself under "TypeScript" in
+Experience the first time it scrolls into view (350ms), then stays. It's the only use of
+that colour.
+
 ## Motion
 
-Transitions are 225ms (`--duration`), colour and size only. Two animations are
+Transitions are 225ms (`--duration`), colour and size only, plus the technology tooltip's
+fade. Two animations are
 deliberate exceptions:
 
 - **The sidebar name shimmers**: a slow gradient sweep (6s loop) between `--shine-edge`
@@ -97,8 +108,8 @@ the page, and the build fails if a page contains `TODO`.
 
 ## Adding a stack item
 
-Add an entry to `stack` in `src/data/site.ts` with the export name from `simple-icons`
-(for example `siRedis`). The name is type-checked, so a typo fails `bun run check`. Omit
+Add an entry to `stack` in `src/data/site.ts` with a one-line `description` (required; plain
+words, no full stop) and the export name from `simple-icons` (for example `siRedis`). The name is type-checked, so a typo fails `bun run check`. Omit
 `icon` and it renders a bordered initial instead, which is what `gqlgen` and `Zustand` do
 since they have no Simple Icons entry.
 

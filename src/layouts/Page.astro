@@ -1,6 +1,7 @@
 ---
 import Layout, { type Props as LayoutProps } from "./Layout.astro";
 import Sidebar from "../components/Sidebar.astro";
+import TechTooltip from "../components/TechTooltip.astro";
 
 interface Props extends LayoutProps {
   variant?: "home" | "sub";
@@ -16,6 +17,7 @@ const { variant = "home", ...head } = Astro.props;
       <slot />
     </main>
   </div>
+  <TechTooltip />
 </Layout>
 
 <style>

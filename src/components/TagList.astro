@@ -5,14 +5,16 @@ import TechItem from "./TechItem.astro";
 /** Inline monospace list of technologies with their logos. Spacing around it is the caller's. */
 interface Props extends HTMLAttributes<"ul"> {
   items: readonly string[];
+  /** Item that gets a wavy underline, drawn on first view, hinting at the tooltips. */
+  hint?: string;
 }
 
-const { items, class: className, ...rest } = Astro.props;
+const { items, hint, class: className, ...rest } = Astro.props;
 ---
 
 <ul class:list={["tags", className]} {...rest}>
   {items.map((item) => (
-    <TechItem name={item} class="tag" />
+    <TechItem name={item} class="tag" data-tech-hint={item === hint ? "" : undefined} />
   ))}
 </ul>
 
@@ -26,4 +28,44 @@ const { items, class: className, ...rest } = Astro.props;
   .tag {
     font-family: var(--font-mono);
   }
+
+  .tag[data-tech-hint] {
+    position: relative;
+  }
+
+  /* Sits under the name only, and is revealed left to right. */
+  .tag[data-tech-hint]::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: calc(-1 * var(--s-1));
+    left: calc(var(--icon-size) + var(--s-2));
+    height: 4px;
+    background: var(--hint);
+    /* One 8px wave, repeated; the mask lets the colour come from the token. */
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Cpath d='M-4 2Q-2 4.5 0 2T4 2T8 2T12 2' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E")
+      repeat-x left center / 8px 4px;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 350ms ease-out 100ms;
+  }
+
+  .tag[data-tech-hint].is-drawn::after {
+    clip-path: inset(0);
+  }
 </style>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-drawn");
+        // Draw once; the line then stays.
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 1, rootMargin: "0px 0px -10% 0px" }
+  );
+
+  document.querySelectorAll("[data-tech-hint]").forEach((item) => observer.observe(item));
+</script>

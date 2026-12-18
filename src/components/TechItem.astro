@@ -1,21 +1,22 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { getTechIcon } from "../lib/tech";
+import { getTech } from "../lib/tech";
 
 /**
  * A technology as a list item: logo (or bordered initial) and name. Muted at rest, brand
  * colour on hover. Inside an element with `data-tech-hover`, hovering or focusing that
- * element colours the item too.
+ * element colours the item too. TechTooltip shows the description.
  */
 interface Props extends Omit<HTMLAttributes<"li">, "style"> {
   name: string;
 }
 
 const { name, class: className, ...rest } = Astro.props;
-const { path, light, dark } = getTechIcon(name);
+const { description, path, light, dark } = getTech(name);
 ---
 
 <li
+  data-tech
   class:list={["tech", className]}
   style={`--brand-light:${light};--brand-dark:${dark}`}
   {...rest}
@@ -30,6 +31,11 @@ const { path, light, dark } = getTechIcon(name);
     </span>
   )}
   <span class="name">{name}</span>
+  {description && (
+    <span class="sr-only" data-tech-description>
+      {description}
+    </span>
+  )}
 </li>
 
 <style>
@@ -42,6 +48,11 @@ const { path, light, dark } = getTechIcon(name);
     font-size: var(--text-meta);
     color: var(--text-muted);
     transition: color var(--duration) ease;
+  }
+
+  /* Only items with a tooltip. In Selected work the row's link keeps its pointer cursor. */
+  .tech:has([data-tech-description]) {
+    cursor: help;
   }
 
   :global([data-theme="dark"]) .tech {

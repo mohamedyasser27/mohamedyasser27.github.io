@@ -1,0 +1,88 @@
+---
+/**
+ * The one tooltip shared by every TechItem on the page. It shows the item's
+ * `[data-tech-description]` text, which screen readers get from the item itself.
+ */
+---
+
+<div class="tooltip" data-tech-tooltip aria-hidden="true"></div>
+
+<style>
+  .tooltip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--s-4));
+    padding: var(--s-1) var(--s-3);
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: var(--text-meta);
+    line-height: var(--leading-snug);
+    color: var(--text);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration) ease,
+      visibility var(--duration);
+  }
+
+  .tooltip.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+</style>
+
+<script>
+  const tooltip = document.querySelector<HTMLElement>("[data-tech-tooltip]");
+
+  if (tooltip) {
+    const edge = 16;
+    const offset = 8;
+    let current: Element | null = null;
+
+    const show = (item: Element | null) => {
+      if (item === current) return;
+      current = item;
+
+      const text = item?.querySelector("[data-tech-description]")?.textContent;
+      tooltip.classList.toggle("is-visible", Boolean(text));
+      if (!item || !text) return;
+
+      tooltip.textContent = text;
+      const target = item.getBoundingClientRect();
+      const { width, height } = tooltip.getBoundingClientRect();
+      const maxLeft = document.documentElement.clientWidth - width - edge;
+      const above = target.top - height - offset;
+      const left = Math.max(edge, Math.min(target.left, maxLeft));
+      const top = above >= edge ? above : target.bottom + offset;
+      tooltip.style.translate = `${left}px ${top}px`;
+    };
+
+    // Hit-test every layer rather than using the event target: in Selected work the row's
+    // link covers the items, and it has to stay clickable.
+    const track = (event: PointerEvent) =>
+      show(
+        document
+          .elementsFromPoint(event.clientX, event.clientY)
+          .map((element) => element.closest("[data-tech]"))
+          .find(Boolean) ?? null
+      );
+
+    const hide = () => show(null);
+
+    document.addEventListener("pointermove", track, { passive: true });
+    // Touch has no hover, so a tap shows the tooltip and a tap elsewhere hides it.
+    document.addEventListener("pointerdown", track, { passive: true });
+    document.documentElement.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") hide();
+    });
+    document.addEventListener("scroll", hide, { passive: true });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") hide();
+    });
+  }
+</script>

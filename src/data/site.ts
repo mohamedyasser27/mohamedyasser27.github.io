@@ -68,6 +68,8 @@ export type SimpleIconName = Extract<keyof typeof SimpleIcons, `si${string}`>;
 
 export interface StackItem {
   name: string;
+  /** One plain line saying what it is, shown in the tooltip. */
+  description: string;
   /** Export name from `simple-icons`. Omit to render a text-only chip. */
   icon?: SimpleIconName;
   /**
@@ -82,61 +84,196 @@ export const stack: { label: string; items: StackItem[] }[] = [
   {
     label: "Daily",
     items: [
-      { name: "TypeScript", icon: "siTypescript" },
-      { name: "React", icon: "siReact", light: "#1F9FBF" },
-      { name: "Go", icon: "siGo", light: "#0092B8" },
-      { name: "PostgreSQL", icon: "siPostgresql" },
-      { name: "GraphQL", icon: "siGraphql" },
-      { name: "Tailwind", icon: "siTailwindcss" },
-      { name: "Vite", icon: "siVite" },
-      { name: "TanStack Query", icon: "siReactquery" },
+      { name: "TypeScript", description: "JavaScript with static types", icon: "siTypescript" },
+      {
+        name: "React",
+        description: "Library for building user interfaces from components",
+        icon: "siReact",
+        light: "#1F9FBF",
+      },
+      {
+        name: "Go",
+        description: "Compiled language for fast, simple backend services",
+        icon: "siGo",
+        light: "#0092B8",
+      },
+      { name: "PostgreSQL", description: "Open-source relational database", icon: "siPostgresql" },
+      {
+        name: "GraphQL",
+        description: "Query language that lets clients ask for exactly the data they need",
+        icon: "siGraphql",
+      },
+      {
+        name: "Tailwind",
+        description: "CSS framework built from small utility classes",
+        icon: "siTailwindcss",
+      },
+      { name: "Vite", description: "Fast dev server and build tool for web apps", icon: "siVite" },
+      {
+        name: "TanStack Query",
+        description: "Fetches, caches and syncs server data in the UI",
+        icon: "siReactquery",
+      },
     ],
   },
   {
     label: "Regularly",
     items: [
-      { name: "Node.js", icon: "siNodedotjs" },
-      { name: "Bun", icon: "siBun", light: "#14151A", dark: "#FBF0DF" },
-      { name: "gqlgen" },
-      { name: "Docker", icon: "siDocker" },
-      { name: "GitHub Actions", icon: "siGithubactions" },
-      { name: "Vitest", icon: "siVitest", light: "#0FA958" },
-      { name: "Testing Library", icon: "siTestinglibrary" },
-      { name: "MSW", icon: "siMockserviceworker" },
-      { name: "Zod", icon: "siZod" },
-      { name: "Zustand" },
-      { name: "i18next", icon: "siI18next" },
-      { name: "Radix", icon: "siRadixui", dark: "#F5F5F5" },
-      { name: "Sentry", icon: "siSentry", dark: "#9E86FF" },
-      { name: "Ory Kratos", icon: "siOry" },
-      { name: "Auth0", icon: "siAuth0" },
+      {
+        name: "Node.js",
+        description: "Runtime for running JavaScript on the server",
+        icon: "siNodedotjs",
+      },
+      {
+        name: "Bun",
+        description: "All-in-one JavaScript runtime, bundler and package manager",
+        icon: "siBun",
+        light: "#14151A",
+        dark: "#FBF0DF",
+      },
+      { name: "gqlgen", description: "Generates type-safe GraphQL servers in Go" },
+      { name: "Docker", description: "Packages apps into portable containers", icon: "siDocker" },
+      {
+        name: "GitHub Actions",
+        description: "Automates builds, tests and deploys from a GitHub repo",
+        icon: "siGithubactions",
+      },
+      {
+        name: "Vitest",
+        description: "Test runner built on Vite",
+        icon: "siVitest",
+        light: "#0FA958",
+      },
+      {
+        name: "Testing Library",
+        description: "Tests interfaces the way people use them",
+        icon: "siTestinglibrary",
+      },
+      {
+        name: "MSW",
+        description: "Mocks APIs by intercepting network requests",
+        icon: "siMockserviceworker",
+      },
+      {
+        name: "Zod",
+        description: "Validates data against TypeScript-first schemas",
+        icon: "siZod",
+      },
+      { name: "Zustand", description: "Small state management library for React" },
+      { name: "i18next", description: "Translation and localisation framework", icon: "siI18next" },
+      {
+        name: "Radix",
+        description: "Accessible, unstyled React components",
+        icon: "siRadixui",
+        dark: "#F5F5F5",
+      },
+      {
+        name: "Sentry",
+        description: "Error tracking and performance monitoring",
+        icon: "siSentry",
+        dark: "#9E86FF",
+      },
+      { name: "Ory Kratos", description: "Self-hosted login and user management", icon: "siOry" },
+      { name: "Auth0", description: "Hosted login and authorisation service", icon: "siAuth0" },
     ],
   },
   {
     label: "Worked with",
     items: [
-      { name: "Python", icon: "siPython" },
-      { name: "Odoo", icon: "siOdoo", dark: "#B98CAC" },
-      { name: "Temporal", icon: "siTemporal", dark: "#E8E8EA" },
-      { name: "Redis", icon: "siRedis" },
-      { name: "OpenTelemetry", icon: "siOpentelemetry", light: "#4F62AD", dark: "#F5A800" },
-      { name: "Next.js", icon: "siNextdotjs", dark: "#F5F5F5" },
-      { name: "Astro", icon: "siAstro" },
-      { name: "GSAP", icon: "siGreensock", light: "#6B9E02" },
-      { name: "Flutter", icon: "siFlutter" },
-      { name: "Kubernetes", icon: "siKubernetes" },
+      {
+        name: "Python",
+        description: "General-purpose language for scripts, services and data",
+        icon: "siPython",
+      },
+      {
+        name: "Odoo",
+        description: "Open-source suite of business apps, including ERP",
+        icon: "siOdoo",
+        dark: "#B98CAC",
+      },
+      {
+        name: "Temporal",
+        description: "Runs long workflows that survive crashes and retries",
+        icon: "siTemporal",
+        dark: "#E8E8EA",
+      },
+      {
+        name: "Redis",
+        description: "In-memory data store for caching and queues",
+        icon: "siRedis",
+      },
+      {
+        name: "OpenTelemetry",
+        description: "Open standard for traces, metrics and logs",
+        icon: "siOpentelemetry",
+        light: "#4F62AD",
+        dark: "#F5A800",
+      },
+      {
+        name: "Next.js",
+        description: "React framework with routing and server rendering",
+        icon: "siNextdotjs",
+        dark: "#F5F5F5",
+      },
+      {
+        name: "Astro",
+        description: "Framework for fast, content-focused sites, including this one",
+        icon: "siAstro",
+      },
+      {
+        name: "GSAP",
+        description: "JavaScript animation library",
+        icon: "siGreensock",
+        light: "#6B9E02",
+      },
+      {
+        name: "Flutter",
+        description: "Toolkit for building mobile, web and desktop apps from one codebase",
+        icon: "siFlutter",
+      },
+      {
+        name: "Kubernetes",
+        description: "Runs and scales containers across many machines",
+        icon: "siKubernetes",
+      },
     ],
   },
 ];
 
 /**
  * Technologies named in experience or case studies that aren't in the Stack section.
- * Only used to find their logo; a name listed in neither place renders as an initial.
+ * Only used to find their logo and description; a name listed in neither place renders as
+ * an initial with no tooltip.
  */
 export const otherTech: StackItem[] = [
-  { name: "shadcn/ui", icon: "siShadcnui", dark: "#F5F5F5" },
-  { name: "GraphQL Codegen", icon: "siGraphql" },
-  { name: "GSAP ScrollTrigger", icon: "siGreensock", light: "#6B9E02" },
-  { name: "Docusaurus", icon: "siDocusaurus", light: "#2B9A45" },
-  { name: "Cloudflare Pages", icon: "siCloudflarepages" },
+  {
+    name: "shadcn/ui",
+    description: "Copy-in React components built with Tailwind",
+    icon: "siShadcnui",
+    dark: "#F5F5F5",
+  },
+  {
+    name: "GraphQL Codegen",
+    description: "Generates typed code from GraphQL schemas and queries",
+    icon: "siGraphql",
+  },
+  {
+    name: "GSAP ScrollTrigger",
+    description: "GSAP plugin that ties animations to scrolling",
+    icon: "siGreensock",
+    light: "#6B9E02",
+  },
+  {
+    name: "Docusaurus",
+    description: "Static site generator for documentation",
+    icon: "siDocusaurus",
+    light: "#2B9A45",
+  },
+  {
+    name: "Cloudflare Pages",
+    description: "Hosting for static sites on Cloudflare's network",
+    icon: "siCloudflarepages",
+  },
+  { name: "next-intl", description: "Translations for Next.js apps" },
+  { name: "Octokit", description: "GitHub's official API client" },
 ];
