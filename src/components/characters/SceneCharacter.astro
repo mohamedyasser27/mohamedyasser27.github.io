@@ -3,8 +3,9 @@
   A pixel-art scene beside a row. Each sheet in src/assets/character holds 8 frames of
   40×40 unless `customSheets` says otherwise, one sheet per theme (`<sheet>-light.png`,
   `<sheet>-dark.png`). Scroll position picks the frame: the first as the scene comes into
-  view, the last once it is well up the screen, and backwards when scrolling up. Without JS,
-  or with reduced motion, it shows the last frame. Decorative.
+  view, the last once it is well up the screen, and backwards when scrolling up. With `play`
+  (case studies) it is larger and plays once by itself when it comes into view; hovering
+  replays it. Without JS, or with reduced motion, it shows the last frame. Decorative.
 */
 import type { ImageMetadata } from "astro";
 
@@ -22,9 +23,11 @@ interface SheetSize {
 
 interface Props {
   sheet: SceneSheet;
+  /** Large, and plays once by itself instead of following the scroll. */
+  play?: boolean;
 }
 
-const { sheet } = Astro.props;
+const { sheet, play = false } = Astro.props;
 
 const customSheets: Partial<Record<SceneSheet, SheetSize>> = {
   "laptop-fix": { frames: 22, width: 56, height: 46, small: true },
@@ -47,7 +50,7 @@ const sheetUrl = (theme: "light" | "dark") => {
 ---
 
 <span
-  class:list={["scene", { small }]}
+  class:list={["scene", { small: small && !play, play }]}
   style={{
     "--sheet-light": sheetUrl("light"),
     "--sheet-dark": sheetUrl("dark"),
@@ -55,7 +58,8 @@ const sheetUrl = (theme: "light" | "dark") => {
     "--columns": width,
     "--rows": height,
   }}
-  data-scene={sheet}
+  data-scene={play ? undefined : sheet}
+  data-scene-play={play ? sheet : undefined}
   data-frames={frames}
   aria-hidden="true"
 ></span>
@@ -87,10 +91,20 @@ const sheetUrl = (theme: "light" | "dark") => {
       --pixel: calc(var(--character-size-small) / 20);
     }
   }
+
+  .play {
+    --pixel: calc(var(--character-size-large) / 20);
+  }
 </style>
 
 <script>
-  import { bindCharacterScroll, characterMatchMedia } from "../../lib/gsap";
+  import {
+    bindCharacterScroll,
+    characterMatchMedia,
+    gsap,
+    SCENE_FRAME_MS,
+    ScrollTrigger,
+  } from "../../lib/gsap";
 
   characterMatchMedia(({ reduceMotion }) => {
     const stop: (() => void)[] = [];
@@ -108,6 +122,35 @@ const sheetUrl = (theme: "light" | "dark") => {
       }
 
       stop.push(bindCharacterScroll(scene, paint));
+    });
+
+    document.querySelectorAll<HTMLElement>("[data-scene-play]").forEach((scene) => {
+      const lastFrame = Number(scene.dataset.frames) - 1;
+      const state = { frame: reduceMotion ? lastFrame : 0 };
+      const paint = () => scene.style.setProperty("--frame", String(state.frame));
+      paint();
+      if (reduceMotion) return;
+
+      const tween = gsap.to(state, {
+        frame: lastFrame,
+        duration: (lastFrame * SCENE_FRAME_MS) / 1000,
+        ease: `steps(${lastFrame})`,
+        snap: "frame",
+        paused: true,
+        onUpdate: paint,
+      });
+      const replay = () => {
+        if (!tween.isActive()) tween.restart();
+      };
+
+      ScrollTrigger.create({
+        trigger: scene,
+        start: "center bottom",
+        once: true,
+        onEnter: () => tween.play(),
+      });
+      scene.addEventListener("pointerenter", replay);
+      stop.push(() => scene.removeEventListener("pointerenter", replay));
     });
 
     return () => stop.forEach((off) => off());

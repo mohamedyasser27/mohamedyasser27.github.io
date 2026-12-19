@@ -1,9 +1,12 @@
 ---
 import { render } from "astro:content";
 import Page from "../../layouts/Page.astro";
+import CourierCharacter from "../../components/characters/CourierCharacter.astro";
+import SceneCharacter from "../../components/characters/SceneCharacter.astro";
 import Contact from "../../components/ui/Contact.astro";
 import TagList from "../../components/ui/TagList.astro";
 import WorkMeta from "../../components/ui/WorkMeta.astro";
+import { workScenes } from "../../data/work-scenes";
 import { routes } from "../../lib/routes";
 import { caseStudyJsonLd } from "../../lib/seo";
 import { getAdjacentWork, getPublishedWork, type WorkEntry } from "../../lib/work";
@@ -25,6 +28,7 @@ interface Props {
 const { entry, previous, next } = Astro.props;
 const { title, summary, period, figure, stack } = entry.data;
 const { Content } = await render(entry);
+const sheet = workScenes[entry.id];
 const path = routes.work(entry.id);
 const base = Astro.site ?? new URL(Astro.url.origin);
 ---
@@ -43,6 +47,10 @@ const base = Astro.site ?? new URL(Astro.url.origin);
       <h1 class="page-title title">{title}</h1>
       <p class="summary">{summary}</p>
       <TagList items={stack} class="tag-list" />
+      <div class="scene">
+        {entry.id === "yanabea" && <CourierCharacter play />}
+        {sheet && <SceneCharacter sheet={sheet} play />}
+      </div>
     </header>
 
     <div class="body prose">
@@ -77,7 +85,6 @@ const base = Astro.site ?? new URL(Astro.url.origin);
   }
 
   .head {
-    padding-bottom: var(--s-8);
     border-bottom: 1px solid var(--line);
   }
 
@@ -93,6 +100,12 @@ const base = Astro.site ?? new URL(Astro.url.origin);
 
   .tag-list {
     margin-top: var(--gap-group);
+  }
+
+  /* The header's rule is the ground. The frames have one empty pixel row under the shoes. */
+  .scene {
+    margin-top: var(--s-12);
+    margin-bottom: calc(-1 * var(--character-size-large) / 20);
   }
 
   .body {

@@ -1,0 +1,41 @@
+---
+/*
+  The pixel-art character warming his hands at a campfire that glares at him, under the
+  Contact section. Each sheet in src/assets/character holds the 12 `campfire` frames of
+  46×28 side by side, one sheet per theme. Decorative; loops, and with reduced motion it
+  holds the frame where he notices the glare.
+*/
+---
+
+<span class="campfire" aria-hidden="true"></span>
+
+<style>
+  .campfire {
+    /* One sprite pixel: a character canvas is 20 of them. */
+    --pixel: calc(var(--character-size) / 20);
+    --width: calc(46 * var(--pixel));
+    display: block;
+    width: var(--width);
+    height: calc(28 * var(--pixel));
+    background: url("../../assets/character/campfire-light.png") 0 0 / 1200% 100% no-repeat;
+    image-rendering: pixelated;
+    animation: campfire var(--campfire-loop) steps(12) infinite;
+  }
+
+  :global([data-theme="dark"]) .campfire {
+    background-image: url("../../assets/character/campfire-dark.png");
+  }
+
+  @keyframes campfire {
+    to {
+      background-position-x: calc(-12 * var(--width));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .campfire {
+      background-position-x: calc(-8 * var(--width));
+      animation: none;
+    }
+  }
+</style>

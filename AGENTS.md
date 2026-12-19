@@ -52,14 +52,17 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   row characters and scenes), `characterMatchMedia`, and step/move constants kept in sync with
   `--character-step` / `--character-move` in `tokens.css`.
 - `src/lib/pixel-art.ts`: `toPaths(rows)`, turns a pixel map into SVG paths. Maps live in
-  `src/data/paper-sign.ts` and `src/data/pixel-icons.ts` (copy icon, "COPIED" bubble, sun to moon).
+  `src/data/paper-sign.ts` and `src/data/pixel-icons.ts` (copy icon, "COPIED" bubble, sun to moon) and
+  `src/data/pixel-sky.ts` (background clouds, stars, moon and alien ship).
 - `src/components/characters/`: pixel sprites — `WavingCharacter` (About label),
   `WalkingCharacter` (section nav; script marks the active link and moves the walker),
   `PointingCharacter` (sub-page back link), `CourierCharacter` (Yanabea row),
   `ShopperCharacter` (United Grocers row), `SceneCharacter` (Flash role and, via
-  `src/data/work-scenes.ts`, work row numbers).
-- `src/components/ui/`: shared chrome — `Sidebar`, `ThemeToggle`, `CopyEmail`, `Section`,
-  `Contact`, `PaperSign`, `TagList`, `TechItem` (logo + name), `TechTooltip` (one per page,
+  `src/data/work-scenes.ts`, work row numbers), `CampfireCharacter` (Contact),
+  `NotFoundCharacter` (404). `SceneCharacter`
+  and `CourierCharacter` take `play` on case studies: large, played once in view.
+- `src/components/ui/`: shared chrome — `Sidebar`, `ThemeToggle`, `CopyEmail`, `Section`, `KeyNumbers` (colours and counts up figures in a string),
+  `Contact`, `PaperSign`, `PixelSky` (the background, in `Page.astro`), `TagList`, `TechItem` (logo + name), `TechTooltip` (one per page,
   in `Page.astro`), `WorkMeta`. `TagList` and `WorkMeta` accept `class` for caller-side spacing.
 - `src/pages/_components/`: home-only rows — `ExperienceItem`, `WorkItem`, `StackGrid`.
 - `src/pages/work/_components/`: reserved for case-study-only components (none yet; Astro

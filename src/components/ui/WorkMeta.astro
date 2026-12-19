@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import KeyNumbers from "./KeyNumbers.astro";
 
 /** "period · figure" line shown with a case study. */
 interface Props extends HTMLAttributes<"p"> {
@@ -11,5 +12,5 @@ const { period, figure, class: className, ...rest } = Astro.props;
 ---
 
 <p class:list={["meta", className]} {...rest}>
-  {figure ? `${period} · ${figure}` : period}
+  <KeyNumbers text={figure ? `${period} · ${figure}` : period} />
 </p>

@@ -56,15 +56,30 @@
   --icon-size: 1.125rem;
   /* One pixel of the small pixel-art icons (copy, theme) and the "COPIED" bubble. */
   --pixel: 2px;
+  /* One pixel of the background clouds. */
+  --sky-pixel: 8px;
+  /* One pixel of the moon and the alien ship. */
+  --night-pixel: 4px;
   /* The pixel-art character: multiples of its 20px canvas, so pixels stay square. */
   --character-size: 60px;
   --character-size-small: 40px;
+  --character-size-large: 80px;
   /* Shared step timing for pixel sprites (walk, wave, carry, point) and the nav walker. */
   --character-step: 500ms;
   --character-settle: 150ms;
   --character-move: 500ms;
   /* On load, wave/point for just under 5s (9 cycles × 500ms). */
   --character-intro-cycles: 9;
+  /* One loop of the 12-frame campfire. */
+  --campfire-loop: 3s;
+  /* One pass of the 20-frame tumbleweed on the 404 page. */
+  --tumbleweed-loop: 3s;
+  /* Background loops: a cloud's crossing, half a star twinkle, and the shooting star. */
+  --sky-drift: 180s;
+  --sky-twinkle: 4s;
+  --sky-shoot: 24s;
+  --sky-ship: 50s;
+  --sky-ship-blink: 1s;
   --rule-dash: 12px;
   --rule-nav: 28px;
   --rule-nav-active: 52px;
@@ -91,8 +106,19 @@
   --text-muted: #6c6c72;
   --accent: #9c3d17;
   --selection: #f0dbd0;
+  /* Key figures in text. Not interactive, so not the accent. */
+  --number: #0b6b6b;
   /* Wavy tooltip hint in Experience. */
   --hint: #c79a00;
+  /* Background sky: clouds in light, stars in dark. Faint, so text stays readable over them. */
+  --cloud: #f2f2ed;
+  --star: #3a3a42;
+  --star-bright: #6c6c76;
+  --moon: #2e2e35;
+  --moon-crater: #232329;
+  --ship: #3a3a42;
+  --ship-dome: #23403f;
+  --ship-light: #3f8a83;
   /* The paper beside the name. The outline is the other theme's background, as in the sprites. */
   --sprite-outline: #0f0f11;
   --paper: #f1dfb6;
@@ -111,6 +137,7 @@
   --text-muted: #97979e;
   --accent: #ef8a5f;
   --selection: #3a2419;
+  --number: #5fd0c5;
   --hint: #f5c542;
   --sprite-outline: #fcfcfa;
 }

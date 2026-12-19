@@ -1,0 +1,102 @@
+---
+/*
+  Text whose figures ("42%", "300+", "735") stand out in `--number` and count up from zero
+  the first time they scroll into view. Years are left alone. The real number is always in
+  the page: while counting it is transparent, holding the width, and the running value is
+  drawn over it. Without JS, or with reduced motion, it just shows the number.
+*/
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+/** Whole numbers with an optional % or +, except years and digits inside a word ("v4"). */
+const figure = /(?<![\w.])(?!(?:19|20)\d{2}(?!\d))\d+(?:,\d{3})*(?!\w)[%+]?/g;
+
+const parts: { value: string; isFigure: boolean }[] = [];
+let end = 0;
+for (const match of text.matchAll(figure)) {
+  parts.push({ value: text.slice(end, match.index), isFigure: false });
+  parts.push({ value: match[0], isFigure: true });
+  end = match.index + match[0].length;
+}
+parts.push({ value: text.slice(end), isFigure: false });
+---
+
+{parts.map(({ value, isFigure }) =>
+  isFigure ? (
+    <span class="number" data-number>
+      {value}
+    </span>
+  ) : (
+    value
+  )
+)}
+
+<style>
+  .number {
+    position: relative;
+    display: inline-block;
+    color: var(--number);
+    font-family: var(--font-heading);
+    font-size: 1.1em;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .number[data-count] {
+    color: transparent;
+  }
+
+  .number[data-count]::after {
+    /* The empty alternative keeps the running value from screen readers. */
+    content: attr(data-count);
+    content: attr(data-count) / "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    color: var(--number);
+  }
+</style>
+
+<script>
+  import { characterMatchMedia, COUNT_MS, gsap, ScrollTrigger } from "../../lib/gsap";
+
+  characterMatchMedia(({ reduceMotion }) => {
+    if (reduceMotion) return;
+    const numbers = [...document.querySelectorAll<HTMLElement>("[data-number]")];
+
+    numbers.forEach((number) => {
+      const text = number.textContent?.trim() ?? "";
+      const target = Number(text.replace(/\D/g, ""));
+      const suffix = text.replace(/[\d,]/g, "");
+      const count = { value: 0 };
+      const paint = () => {
+        // Padded with zeros to the final length, like an arcade score.
+        const digits = Math.round(count.value).toLocaleString("en-US", {
+          minimumIntegerDigits: String(target).length,
+          useGrouping: text.includes(","),
+        });
+        number.dataset.count = digits + suffix;
+      };
+
+      paint();
+      ScrollTrigger.create({
+        trigger: number,
+        start: "top 90%",
+        once: true,
+        onEnter: () =>
+          gsap.to(count, {
+            value: target,
+            duration: COUNT_MS / 1000,
+            ease: "power2.out",
+            onUpdate: paint,
+            onComplete: () => delete number.dataset.count,
+          }),
+      });
+    });
+
+    return () => numbers.forEach((number) => delete number.dataset.count);
+  });
+</script>

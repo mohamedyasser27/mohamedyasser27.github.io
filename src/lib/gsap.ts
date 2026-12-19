@@ -15,6 +15,13 @@ export const CHARACTER_SETTLE_MS = 150;
 /** Stride frames while a row character crosses its track (shopper cart). */
 export const CHARACTER_CROSS_STEPS = 16;
 
+/** How long each frame of a scene shows when it plays by itself, on case studies. */
+export const SCENE_FRAME_MS = CHARACTER_STEP_MS / 2;
+/** How long the courier takes to cross a case study's column. */
+export const COURIER_CROSS_MS = 5000;
+/** How long a key number counts up. */
+export const COUNT_MS = 1200;
+
 type ScrollBinding = {
   trigger: HTMLElement;
   onProgress: (progress: number) => void;

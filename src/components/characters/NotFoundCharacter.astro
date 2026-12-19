@@ -1,0 +1,43 @@
+---
+/*
+  The pixel-art character in a cowboy outfit under a big "404", watching a tumbleweed bounce
+  past. Each sheet in src/assets/character holds the 20 `not-found` frames of 100×72 side by
+  side, one sheet per theme. Decorative, so the page says "Error 404" in text too. It loops;
+  with reduced motion it holds the first frame, before the tumbleweed arrives.
+*/
+---
+
+<span class="scene" aria-hidden="true"></span>
+
+<style>
+  .scene {
+    /* The largest whole pixel that fits the column: 5px on wide screens, 3px on most phones. */
+    --pixel: round(
+      down,
+      min(var(--character-size-large) / 16, (100vw - 2 * var(--s-6)) / 100),
+      1px
+    );
+    --width: calc(100 * var(--pixel));
+    display: block;
+    width: var(--width);
+    height: calc(72 * var(--pixel));
+    background: url("../../assets/character/not-found-light.png") 0 0 / 2000% 100% no-repeat;
+    image-rendering: pixelated;
+  }
+
+  :global([data-theme="dark"]) .scene {
+    background-image: url("../../assets/character/not-found-dark.png");
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scene {
+      animation: tumbleweed var(--tumbleweed-loop) steps(20) infinite;
+    }
+  }
+
+  @keyframes tumbleweed {
+    to {
+      background-position-x: calc(-20 * var(--width));
+    }
+  }
+</style>

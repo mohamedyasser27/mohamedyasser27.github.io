@@ -1,6 +1,7 @@
 ---
 import SceneCharacter from "../../components/characters/SceneCharacter.astro";
 import ShopperCharacter from "../../components/characters/ShopperCharacter.astro";
+import KeyNumbers from "../../components/ui/KeyNumbers.astro";
 import TagList from "../../components/ui/TagList.astro";
 import type { Role } from "../../data/site";
 
@@ -33,7 +34,9 @@ const { role } = Astro.props;
     <p class="muted row-summary">{role.summary}</p>
     <ul class="dash-list muted points">
       {role.points.map((point) => (
-        <li>{point}</li>
+        <li>
+          <KeyNumbers text={point} />
+        </li>
       ))}
     </ul>
     <TagList items={role.stack} hint="TypeScript" class="tag-list" />

@@ -67,6 +67,11 @@ and are per-logo, not part of the palette. In Experience and Selected work they 
 hover only; hovering a work row colours all of its logos, because the whole row is one link.
 The names never take the brand colour, which is often too faint to read: they go to `--text`.
 
+**Key figures have their own colour**, `--number`, a teal: `#0B6B6B` on light, `#5FD0C5` on
+dark. It marks counts in Experience and in a project's headline figure ("42%", "735 of 794
+commits"), set in Pixelify Sans so they also differ by shape. It never marks anything
+clickable; that stays with the accent. Years don't get it.
+
 ## Links and targets
 
 Links inside running text are underlined (muted underline, accent on hover), so they
@@ -117,6 +122,23 @@ fade. These animations are deliberate exceptions:
 - **The shopper beside the United Grocers role pushes a full cart** across the meta column:
   right as the page scrolls down, left as it scrolls up. He stands still when it stops.
 
+- **The background is a pixel sky** that follows the theme, fixed behind every page. Light has
+  three clouds drifting across (`--sky-drift`, 180s); dark has stars twinkling in three steps
+  (`--sky-twinkle`) a still moon in the top right corner, a shooting star about every 24s
+  (`--sky-shoot`), and an alien ship about every 50s (`--sky-ship`) that glides in, hovers beside the moon with
+  blinking lights and zips away. It stays faint enough
+  (`--cloud`, `--star`, `--star-bright`) that text over it keeps its contrast, and it doesn't
+  react to scrolling. With reduced motion the clouds and stars hold still,
+  and the shooting star and ship never appear.
+- **Each case study plays its own scene** once, large, when it comes into view, standing on the
+  header's rule (250ms a frame; the Yanabea courier crosses the column in 5s). It holds the last
+  frame; hovering a scene replays it.
+- **Key figures count up from zero** (1200ms) the first time they scroll into view, padded with
+  zeros like an arcade score ("007"). Their width is reserved, so the text doesn't move.
+- **A campfire glares at the character** under Contact, as he warms his hands: 12 frames, looping
+  every `--campfire-loop` (3s).
+- **A tumbleweed bounces past a cowboy** under a big "404" on the not-found page: 20 frames,
+  looping every `--tumbleweed-loop` (3s). It scales in whole pixels to fit the column.
 - **The theme toggle's icon steps from sun to moon** and back: four pixel-art frames in 225ms.
 - **A "COPIED" bubble pops up** above the copy button beside the email links when the address
   is copied: two steps in 225ms, up for 1.5s, then it fades.
@@ -128,10 +150,10 @@ Everything is disabled under `prefers-reduced-motion: reduce`.
 
 - No cards or drop shadows. No gradients.
 - No border radius above 4px.
-- No second accent colour.
+- No second accent colour for interactive elements. `--number` is for key figures only.
 - No icon grids anywhere except the Stack section. Elsewhere logos sit inline in `TagList`.
-- No animation on page load other than the paper beside the name and the waving
-  and pointing characters, no scroll reveal of text, no parallax.
+- No animation on page load other than the background sky, the paper beside the name and the
+  waving and pointing characters, and the case study and 404 scenes, no scroll reveal of text, no parallax.
 - No third-party fonts, analytics, or embeds without deciding it's worth the request.
 
 ## Adding a case study

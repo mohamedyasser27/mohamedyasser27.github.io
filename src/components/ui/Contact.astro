@@ -1,5 +1,6 @@
 ---
 /** Closing contact prompt, the last thing on home and on every case study. */
+import CampfireCharacter from "../characters/CampfireCharacter.astro";
 import CopyEmail from "./CopyEmail.astro";
 import Section from "./Section.astro";
 import { site, socials } from "../../data/site";
@@ -24,6 +25,9 @@ const profiles = socials.filter((social) => social.href.startsWith("http"));
       </li>
     ))}
   </ul>
+  <div class="campfire">
+    <CampfireCharacter />
+  </div>
 </Section>
 
 <style>
@@ -38,6 +42,10 @@ const profiles = socials.filter((social) => social.href.startsWith("http"));
     display: flex;
     align-items: center;
     gap: var(--s-1);
+  }
+
+  .campfire {
+    margin-top: var(--s-12);
   }
 
   .link {

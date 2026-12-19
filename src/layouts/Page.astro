@@ -1,5 +1,6 @@
 ---
 import Layout, { type Props as LayoutProps } from "./Layout.astro";
+import PixelSky from "../components/ui/PixelSky.astro";
 import Sidebar from "../components/ui/Sidebar.astro";
 import TechTooltip from "../components/ui/TechTooltip.astro";
 
@@ -11,6 +12,7 @@ const { variant = "home", ...head } = Astro.props;
 ---
 
 <Layout {...head}>
+  <PixelSky />
   <div class="shell">
     <Sidebar variant={variant} />
     <main id="main" class="main">
