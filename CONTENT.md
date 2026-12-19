@@ -89,29 +89,25 @@ Recruiters read this line hardest.]]
 
 ## Resume spine
 
-**Full-Stack Engineer — Flash (useflashapp)** · Egypt · September 2024 – Present
-[[FILL: your actual job title. "Full-Stack Engineer" is my guess from the work.]]
+**Software Engineer — Flash (useflashapp)** · Egypt · September 2024 – Present
 [[FILL: remote / hybrid / onsite — Cairo?]]
 
 Flash builds digital payment products for merchants and consumers in Egypt.
 [[FILL: one line of company context that impresses — funding, merchant count, scale,
 whatever is public. One line only.]]
 
-- Created five applications from the first commit and still own them, including the
-  customer-facing checkout (735 of 794 commits) and the second-generation merchant
-  dashboard (sole author, 142 commits).
-- Largest contributor to Blink, an internal operations console with 19 contributors that
-  predates my joining by two years — 830 of 1,864 commits.
-- Ship backend Go in a shared 15,600-commit codebase: GraphQL resolvers, domain use
-  cases, Postgres migrations, filtering and pagination, auth token domains.
-- Built the team's GraphQL filtering and sorting conventions end to end — schema,
-  resolver, domain, storage, and the client hooks — then packaged them as generators so
-  other engineers ship the same pattern in minutes.
-- Introduced developer-experience infrastructure across three codebases: architecture
-  guides, automated quality gates, and AI agent skills encoding team workflows.
+- Built the web checkout end to end in React and Go. It handles 42% of transaction volume.
+- Built the merchant dashboard from zero. 300+ merchants use it daily.
+- Shipped configurable checkout forms, so 50+ merchants launch branded flows without a
+  frontend release.
+- Built merchant and admin APIs in Go and GraphQL, including settlements, payouts and
+  refunds.
 
-**Prior experience:** [[FILL: anything before September 2024 — roles, freelance, study.
-Right now your history starts abruptly and a reader will wonder.]]
+**Software Engineer — United Grocers** · September 2023 – September 2024
+
+- Shipped a React Native grocery app with cart, address detection and Paymob checkout.
+- Built a call-center order dashboard that helps agents enter orders faster, with fewer
+  mistakes.
 
 **Education:** [[FILL]]
 

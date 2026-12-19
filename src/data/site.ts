@@ -47,16 +47,15 @@ export const experience: Role[] = [
   {
     from: "2024",
     to: "Present",
-    title: "Full-Stack Engineer", // TODO confirm title
+    title: "Software Engineer",
     company: "Flash",
     href: "https://github.com/useflashapp",
     summary: "Flash builds digital payment products for merchants and consumers in Egypt.",
     points: [
-      "Created five applications from the first commit and still own them, including the customer-facing checkout (735 of 794 commits) and the second-generation merchant dashboard (sole author).",
-      "Largest contributor to an internal operations console with 19 contributors that predates my joining by two years — 830 of 1,864 commits.",
-      "Ship backend Go in a shared 15,600-commit codebase: GraphQL resolvers, domain use cases, Postgres migrations, filtering and pagination, auth token domains.",
-      "Built the team's GraphQL filtering and sorting conventions end to end, then packaged them as generators so other engineers ship the same pattern in minutes.",
-      "Introduced developer-experience infrastructure across three codebases: architecture guides, automated quality gates, and agent skills encoding team workflows.",
+      "Built the web checkout end to end in React and Go. It handles 42% of transaction volume.",
+      "Built the merchant dashboard from zero. 300+ merchants use it daily.",
+      "Shipped configurable checkout forms, so 50+ merchants launch branded flows without a frontend release.",
+      "Built merchant and admin APIs in Go and GraphQL, including settlements, payouts and refunds.",
     ],
     stack: ["TypeScript", "React", "Go", "PostgreSQL", "GraphQL", "Vite", "Tailwind"],
   },
@@ -67,8 +66,8 @@ export const experience: Role[] = [
     company: "United Grocers",
     summary: "United Grocers, based in Egypt, is the parent company of Seoudi Supermarket.",
     points: [
-      "Shipped a React Native grocery app on Magento, including sign-in, cart, Google Maps address detection, and Paymob checkout.",
-      "Built a call-center order dashboard with role-based views, helping agents with different permissions enter customer orders faster and with fewer mistakes.",
+      "Shipped a React Native grocery app with cart, address detection and Paymob checkout.",
+      "Built a call-center order dashboard that helps agents enter orders faster, with fewer mistakes.",
     ],
     stack: ["React Native", "Magento", "Google Maps"],
   },
