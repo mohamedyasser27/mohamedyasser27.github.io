@@ -112,7 +112,7 @@ fade. These animations are deliberate exceptions:
   "BACK" bubble above: `--character-step` a cycle, `--character-intro-cycles` times on load, then it
   rests. Hovering or focusing the link starts it again.
 - **The Yanabea courier carries a carton** across the meta column, under the Yanabea row's
-  number in Selected work. Scroll position sets how far along it is, left to right on the way down and back on
+  number in Selected work. Scroll position sets his place and his steps, left to right on the way down and back on
   the way up. It stands still when scrolling stops.
 - **The character beside the Flash role pays**: he raises his phone, the machine scans it and
   "PAID" pops up, looping every 4s. It doesn't depend on scrolling.
@@ -134,7 +134,7 @@ fade. These animations are deliberate exceptions:
   header's rule (250ms a frame; the Yanabea courier crosses the column in 5s). It holds the last
   frame; hovering a scene replays it.
 - **The character next to Stack flashes his coat**, lined with eight of the stack's logos: 23 frames,
-  once, when the label comes into view (250ms a frame). It holds the last frame; hovering replays it.
+  looping every `--coat-loop` (5.75s, 250ms a frame). It never stops and doesn't depend on scrolling.
   The logos are drawn into the sprite, so redraw it in `character-frames` if one leaves the stack.
 - **Key figures count up from zero** (1200ms) the first time they scroll into view, padded with
   zeros like an arcade score ("007"). Their width is reserved, so the text doesn't move.

@@ -1,9 +1,9 @@
 ---
 /*
   The pixel-art character in a Yanabea delivery uniform, carrying a carton across the
-  meta column of its row (the rest of the line on phones). Scroll position sets how far along
-  it is: at the left as it enters the viewport, at the right once it is well up the screen. It stands
-  still when the scroll stops. With `play` (the case study) it is larger and crosses once by
+  meta column of its row (the rest of the line on phones). Scroll position drives both his
+  place and his steps: at the left as it enters the viewport, at the right once it is well up the screen. There are no
+  carry-left frames, so scrolling up is the same walk in reverse. He stands still when the scroll stops. With `play` (the case study) it is larger and crosses once by
   itself when it comes into view. Each sheet in src/assets/character
   holds the `courier-carry-right` frames in the order 2, 3, 4, 1, so reduced motion shows a
   standing pose. Decorative; without JS it stands at the start.
@@ -16,7 +16,12 @@ interface Props {
 const { play = false } = Astro.props;
 ---
 
-<span class:list={["track", { play }]} data-courier-track data-play={play} aria-hidden="true">
+<span
+  class:list={["track", { play }]}
+  data-courier-track
+  data-play={play || undefined}
+  aria-hidden="true"
+>
   <span class="courier" data-courier></span>
 </span>
 
@@ -41,8 +46,8 @@ const { play = false } = Astro.props;
     bottom: 0;
     width: var(--character-size);
     height: var(--character-size);
-    background: url("../../assets/character/courier-carry-right-light.png") 0 0 / 400% 100%
-      no-repeat;
+    background: url("../../assets/character/courier-carry-right-light.png")
+      calc(var(--frame, 0) * -1 * var(--character-size)) 0 / 400% 100% no-repeat;
     image-rendering: pixelated;
   }
 
@@ -65,11 +70,6 @@ const { play = false } = Astro.props;
     background-image: url("../../assets/character/courier-carry-right-dark.png");
   }
 
-  /* There are no carry-left frames, so going back is the same walk in reverse. */
-  .courier[data-back] {
-    animation-direction: reverse;
-  }
-
   @keyframes carry {
     to {
       background-position-x: calc(-4 * var(--character-size));
@@ -86,39 +86,29 @@ const { play = false } = Astro.props;
 <script>
   import {
     bindCharacterScroll,
-    CHARACTER_SETTLE_MS,
+    CHARACTER_CROSS_STEPS,
     characterMatchMedia,
     COURIER_CROSS_MS,
     gsap,
     ScrollTrigger,
   } from "../../lib/gsap";
 
+  /** Frames in one walk loop. */
+  const LOOP = 4;
+
   const track = document.querySelector<HTMLElement>("[data-courier-track]");
   const courier = track?.querySelector<HTMLElement>("[data-courier]");
 
   if (track && courier) {
-    let x = 0;
-    let settleTimer: number | undefined;
     const room = () => Math.max(0, track.clientWidth - courier.offsetWidth);
-
-    const onMove = (next: number) => {
-      if (next === x) return;
-      courier.toggleAttribute("data-back", next < x);
-      courier.toggleAttribute("data-walking", true);
-      window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(() => {
-        courier.removeAttribute("data-back");
-        courier.removeAttribute("data-walking");
-      }, CHARACTER_SETTLE_MS);
-      x = next;
-    };
 
     let stopScroll: (() => void) | undefined;
 
     characterMatchMedia(({ reduceMotion }) => {
       if (reduceMotion) {
         gsap.set(courier, { x: 0 });
-        return () => window.clearTimeout(settleTimer);
+        courier.style.setProperty("--frame", "0");
+        return;
       }
 
       if (track.hasAttribute("data-play")) {
@@ -143,15 +133,12 @@ const { play = false } = Astro.props;
       }
 
       stopScroll = bindCharacterScroll(track, (progress) => {
-        const next = Math.round(progress * room());
-        gsap.set(courier, { x: next });
-        onMove(next);
+        const step = Math.round(progress * CHARACTER_CROSS_STEPS);
+        courier.style.setProperty("--frame", String(step % LOOP));
+        gsap.set(courier, { x: Math.round(progress * room()) });
       });
 
-      return () => {
-        stopScroll?.();
-        window.clearTimeout(settleTimer);
-      };
+      return () => stopScroll?.();
     });
   }
 </script>

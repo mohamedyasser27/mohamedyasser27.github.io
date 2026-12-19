@@ -72,6 +72,8 @@
   --character-intro-cycles: 9;
   /* One loop of the 12-frame campfire. */
   --campfire-loop: 3s;
+  /* One loop of the 23-frame coat beside Stack: 250ms a frame. */
+  --coat-loop: 5.75s;
   /* One pass of the 20-frame tumbleweed on the 404 page. */
   --tumbleweed-loop: 3s;
   /* Background loops: a cloud's crossing, half a star twinkle, and the shooting star. */

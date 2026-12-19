@@ -58,7 +58,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   `WalkingCharacter` (section nav; script marks the active link and moves the walker),
   `PointingCharacter` (sub-page back link), `CourierCharacter` (Yanabea row),
   `ShopperCharacter` (United Grocers row), `SceneCharacter` (Flash role and, via
-  `src/data/work-scenes.ts`, work row numbers; beside the Stack label with `besideLabel`), `CampfireCharacter` (Contact),
+  `src/data/work-scenes.ts`, work row numbers), `CampfireCharacter` (Contact), `CoatCharacter` (Stack label),
   `NotFoundCharacter` (404). `SceneCharacter`
   and `CourierCharacter` take `play` on case studies: large, played once in view.
 - `src/components/ui/`: shared chrome — `Sidebar`, `ThemeToggle`, `CopyEmail`, `Section`, `KeyNumbers` (colours and counts up figures in a string),

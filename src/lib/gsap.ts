@@ -12,7 +12,7 @@ export const CHARACTER_STEP_MS = 500;
 export const CHARACTER_MOVE_MS = CHARACTER_STEP_MS;
 /** How long walk cycles keep playing after scrolling stops. */
 export const CHARACTER_SETTLE_MS = 150;
-/** Stride frames while a row character crosses its track (shopper cart). */
+/** Stride frames while a row character crosses its track (shopper, courier). */
 export const CHARACTER_CROSS_STEPS = 16;
 
 /** How long each frame of a scene shows when it plays by itself, on case studies. */

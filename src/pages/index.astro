@@ -1,6 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
-import SceneCharacter from "../components/characters/SceneCharacter.astro";
+import CoatCharacter from "../components/characters/CoatCharacter.astro";
 import WavingCharacter from "../components/characters/WavingCharacter.astro";
 import Contact from "../components/ui/Contact.astro";
 import Section from "../components/ui/Section.astro";
@@ -47,7 +47,7 @@ const base = Astro.site ?? new URL(Astro.url.origin);
   </Section>
 
   <Section id="stack" label="Stack">
-    <SceneCharacter slot="beside-label" sheet="coat-dealer" besideLabel />
+    <CoatCharacter slot="beside-label" />
     <StackList />
   </Section>
 

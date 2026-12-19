@@ -1,0 +1,44 @@
+---
+/*
+  The pixel-art character flashing a coat lined with the stack's logos, beside the Stack
+  label. Each sheet in src/assets/character holds the 23 `coat-dealer` frames of 32×24 side
+  by side, one sheet per theme. Decorative; loops without stopping, and with reduced motion
+  it holds the last frame, with the coat open.
+*/
+---
+
+<span class="coat" aria-hidden="true"></span>
+
+<style>
+  .coat {
+    /* One sprite pixel: a character canvas is 20 of them. */
+    --pixel: calc(var(--character-size) / 20);
+    --width: calc(32 * var(--pixel));
+    --height: calc(24 * var(--pixel));
+    flex: none;
+    width: var(--width);
+    height: var(--height);
+    /* Stands on the label's baseline and rises into the space above, adding no height. */
+    margin-top: calc(-1 * var(--height));
+    background: url("../../assets/character/coat-dealer-light.png") 0 0 / 2300% 100% no-repeat;
+    image-rendering: pixelated;
+    animation: coat var(--coat-loop) steps(23) infinite;
+  }
+
+  :global([data-theme="dark"]) .coat {
+    background-image: url("../../assets/character/coat-dealer-dark.png");
+  }
+
+  @keyframes coat {
+    to {
+      background-position-x: calc(-23 * var(--width));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .coat {
+      background-position-x: calc(-22 * var(--width));
+      animation: none;
+    }
+  }
+</style>
