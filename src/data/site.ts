@@ -60,7 +60,18 @@ export const experience: Role[] = [
     ],
     stack: ["TypeScript", "React", "Go", "PostgreSQL", "GraphQL", "Vite", "Tailwind"],
   },
-  // TODO add anything before September 2024. Your history currently starts abruptly.
+  {
+    from: "2023",
+    to: "2024",
+    title: "Software Engineer",
+    company: "United Grocers",
+    summary: "United Grocers, based in Egypt, is the parent company of Seoudi Supermarket.",
+    points: [
+      "Shipped a React Native grocery app on Magento, including sign-in, cart, Google Maps address detection, and Paymob checkout.",
+      "Built a call-center order dashboard with role-based views, helping agents with different permissions enter customer orders faster and with fewer mistakes.",
+    ],
+    stack: ["React Native", "Magento", "Google Maps"],
+  },
 ];
 
 /** An icon export name from `simple-icons`, e.g. "siRedis". Typos fail type-checking. */
@@ -246,6 +257,18 @@ export const stack: { label: string; items: StackItem[] }[] = [
  * an initial with no tooltip.
  */
 export const otherTech: StackItem[] = [
+  {
+    name: "React Native",
+    description: "Builds native mobile apps with React",
+    icon: "siReact",
+    light: "#1F9FBF",
+  },
+  { name: "Magento", description: "E-commerce platform for online stores" },
+  {
+    name: "Google Maps",
+    description: "Maps, places and address lookup",
+    icon: "siGooglemaps",
+  },
   {
     name: "shadcn/ui",
     description: "Copy-in React components built with Tailwind",
