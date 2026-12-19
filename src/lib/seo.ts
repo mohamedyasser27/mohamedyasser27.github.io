@@ -10,7 +10,7 @@ export type JsonLdValue = string | number | boolean | null | JsonLdRecord | Json
 export type JsonLdRecord = { [key: string]: JsonLdValue };
 
 export interface PageMeta {
-  /** Omit for the bare "Name — Role" title. */
+  /** Omit for the home title, "Name — Role in Location". */
   title?: string;
   description: string;
   path: string;
@@ -27,16 +27,19 @@ export const pageMeta = {
   },
 } as const satisfies Record<string, PageMeta>;
 
-/** Default share image, served from public/. */
+/**
+ * Default share image, served from public/. Social sites cache images by URL, so rename the
+ * file when the picture changes.
+ */
 export const shareImage = {
-  path: "/og/default.png",
+  path: "/og/mohamed-yasser.png",
   width: 1200,
   height: 630,
-  alt: `${site.name}, ${site.role}`,
+  alt: `Pixel-art character of ${site.name}, ${site.role}, waving under a night sky`,
 } as const;
 
 export function pageTitle(title?: string): string {
-  return title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`;
+  return title ? `${title} — ${site.name}` : `${site.name} — ${site.role} in ${site.location}`;
 }
 
 /** Resolves a site-relative path (or passes through an absolute URL). */
@@ -110,6 +113,7 @@ export function personJsonLd(base: URL | string): JsonLdRecord {
     jobTitle: site.role,
     description: site.description,
     url: absoluteUrl("/", base),
+    image: absoluteUrl(shareImage.path, base),
     homeLocation: { "@type": "Place", name: site.location },
     sameAs: socials.filter((s) => s.href.startsWith("http")).map((s) => s.href),
   };
@@ -133,7 +137,18 @@ export function websiteJsonLd(base: URL | string): JsonLdRecord {
 }
 
 export function homeJsonLd(base: URL | string): JsonLdRecord {
-  return jsonLdGraph([personJsonLd(base), websiteJsonLd(base)]);
+  return jsonLdGraph([
+    {
+      "@type": "ProfilePage",
+      url: absoluteUrl("/", base),
+      name: pageTitle(),
+      inLanguage: "en",
+      mainEntity: { "@id": personId(base) },
+      isPartOf: { "@id": websiteId(base) },
+    },
+    personJsonLd(base),
+    websiteJsonLd(base),
+  ]);
 }
 
 export function breadcrumbJsonLd(
@@ -169,7 +184,13 @@ export function caseStudyJsonLd(input: CaseStudyInput, base: URL | string): Json
       image: absoluteUrl(shareImage.path, base),
       inLanguage: "en",
       keywords: input.stack.join(", "),
-      author: { "@id": personId(base) },
+      // Spelled out because the full Person node only exists on the home page.
+      author: {
+        "@type": "Person",
+        "@id": personId(base),
+        name: site.name,
+        url: absoluteUrl("/", base),
+      },
       isPartOf: { "@id": websiteId(base) },
     },
     breadcrumbJsonLd(

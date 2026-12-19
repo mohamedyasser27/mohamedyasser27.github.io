@@ -8,7 +8,7 @@ export const site = {
   role: "Full-Stack Engineer",
   tagline: "I start web products and own them.",
   description:
-    "Full-stack engineer. Five products started from an empty repository, and still maintained. React and TypeScript on the front, Go and Postgres behind.",
+    "I'm Mohamed Yasser, a full-stack engineer at Flash in Egypt. I'm drawn to the start of things, and I stay to learn which early decisions were right.",
   email: "mohamed.yasser2725@gmail.com",
   location: "Egypt",
 };
