@@ -63,6 +63,7 @@ work title.
 Brand colours on technology logos are the other exception. Those come from Simple Icons
 and are per-logo, not part of the palette. In Experience and Selected work they show on
 hover only; hovering a work row colours all of its logos, because the whole row is one link.
+The names never take the brand colour, which is often too faint to read: they go to `--text`.
 
 ## Links and targets
 
@@ -75,6 +76,8 @@ touch screens (`--target-min`).
 Only technology items have one: a single line saying what the thing is, above the item (or
 below when there's no room). It's flat, `--bg-subtle` with a hairline border. It appears on
 hover, or on tap on touch screens, and screen readers get the same text from the item.
+It stays while the pointer is over it, and Escape hides it. Hover doesn't work from the keyboard, so a
+"Show tech descriptions" button, one per page, shows every description as text instead.
 
 To hint that they exist, a yellow wavy line (`--hint`) draws itself under "TypeScript" in
 Experience the first time it scrolls into view (350ms), then stays. It's the only use of
@@ -90,7 +93,7 @@ fade. These animations are deliberate exceptions:
   plucks the arrow, which quivers again (500ms). Sub pages don't have it.
 - **The Stack section logos pulse** from muted to brand colour, all together, when the
   section scrolls into view (1200ms, no stagger). Hovering mid-pulse cancels the animation
-  and holds the brand colour.
+  and holds the brand colour. The names stay muted.
 - **The character next to About waves**: four pixel-art frames, 600ms a wave, for just under
   5s on load, then it rests. Hovering makes it wave again. Its outfit follows the theme.
 - **The character to the left of the section nav walks**: it steps in place while the page scrolls
@@ -101,7 +104,7 @@ fade. These animations are deliberate exceptions:
   "BACK" bubble above: 800ms a cycle for just under 5s on load, then it rests. Hovering or focusing the link starts it again.
 - **The Yanabea courier carries a carton** across the meta column, under the Yanabea row's
   number in Selected work. Scroll position sets how far along it is, left to right on the way down and back on
-  the way up. It keeps walking in place when scrolling stops.
+  the way up. It stands still when scrolling stops.
 - **The character beside the Flash role pays**: he raises his phone, the machine scans it and
   "PAID" pops up, looping every 4s. It doesn't depend on scrolling.
 - **The scenes beside the Flash role and the other work rows follow the scroll**: 8 frames

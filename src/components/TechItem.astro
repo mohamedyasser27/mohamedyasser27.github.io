@@ -3,9 +3,11 @@ import type { HTMLAttributes } from "astro/types";
 import { getTech } from "../lib/tech";
 
 /**
- * A technology as a list item: logo (or bordered initial) and name. Muted at rest, brand
- * colour on hover. Inside an element with `data-tech-hover`, hovering or focusing that
- * element colours the item too. TechTooltip shows the description.
+ * A technology as a list item: logo (or bordered initial) and name. Muted at rest; on
+ * hover the logo takes its brand colour and the name the text colour, since many brand colours
+ * are too faint to read. Inside an element with `data-tech-hover`, hovering or focusing that
+ * element does the same. TechTooltip shows the description, and TechDescriptionsToggle shows
+ * them all as text.
  */
 interface Props extends Omit<HTMLAttributes<"li">, "style"> {
   name: string;
@@ -75,6 +77,7 @@ const { description, path, light, dark } = getTech(name);
     /* Slightly muted at rest so the hover reveal reads as a change in state. */
     opacity: 0.75;
     transition:
+      color var(--duration) ease,
       opacity var(--duration) ease,
       transform var(--duration) ease;
   }
@@ -97,15 +100,35 @@ const { description, path, light, dark } = getTech(name);
 
   .tech:hover,
   :global([data-tech-hover]:is(:hover, :focus-within)) .tech {
-    color: var(--brand);
+    color: var(--text);
   }
 
   .tech:hover .logo,
   :global([data-tech-hover]:is(:hover, :focus-within)) .logo {
+    color: var(--brand);
     opacity: 1;
   }
 
   .tech:hover .logo {
     transform: translateY(-1px);
+  }
+
+  /* Descriptions shown as text (TechDescriptionsToggle): undoes `.sr-only`. */
+  :global([data-tech-descriptions]) .tech {
+    cursor: inherit;
+  }
+
+  :global([data-tech-descriptions]) .tech .name {
+    flex: none;
+  }
+
+  :global([data-tech-descriptions]) .tech [data-tech-description] {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
   }
 </style>

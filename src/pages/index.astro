@@ -4,6 +4,7 @@ import Contact from "../components/Contact.astro";
 import ExperienceItem from "../components/ExperienceItem.astro";
 import Section from "../components/Section.astro";
 import StackGrid from "../components/StackGrid.astro";
+import TechDescriptionsToggle from "../components/TechDescriptionsToggle.astro";
 import WavingCharacter from "../components/WavingCharacter.astro";
 import WorkItem from "../components/WorkItem.astro";
 import { bio, experience } from "../data/site";
@@ -46,8 +47,15 @@ const base = Astro.site ?? new URL(Astro.url.origin);
   </Section>
 
   <Section id="stack" label="Stack">
+    <TechDescriptionsToggle class="descriptions-toggle" />
     <StackGrid />
   </Section>
 
   <Contact />
 </Page>
+
+<style>
+  .descriptions-toggle {
+    margin-bottom: var(--gap-block);
+  }
+</style>

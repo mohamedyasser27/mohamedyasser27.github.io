@@ -45,41 +45,35 @@ const groups = stack.map((group) => ({
     gap: var(--tech-row-gap) var(--tech-column-gap);
   }
 
+  /* With the descriptions shown, one technology per line. */
+  :global([data-tech-descriptions]) .grid {
+    grid-template-columns: 1fr;
+  }
+
   .chip {
     --tech-gap: var(--s-3);
   }
 
-  /* Colour pulse, played by every chip together when the section enters the viewport. */
-  @keyframes brand-pulse {
-    40% {
-      color: var(--brand);
-    }
-  }
-
+  /* Logo colour pulse, played by every chip together when the section enters the viewport. */
   @keyframes logo-pulse {
     40% {
+      color: var(--brand);
       opacity: 1;
     }
   }
 
-  /* Both keyframes start and end at the resting style, so nothing jumps when the class
+  /* The keyframes start and end at the resting style, so nothing jumps when the class
      is removed. */
-  .chip.is-pulsing {
-    animation: brand-pulse 1200ms ease-out;
-  }
-
   .chip.is-pulsing :global(.logo) {
     animation: logo-pulse 1200ms ease-out;
   }
 
   /* Hovering mid-pulse should win. */
-  .chip.is-pulsing:hover,
   .chip.is-pulsing:hover :global(.logo) {
     animation: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .chip.is-pulsing,
     .chip.is-pulsing :global(.logo) {
       animation: none;
     }
@@ -92,7 +86,7 @@ const groups = stack.map((group) => ({
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (stack && !reduced) {
-    // The class is removed once the animation finishes so hover takes over again,
+    // The logo's animationend bubbles up to its chip. The class is removed once the animation finishes so hover takes over again,
     // and so the pulse can replay if the section is scrolled back into view.
     chips.forEach((chip) =>
       chip.addEventListener("animationend", () => chip.classList.remove("is-pulsing"))

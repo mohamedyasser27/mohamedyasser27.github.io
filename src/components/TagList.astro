@@ -27,6 +27,11 @@ const { items, hint, class: className, ...rest } = Astro.props;
     gap: var(--tech-row-gap) var(--tech-column-gap);
   }
 
+  /* With the descriptions shown, one technology per line. */
+  :global([data-tech-descriptions]) .tags {
+    flex-direction: column;
+  }
+
   .tag {
     font-family: var(--font-mono);
     font-size: var(--text-meta);
@@ -50,6 +55,10 @@ const { items, hint, class: className, ...rest } = Astro.props;
 
   .tag[data-tech-hint].is-drawn::after {
     clip-path: inset(0);
+  }
+
+  :global([data-tech-descriptions]) .tag[data-tech-hint]::after {
+    content: none;
   }
 </style>
 

@@ -1,7 +1,8 @@
 ---
 /**
  * The one tooltip shared by every TechItem on the page. It shows the item's
- * `[data-tech-description]` text, which screen readers get from the item itself.
+ * `[data-tech-description]` text, which screen readers get from the item itself and keyboard
+ * users from TechDescriptionsToggle. It stays while the pointer is over it.
  */
 ---
 
@@ -45,6 +46,8 @@
     let current: Element | null = null;
 
     const show = (item: Element | null) => {
+      // The descriptions are already on the page.
+      if (document.documentElement.hasAttribute("data-tech-descriptions")) item = null;
       if (item === current) return;
       current = item;
 
@@ -62,15 +65,28 @@
       tooltip.style.translate = `${left}px ${top}px`;
     };
 
+    /** Whether the pointer is over the visible tooltip, or in the gap between it and its item. */
+    const isOverTooltip = ({ clientX: x, clientY: y }: PointerEvent) => {
+      if (!current || !tooltip.classList.contains("is-visible")) return false;
+      const box = tooltip.getBoundingClientRect();
+      const item = current.getBoundingClientRect();
+      const isAbove = box.top < item.top;
+      const top = isAbove ? box.top : item.bottom;
+      const bottom = isAbove ? item.top : box.bottom;
+      return x >= box.left && x <= box.right && y >= top && y <= bottom;
+    };
+
     // Hit-test every layer rather than using the event target: in Selected work the row's
     // link covers the items, and it has to stay clickable.
-    const track = (event: PointerEvent) =>
+    const track = (event: PointerEvent) => {
+      if (isOverTooltip(event)) return;
       show(
         document
           .elementsFromPoint(event.clientX, event.clientY)
           .map((element) => element.closest("[data-tech]"))
           .find(Boolean) ?? null
       );
+    };
 
     const hide = () => show(null);
 
