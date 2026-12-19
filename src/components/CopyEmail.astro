@@ -1,0 +1,121 @@
+---
+/*
+  Copies the email address and pops up a pixel "COPIED" bubble above the button. Sits beside
+  a mailto link. Hidden without JS. If the browser refuses to copy, it opens the mail app.
+*/
+import { copiedBubble, copyIcon } from "../data/pixel-icons";
+import { site } from "../data/site";
+import { toPaths } from "../lib/pixel-art";
+---
+
+<button type="button" class="copy" data-copy-email={site.email}>
+  <span class="sr-only">Copy email address</span>
+  <svg class="icon" viewBox="0 0 7 7" aria-hidden="true">
+    {toPaths(copyIcon).map(([, d]) => (
+      <path d={d} />
+    ))}
+  </svg>
+  <svg class="bubble" viewBox="0 0 27 12" aria-hidden="true">
+    {toPaths(copiedBubble).map(([key, d]) => (
+      <path class={key === "o" ? "fill" : "outline"} d={d} />
+    ))}
+  </svg>
+</button>
+<span class="sr-only" role="status"></span>
+
+<style>
+  .copy {
+    display: none;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--target-min);
+    min-block-size: var(--target-min);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: color var(--duration) ease;
+  }
+
+  :global(.js) .copy {
+    display: inline-flex;
+  }
+
+  .copy:hover {
+    color: var(--accent);
+  }
+
+  .icon,
+  .bubble {
+    shape-rendering: crispEdges;
+  }
+
+  .icon {
+    width: calc(7 * var(--pixel));
+    height: calc(7 * var(--pixel));
+    fill: currentColor;
+  }
+
+  .bubble {
+    position: absolute;
+    z-index: 2;
+    bottom: 100%;
+    left: 50%;
+    width: calc(27 * var(--pixel));
+    max-width: none;
+    height: calc(12 * var(--pixel));
+    margin-left: calc(-13.5 * var(--pixel));
+    opacity: 0;
+    transform: translateY(calc(4 * var(--pixel)));
+    pointer-events: none;
+    /* Fades out in place, then drops back for the next time. */
+    transition:
+      opacity var(--duration) ease,
+      transform 0s var(--duration);
+  }
+
+  /* Pops up in two steps, like the sprites. */
+  .copy[data-copied] .bubble {
+    opacity: 1;
+    transform: none;
+    transition: transform var(--duration) steps(2);
+  }
+
+  .outline {
+    fill: var(--sprite-outline);
+  }
+
+  .fill {
+    fill: var(--bg);
+  }
+</style>
+
+<script>
+  /** How long the bubble stays up. */
+  const SHOW_MS = 1500;
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-email]")) {
+    const email = button.dataset.copyEmail ?? "";
+    const status = button.nextElementSibling;
+    let timer: number | undefined;
+
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        // Copying is blocked or unsupported.
+        window.location.href = `mailto:${email}`;
+        return;
+      }
+      button.dataset.copied = "";
+      if (status) status.textContent = "Email address copied";
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        delete button.dataset.copied;
+        if (status) status.textContent = "";
+      }, SHOW_MS);
+    });
+  }
+</script>

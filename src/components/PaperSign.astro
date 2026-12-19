@@ -2,21 +2,11 @@
 /*
   A ragged paper reading "Software Engineer" that slams down beside the name on load, then
   gets an arrow shot into it. Pixel art drawn as SVG from the maps in src/data/paper-sign.ts.
-  Decorative: the role is in the text below. With reduced motion it is simply there.
+  Hovering or tapping it plucks the arrow. Decorative: the role is in the text below. With
+  reduced motion it is simply there.
 */
 import { arrow, paper } from "../data/paper-sign";
-
-/** One SVG path per colour key, merging each row's runs of the same key. */
-const toPaths = (rows: string[]) => {
-  const paths = new Map<string, string>();
-  rows.forEach((row, y) => {
-    for (const { 0: run, index: x } of row.matchAll(/([^.])\1*/g)) {
-      const key = run.charAt(0);
-      paths.set(key, `${paths.get(key) ?? ""}M${x} ${y}h${run.length}v1h-${run.length}z`);
-    }
-  });
-  return [...paths];
-};
+import { toPaths } from "../lib/pixel-art";
 
 const fills: Record<string, string> = {
   "#": "outline",
@@ -28,7 +18,7 @@ const fills: Record<string, string> = {
 };
 ---
 
-<span class="sign" aria-hidden="true">
+<span class="sign" aria-hidden="true" data-paper-sign>
   <svg class="sheet" viewBox="0 0 45 40">
     {toPaths(paper).map(([key, d]) => (
       <path class={fills[key]} d={d} />
@@ -83,6 +73,16 @@ const fills: Record<string, string> = {
     animation:
       shoot 130ms linear 770ms backwards,
       quiver 420ms ease-out 900ms;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Keeps the first two in the list, so they don't play again when the pluck ends. */
+    .sign[data-plucked] .arrow {
+      animation:
+        shoot 130ms linear 770ms backwards,
+        quiver 420ms ease-out 900ms,
+        pluck 500ms ease-out;
+    }
   }
 
   .outline {
@@ -152,6 +152,24 @@ const fills: Record<string, string> = {
     }
   }
 
+  @keyframes pluck {
+    20% {
+      transform: rotate(10deg);
+    }
+    38% {
+      transform: rotate(-7deg);
+    }
+    55% {
+      transform: rotate(5deg);
+    }
+    70% {
+      transform: rotate(-3deg);
+    }
+    85% {
+      transform: rotate(1.5deg);
+    }
+  }
+
   @keyframes jolt {
     25% {
       transform: translate(calc(-2 * var(--pixel)), var(--pixel)) rotate(-3deg);
@@ -169,3 +187,18 @@ const fills: Record<string, string> = {
     }
   }
 </style>
+
+<script>
+  const sign = document.querySelector<HTMLElement>("[data-paper-sign]");
+
+  // A pluck always finishes, even if the pointer leaves halfway.
+  const pluck = () => {
+    if (sign) sign.dataset.plucked = "";
+  };
+
+  sign?.addEventListener("pointerenter", pluck);
+  sign?.addEventListener("pointerdown", pluck);
+  sign?.addEventListener("animationend", (event) => {
+    if (event.animationName === "pluck") delete sign.dataset.plucked;
+  });
+</script>

@@ -1,5 +1,6 @@
 ---
 /** Closing contact prompt, the last thing on home and on every case study. */
+import CopyEmail from "./CopyEmail.astro";
 import Section from "./Section.astro";
 import { site, socials } from "../data/site";
 
@@ -13,6 +14,7 @@ const profiles = socials.filter((social) => social.href.startsWith("http"));
       <a href={`mailto:${site.email}`} class="inline-link link">
         {site.email}
       </a>
+      <CopyEmail />
     </li>
     {profiles.map((profile) => (
       <li>
@@ -30,6 +32,12 @@ const profiles = socials.filter((social) => social.href.startsWith("http"));
     flex-wrap: wrap;
     gap: var(--gap-item) var(--s-6);
     margin-top: var(--gap-block);
+  }
+
+  .links li {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
   }
 
   .link {

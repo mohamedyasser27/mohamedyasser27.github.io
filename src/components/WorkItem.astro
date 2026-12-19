@@ -27,7 +27,7 @@ const sheet = workScenes[entry.id];
   <div>
     <h3 class="row-title">
       <a href={routes.work(entry.id)} class="work-link" data-astro-prefetch>
-        {title}
+        <span class="work-title">{title}</span>
       </a>
     </h3>
     <p class="muted row-summary">{summary}</p>
@@ -61,6 +61,18 @@ const sheet = workScenes[entry.id];
     inset: 0;
     /* Above the logos, whose opacity would otherwise lift them over the link. */
     z-index: 1;
+  }
+
+  /* The pressed state moves this, not the link: a transform there would shrink the
+     `::after` hit area to the title mid-click. */
+  .work-title {
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .work-link:active .work-title {
+      translate: 0 1px;
+    }
   }
 
   .work-row:hover .work-link,

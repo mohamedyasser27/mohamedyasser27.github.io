@@ -56,7 +56,7 @@ flash.
 
 Per theme there are these tokens: `--bg`, `--bg-subtle`, `--line`, `--text`,
 `--text-muted`, `--accent`, `--selection`, plus `--sprite-outline` for the
-paper beside the name (its other colours are the same in both themes). The accent is a warm rust — `#9C3D17` on light, `#EF8A5F` on
+paper beside the name and the "COPIED" bubble (the paper's other colours are the same in both themes). The accent is a warm rust — `#9C3D17` on light, `#EF8A5F` on
 dark — and it appears only on interactive elements: link hover, focus rings, the hovered
 work title.
 
@@ -83,10 +83,11 @@ that colour.
 ## Motion
 
 Transitions are 225ms (`--duration`), colour and size only, plus the technology tooltip's
-fade. Eight animations are deliberate exceptions:
+fade. These animations are deliberate exceptions:
 
 - **A ragged paper slams down beside the name**, tilted 20° counterclockwise, on home: 380ms, a quarter second after load.
-  Then an arrow is shot into it (130ms) and quivers. It plays once. Sub pages don't have it.
+  Then an arrow is shot into it (130ms) and quivers. It plays once; hovering or tapping the paper
+  plucks the arrow, which quivers again (500ms). Sub pages don't have it.
 - **The Stack section logos pulse** from muted to brand colour, all together, when the
   section scrolls into view (1200ms, no stagger). Hovering mid-pulse cancels the animation
   and holds the brand colour.
@@ -108,6 +109,11 @@ fade. Eight animations are deliberate exceptions:
   screen. Scrolling up plays them backwards; they hold still when scrolling stops.
 - **The shopper beside the United Grocers role pushes a full cart** across the meta column:
   right as the page scrolls down, left as it scrolls up. He stands still when it stops.
+
+- **The theme toggle's icon steps from sun to moon** and back: four pixel-art frames in 225ms.
+- **A "COPIED" bubble pops up** above the copy button beside the email links when the address
+  is copied: two steps in 225ms, up for 1.5s, then it fades.
+- **Links and buttons go down 1px while pressed**, with no easing. Links inline in text don't move.
 
 Everything is disabled under `prefers-reduced-motion: reduce`.
 

@@ -3,6 +3,7 @@
   The name is the page heading only on home. Sub pages own their <h1> (e.g. the case-study
   title), so there it is a plain link back home.
 */
+import CopyEmail from "./CopyEmail.astro";
 import PaperSign from "./PaperSign.astro";
 import PointingCharacter from "./PointingCharacter.astro";
 import ThemeToggle from "./ThemeToggle.astro";
@@ -69,6 +70,7 @@ const { variant = "home" } = Astro.props;
           >
             {social.label}
           </a>
+          {social.href.startsWith("mailto:") && <CopyEmail />}
         </li>
       ))}
     </ul>
@@ -214,6 +216,11 @@ const { variant = "home" } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     column-gap: var(--s-4);
+  }
+
+  .socials li {
+    display: flex;
+    align-items: center;
   }
 
   .socials a {

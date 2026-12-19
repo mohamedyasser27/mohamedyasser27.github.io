@@ -52,9 +52,10 @@
   --page-max: 1140px;
   --radius: 3px;
 
-  /* Small fixed sizes: stack logos, theme dot, rule marks (list dash, nav rule). */
+  /* Small fixed sizes: stack logos, rule marks (list dash, nav rule). */
   --icon-size: 1.125rem;
-  --dot-size: 9px;
+  /* One pixel of the small pixel-art icons (copy, theme) and the "COPIED" bubble. */
+  --pixel: 2px;
   /* The pixel-art character: multiples of its 20px canvas, so pixels stay square. */
   --character-size: 60px;
   --character-size-small: 40px;

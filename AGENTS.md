@@ -49,7 +49,9 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   technology.
 - `src/lib/scroll-progress.ts`: `trackScrollProgress(element, onChange)`, shared by the
   scroll-driven characters.
-- `src/components/`: `Sidebar`, `ThemeToggle`, `StackGrid`, `Section` (home section with
+- `src/lib/pixel-art.ts`: `toPaths(rows)`, turns a pixel map into SVG paths. Maps live in
+  `src/data/paper-sign.ts` and `src/data/pixel-icons.ts` (copy icon, "COPIED" bubble, sun to moon).
+- `src/components/`: `Sidebar`, `ThemeToggle`, `CopyEmail` (copy button beside the mailto links), `StackGrid`, `Section` (home section with
   labelled heading), `Contact` (closing prompt on home and case studies), `PaperSign` (the paper and arrow beside the name on
   home, SVG from the pixel maps in `src/data/paper-sign.ts`), `WavingCharacter` (sprite beside the About label),
   `WalkingCharacter` (sprite beside the section nav, driven by the script in `Sidebar`),
