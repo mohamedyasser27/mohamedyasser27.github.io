@@ -1,8 +1,7 @@
 ---
 /**
  * The one tooltip shared by every TechItem on the page. It shows the item's
- * `[data-tech-description]` text, which screen readers get from the item itself and keyboard
- * users from TechDescriptionsToggle. It stays while the pointer is over it.
+ * `[data-tech-description]` text, which screen readers get from the item itself. It stays while the pointer is over it.
  */
 ---
 
@@ -46,8 +45,6 @@
     let current: Element | null = null;
 
     const show = (item: Element | null) => {
-      // The descriptions are already on the page.
-      if (document.documentElement.hasAttribute("data-tech-descriptions")) item = null;
       if (item === current) return;
       current = item;
 

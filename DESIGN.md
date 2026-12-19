@@ -78,8 +78,7 @@ touch screens (`--target-min`).
 Only technology items have one: a single line saying what the thing is, above the item (or
 below when there's no room). It's flat, `--bg-subtle` with a hairline border. It appears on
 hover, or on tap on touch screens, and screen readers get the same text from the item.
-It stays while the pointer is over it, and Escape hides it. Hover doesn't work from the keyboard, so a
-"Show tech descriptions" button, one per page, shows every description as text instead.
+It stays while the pointer is over it, and Escape hides it.
 
 To hint that they exist, a yellow wavy line (`--hint`) draws itself under "TypeScript" in
 Experience the first time it scrolls into view (350ms), then stays. It's the only use of

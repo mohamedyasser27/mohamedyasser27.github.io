@@ -60,8 +60,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   `ShopperCharacter` (shopping cart that crosses the United Grocers row with the scroll),
   `SceneCharacter` (scroll-driven scene beside the Flash role and, via
   `src/data/work-scenes.ts`, under the work rows' numbers), `ExperienceItem`, `WorkItem`, `TagList`, `TechItem` (logo + name,
-  used by `StackGrid` and `TagList`), `TechTooltip` (one per page, in `Page.astro`),
-  `TechDescriptionsToggle` (one per page; shows every tech description as text, for keyboard users), `WorkMeta`. `TagList` and
+  used by `StackGrid` and `TagList`), `TechTooltip` (one per page, in `Page.astro`), `WorkMeta`. `TagList` and
   `WorkMeta` accept `class` for caller-side spacing.
 - `src/data/site.ts`: profile, socials, section nav, bio, experience, stack. Stack `icon`
   is typed as a real `simple-icons` export name.

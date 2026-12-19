@@ -6,8 +6,7 @@ import { getTech } from "../lib/tech";
  * A technology as a list item: logo (or bordered initial) and name. Muted at rest; on
  * hover the logo takes its brand colour and the name the text colour, since many brand colours
  * are too faint to read. Inside an element with `data-tech-hover`, hovering or focusing that
- * element does the same. TechTooltip shows the description, and TechDescriptionsToggle shows
- * them all as text.
+ * element does the same. TechTooltip shows the description.
  */
 interface Props extends Omit<HTMLAttributes<"li">, "style"> {
   name: string;
@@ -111,24 +110,5 @@ const { description, path, light, dark } = getTech(name);
 
   .tech:hover .logo {
     transform: translateY(-1px);
-  }
-
-  /* Descriptions shown as text (TechDescriptionsToggle): undoes `.sr-only`. */
-  :global([data-tech-descriptions]) .tech {
-    cursor: inherit;
-  }
-
-  :global([data-tech-descriptions]) .tech .name {
-    flex: none;
-  }
-
-  :global([data-tech-descriptions]) .tech [data-tech-description] {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
   }
 </style>
