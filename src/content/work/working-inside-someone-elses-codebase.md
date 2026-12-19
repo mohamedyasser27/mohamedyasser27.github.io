@@ -1,5 +1,5 @@
 ---
-title: Working inside someone else's codebase
+title: Backend Go in someone else's codebase
 summary: Backend Go in a large, mature, multi-team monolith I didn't design and can't unilaterally change.
 period: 2024 — Present
 order: 4

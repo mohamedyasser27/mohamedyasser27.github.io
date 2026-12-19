@@ -1,5 +1,5 @@
 ---
-title: Yanabea
+title: Yanabea, an animated marketing site
 summary: A scroll-driven marketing site. Included because it answers the question the rest of this page doesn't.
 period: "2025"
 order: 6

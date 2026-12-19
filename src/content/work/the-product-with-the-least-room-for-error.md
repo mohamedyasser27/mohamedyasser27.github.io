@@ -1,5 +1,5 @@
 ---
-title: The product with the least room for error
+title: A checkout with no room for error
 summary: The checkout customers pay through. I created the repository and have written the large majority of it since.
 period: 2024 — Present
 order: 2

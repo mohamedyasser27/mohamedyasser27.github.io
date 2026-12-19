@@ -1,5 +1,5 @@
 ---
-title: Tools nobody asked me to build
+title: The API docs editor nobody asked for
 summary: An editor that stopped our API documentation from drifting, and the docs site it publishes into.
 period: 2025 — 2026
 order: 5

@@ -166,7 +166,7 @@ diagram of the auth flow, so the next engineer doesn't have to reverse-engineer 
 
 ---
 
-### 2. The product with the least room for error
+### 2. A checkout with no room for error
 
 _React · TypeScript · Vite · TanStack Query · i18next · Sentry · October 2024 – present_
 _735 of 794 commits (93%)_
@@ -199,7 +199,7 @@ real. If you have no number, say what shipped and to whom. Never invent one.]]
 
 ---
 
-### 3. One feature, Postgres to pixels
+### 3. Table filters, from Postgres to pixels
 
 _Go · gqlgen · Postgres · React · GraphQL Codegen · across three repositories_
 
@@ -227,7 +227,7 @@ other engineers have shipped filters with it" is worth stating.]]
 
 ---
 
-### 4. Working inside someone else's codebase
+### 4. Backend Go in someone else's codebase
 
 _Go · gqlgen · Postgres · Temporal · Auth0 · 441 commits among 49 engineers_
 
@@ -251,7 +251,7 @@ you can defend in depth, not the one that sounds most impressive.]]
 
 ---
 
-### 5. Tools nobody asked me to build
+### 5. The API docs editor nobody asked for
 
 _Bun · React · Octokit · Docker · Docusaurus_
 
@@ -274,7 +274,7 @@ differently" is a strong senior answer, not a weak one.]]
 
 ---
 
-### 6. Yanabea — proof I can do visual work
+### 6. Yanabea, an animated marketing site — proof I can do visual work
 
 _Next.js 15 · React 19 · Tailwind 4 · GSAP ScrollTrigger · next-intl · Cloudflare Pages_
 _161 commits_

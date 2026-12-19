@@ -1,5 +1,5 @@
 ---
-title: One feature, Postgres to pixels
+title: Table filters, from Postgres to pixels
 summary: Reusable GraphQL filtering and sorting threaded through every layer of the stack, then packaged so other engineers ship the same pattern.
 period: "2026"
 order: 3
