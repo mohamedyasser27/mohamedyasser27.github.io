@@ -279,6 +279,7 @@ export const otherTech: StackItem[] = [
     description: "Generates typed code from GraphQL schemas and queries",
     icon: "siGraphql",
   },
+  { name: "nuqs", description: "Type-safe React state stored in the URL query string" },
   {
     name: "GSAP ScrollTrigger",
     description: "GSAP plugin that ties animations to scrolling",
