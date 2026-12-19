@@ -52,10 +52,13 @@
   --page-max: 1140px;
   --radius: 3px;
 
-  /* Small fixed sizes: stack logos, rule marks (list dash, nav rule). */
+  /* Small fixed sizes: stack logos, the list dash. */
   --icon-size: 1.125rem;
   /* One pixel of the small pixel-art icons (copy, theme) and the "COPIED" bubble. */
   --pixel: 2px;
+  /* The dashed zigzag beside the section nav: its thickness, and how far it swings sideways. */
+  --trail-pixel: 2px;
+  --trail-swing: 32px;
   /* One pixel of the background clouds. */
   --sky-pixel: 8px;
   /* One pixel of the moon and the alien ship. */
@@ -83,8 +86,6 @@
   --sky-ship: 50s;
   --sky-ship-blink: 1s;
   --rule-dash: 12px;
-  --rule-nav: 28px;
-  --rule-nav-active: 52px;
 
   /* Minimum hit area for links and buttons (WCAG 2.5.8); larger on touch. */
   --target-min: 1.5rem;

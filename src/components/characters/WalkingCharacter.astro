@@ -1,10 +1,13 @@
 ---
 /*
   The pixel-art character seen from above, beside the section nav. This component's script
-  drives it: `data-walking` ("down" or "up") plays the steps, and GSAP moves it next to the
-  current link. Each sheet in src/assets/character holds the `walk-down` or `walk-up` frames
-  in the order 2, 3, 4, 1, so it starts from a standing pose. At rest it faces the visitor.
-  Decorative, and hidden without JS, since it can't move then.
+  drives it: GSAP moves it along the zigzag trail to the current link, which gets
+  `data-arrived` when it gets there, and `data-walking` plays the steps in the direction it
+  moves ("down", "up", or turned 45°: "down-left", "up-right", …). Each sheet in
+  src/assets/character holds that state's frames in the order 2, 3, 4, 1, so it starts from a
+  standing pose; all sheets share the head position and bob, so the direction can change
+  mid-step. At rest it faces the visitor. Decorative, and hidden without JS, since it can't
+  move then.
 */
 ---
 
@@ -36,7 +39,7 @@
     animation: walk var(--character-step) steps(4) infinite;
   }
 
-  /* Going up, it is seen from behind. With reduced motion it keeps facing the visitor. */
+  /* It turns the way it walks; going up, it is seen from behind. With reduced motion it keeps facing the visitor. */
   @media (prefers-reduced-motion: no-preference) {
     .walker[data-walking="up"] {
       background-image: url("../../assets/character/walk-up-light.png");
@@ -44,6 +47,38 @@
 
     :global([data-theme="dark"]) .walker[data-walking="up"] {
       background-image: url("../../assets/character/walk-up-dark.png");
+    }
+
+    .walker[data-walking="down-left"] {
+      background-image: url("../../assets/character/walk-down-left-light.png");
+    }
+
+    :global([data-theme="dark"]) .walker[data-walking="down-left"] {
+      background-image: url("../../assets/character/walk-down-left-dark.png");
+    }
+
+    .walker[data-walking="down-right"] {
+      background-image: url("../../assets/character/walk-down-right-light.png");
+    }
+
+    :global([data-theme="dark"]) .walker[data-walking="down-right"] {
+      background-image: url("../../assets/character/walk-down-right-dark.png");
+    }
+
+    .walker[data-walking="up-left"] {
+      background-image: url("../../assets/character/walk-up-left-light.png");
+    }
+
+    :global([data-theme="dark"]) .walker[data-walking="up-left"] {
+      background-image: url("../../assets/character/walk-up-left-dark.png");
+    }
+
+    .walker[data-walking="up-right"] {
+      background-image: url("../../assets/character/walk-up-right-light.png");
+    }
+
+    :global([data-theme="dark"]) .walker[data-walking="up-right"] {
+      background-image: url("../../assets/character/walk-up-right-dark.png");
     }
   }
 
@@ -95,30 +130,91 @@
     return true;
   };
 
-  /** Centres the character on the current link. */
-  const placeWalker = (animate: boolean) => {
-    if (!walker || !current) return;
-    const { offsetTop, offsetHeight } = current.link;
-    const y = offsetTop + (offsetHeight - walker.offsetHeight) / 2;
-    gsap.to(walker, {
-      y: Math.round(y),
-      duration: animate ? MOVE_S : 0,
-      ease: "linear",
-      overwrite: true,
-    });
+  /** Where the character stands for a link: odd links are on the right of the zigzag. */
+  const stopFor = (index: number) => {
+    const { offsetTop, offsetHeight } = items[index].link;
+    const swing = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue("--trail-swing")
+    );
+    return {
+      x: index % 2 ? swing : 0,
+      y: Math.round(offsetTop + (offsetHeight - (walker?.offsetHeight ?? 0)) / 2),
+    };
   };
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const position = () => ({
+    x: Number(gsap.getProperty(walker, "x")),
+    y: Number(gsap.getProperty(walker, "y")),
+  });
+
+  /** True while the character is between two stops. */
+  let moving = false;
   let stopAt = 0;
   let stopTimer: number | undefined;
 
-  /** Plays the steps for at least `ms` more. */
+  const stopWalking = () => {
+    if (!moving && performance.now() >= stopAt) delete walker?.dataset.walking;
+  };
+
+  /** Moves the character to the current link along the zigzag, then marks the link as reached. */
+  const placeWalker = (animate: boolean) => {
+    if (!walker || !current) return;
+    const { link } = current;
+    const target = stopFor(items.indexOf(current));
+
+    for (const item of items) if (item !== current) delete item.link.dataset.arrived;
+    const arrive = () => {
+      moving = false;
+      link.dataset.arrived = "";
+      stopWalking();
+    };
+
+    gsap.killTweensOf(walker);
+    if (!animate || reducedMotion.matches) {
+      gsap.set(walker, target);
+      arrive();
+      return;
+    }
+
+    // Every corner between here and the target, in the order it meets them.
+    let last = position();
+    const up = target.y < last.y;
+    const corners = items
+      .map((_, index) => stopFor(index))
+      .filter(({ y }) => (up ? y < last.y && y > target.y : y > last.y && y < target.y));
+    const route = [...(up ? corners.reverse() : corners), target];
+
+    moving = true;
+    gsap.to(walker, {
+      keyframes: route.map((stop) => ({ ...stop, duration: MOVE_S / route.length, ease: "none" })),
+      onUpdate: () => {
+        const now = position();
+        const [dx, dy] = [now.x - last.x, now.y - last.y];
+        last = now;
+        if (!dx && !dy) return;
+        const side = dx > 0 ? "-right" : dx < 0 ? "-left" : "";
+        walker.dataset.walking = (dy < 0 ? "up" : "down") + side;
+      },
+      onComplete: arrive,
+    });
+  };
+
+  /** Standing at a link, it turns toward the next leg; past either end there is none. */
+  const headingAtStop = (direction: "down" | "up") => {
+    const index = current ? items.indexOf(current) : 0;
+    if (!items[index + (direction === "down" ? 1 : -1)]) return direction;
+    return `${direction}-${index % 2 ? "left" : "right"}`;
+  };
+
+  /** Plays the steps for at least `ms` more. While it moves, the movement sets the direction. */
   const walk = (direction: "down" | "up", ms: number) => {
-    if (!walker || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!walker || reducedMotion.matches) return;
     const now = performance.now();
     stopAt = Math.max(stopAt, now + ms);
-    walker.dataset.walking = direction;
+    if (!moving) walker.dataset.walking = headingAtStop(direction);
     window.clearTimeout(stopTimer);
-    stopTimer = window.setTimeout(() => delete walker.dataset.walking, stopAt - now);
+    stopTimer = window.setTimeout(stopWalking, stopAt - now + 1);
   };
 
   if (items.length && walker) {
@@ -132,8 +228,8 @@
       const direction = y > lastY ? "down" : "up";
       lastY = y;
       const changed = updateCurrent();
-      walk(direction, changed ? CHARACTER_MOVE_MS : CHARACTER_SETTLE_MS);
       if (changed) placeWalker(true);
+      walk(direction, CHARACTER_SETTLE_MS);
     };
 
     window.addEventListener(

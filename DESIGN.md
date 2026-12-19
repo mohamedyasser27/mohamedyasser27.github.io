@@ -15,7 +15,7 @@ full height: name, role, tagline, section nav, socials, theme toggle. On short s
 The right column scrolls: About, Experience, Selected work, Stack, Contact.
 
 Below 1024px it collapses to one column and the sidebar scrolls away normally. The
-section nav becomes a plain row of links under the tagline, without the rules or the
+section nav becomes a plain row of links under the tagline, without the trail or the
 walking character, so Selected work is one tap away.
 Sub pages shrink the header to the name, back link and theme toggle there, so the page's
 own title shows near the top; the pointing character is smaller and loses its bubble.
@@ -103,10 +103,12 @@ fade. These animations are deliberate exceptions:
 - **The character next to About waves**: four pixel-art frames, `--character-step` (500ms) a wave,
   `--character-intro-cycles` times on load, then it rests. Hovering makes it wave again. Its outfit
   follows the theme.
-- **The character to the left of the section nav walks**: it steps in place while the page scrolls
+- **The character to the left of the section nav walks a dashed zigzag**
+  that swings from one side to the other at each link. When the character reaches a link, its label
+  turns to the accent colour. It steps in place while the page scrolls
   (`--character-step` a cycle), and walks to the next link (`--character-move`) when a new section
   becomes current.
-  Scrolling up shows it from behind. When scrolling stops, it
+  It turns 45° to face along the path, and scrolling up shows it from behind. When scrolling stops, it
   stands still, facing the visitor.
 - **The character beside "Back to all work" points at the link** on sub pages, with a
   "BACK" bubble above: `--character-step` a cycle, `--character-intro-cycles` times on load, then it

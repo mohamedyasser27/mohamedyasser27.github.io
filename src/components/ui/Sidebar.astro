@@ -37,10 +37,25 @@ const { variant = "home" } = Astro.props;
     {variant === "home" ? (
       <nav class="nav nav--sections" aria-label="Sections">
         <ul>
-          {sections.map((section) => (
+          {sections.map((section, index) => (
             <li>
               <a class="nav-link" href={`#${section.id}`} data-nav-link={section.id}>
-                <span class="rule" aria-hidden="true" />
+                {index < sections.length - 1 && (
+                  <svg
+                    class="trail"
+                    viewBox="0 0 1 1"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <line
+                      x1={index % 2}
+                      y1="0"
+                      x2={(index + 1) % 2}
+                      y2="1"
+                      vector-effect="non-scaling-stroke"
+                    />
+                  </svg>
+                )}
                 <span class="nav-text">{section.label}</span>
               </a>
             </li>
@@ -51,7 +66,6 @@ const { variant = "home" } = Astro.props;
     ) : (
       <p class="nav nav--back">
         <a class="nav-link" href={routes.workIndex}>
-          <span class="rule" aria-hidden="true" />
           <span class="nav-text">Back to all work</span>
           <PointingCharacter />
         </a>
@@ -140,7 +154,7 @@ const { variant = "home" } = Astro.props;
     margin-top: var(--s-16);
   }
 
-  /* Below 1024px: a plain row of links under the tagline, without rules or the character. */
+  /* Below 1024px: a plain row of links under the tagline, without the trail or the character. */
   .nav--sections {
     position: relative;
     margin-top: var(--s-8);
@@ -160,16 +174,6 @@ const { variant = "home" } = Astro.props;
     min-block-size: var(--target-min);
   }
 
-  .rule {
-    display: block;
-    width: var(--rule-nav);
-    height: 1px;
-    background: var(--text-muted);
-    transition:
-      width var(--duration) ease,
-      background-color var(--duration) ease;
-  }
-
   .nav-text {
     font-family: var(--font-heading);
     font-size: var(--text-label);
@@ -181,7 +185,6 @@ const { variant = "home" } = Astro.props;
   }
 
   @media (max-width: 1023.98px) {
-    .nav--sections .rule,
     :global(.js) .nav--sections :global(.walker) {
       display: none;
     }
@@ -195,10 +198,8 @@ const { variant = "home" } = Astro.props;
     }
   }
 
-  .nav-link:hover .rule,
-  .nav-link[aria-current] .rule {
-    width: var(--rule-nav-active);
-    background: var(--text);
+  .trail {
+    display: none;
   }
 
   .nav-link:hover .nav-text,
@@ -258,13 +259,43 @@ const { variant = "home" } = Astro.props;
       display: block;
     }
 
-    /* Room for the walking character on the left, which only shows with JS. */
-    :global(.js) .nav--sections ul {
-      padding-left: var(--character-size-small);
+    .nav--sections {
+      --trail-gap: var(--s-6);
     }
 
     .nav--sections li + li {
-      margin-top: var(--s-2);
+      margin-top: var(--trail-gap);
+    }
+
+    /*
+      The lane on the left holds the zigzag trail and the character. Only the link is
+      positioned, not the <li>, because the walker reads the link's offsetTop within the nav.
+    */
+    .nav--sections .nav-link {
+      position: relative;
+      padding-left: calc(var(--character-size-small) + var(--trail-swing));
+    }
+
+    /* One leg of the zigzag, from the middle of this link to the middle of the next. */
+    .trail {
+      display: block;
+      position: absolute;
+      top: 50%;
+      /* The middle of the character when it stands on the left. */
+      left: calc(var(--character-size-small) * 6 / 20);
+      width: var(--trail-swing);
+      height: calc(100% + var(--trail-gap));
+      overflow: visible;
+      stroke: var(--text-muted);
+      stroke-width: var(--trail-pixel);
+      stroke-dasharray: calc(var(--trail-pixel) * 2) calc(var(--trail-pixel) * 2);
+      shape-rendering: crispEdges;
+      pointer-events: none;
+    }
+
+    /* Set by the walker's script once the character reaches the link. */
+    .nav--sections .nav-link[data-arrived] .nav-text {
+      color: var(--accent);
     }
   }
 
@@ -274,6 +305,7 @@ const { variant = "home" } = Astro.props;
     }
 
     .nav--sections {
+      --trail-gap: var(--s-3);
       margin-top: var(--s-8);
     }
   }
