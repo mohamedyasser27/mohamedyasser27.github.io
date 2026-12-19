@@ -83,9 +83,13 @@
   --selection: #f0dbd0;
   /* Wavy tooltip hint in Experience. */
   --hint: #c79a00;
-  /* The sidebar name's shimmer: edge → middle → edge. */
-  --shine-edge: var(--text);
-  --shine-mid: var(--text-muted);
+  /* The paper beside the name. The outline is the other theme's background, as in the sprites. */
+  --sprite-outline: #0f0f11;
+  --paper: #f1dfb6;
+  --paper-shade: #cfb27c;
+  --paper-ink: #3a2a1c;
+  --arrow-shaft: #a86b3c;
+  --arrow-feather: #e23d1c;
 }
 
 [data-theme="dark"] {
@@ -98,6 +102,5 @@
   --accent: #ef8a5f;
   --selection: #3a2419;
   --hint: #f5c542;
-  --shine-edge: #ffffff;
-  --shine-mid: #f99999;
+  --sprite-outline: #fcfcfa;
 }

@@ -50,7 +50,8 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - `src/lib/scroll-progress.ts`: `trackScrollProgress(element, onChange)`, shared by the
   scroll-driven characters.
 - `src/components/`: `Sidebar`, `ThemeToggle`, `StackGrid`, `Section` (home section with
-  labelled heading), `WavingCharacter` (sprite beside the About label),
+  labelled heading), `PaperSign` (the paper and arrow beside the name on
+  home, SVG from the pixel maps in `src/data/paper-sign.ts`), `WavingCharacter` (sprite beside the About label),
   `WalkingCharacter` (sprite beside the section nav, driven by the script in `Sidebar`),
   `PointingCharacter` (sprite in the sub-page back link),
   `CourierCharacter` (sprite that crosses the Yanabea row with the scroll),

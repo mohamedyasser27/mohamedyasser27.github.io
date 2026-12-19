@@ -1,4 +1,9 @@
 ---
+/*
+  The name is the page heading only on home. Sub pages own their <h1> (e.g. the case-study
+  title), so there it is a plain link back home.
+*/
+import PaperSign from "./PaperSign.astro";
 import PointingCharacter from "./PointingCharacter.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import WalkingCharacter from "./WalkingCharacter.astro";
@@ -11,23 +16,20 @@ interface Props {
 }
 
 const { variant = "home" } = Astro.props;
-
-// The name is the page heading only on home. Sub pages own their <h1>
-// (e.g. the case-study title), so here it is a plain link back home.
-const NameTag = variant === "home" ? "h1" : "p";
 ---
 
 <header class="sidebar">
   <div class="top">
-    <NameTag class="name">
-      {variant === "home" ? (
-        <span class="name-gradient">{site.name}</span>
-      ) : (
-        <a href={routes.home} class="name-gradient">
-          {site.name}
-        </a>
-      )}
-    </NameTag>
+    {variant === "home" ? (
+      <div class="name-row">
+        <h1 class="name">{site.name}</h1>
+        <PaperSign />
+      </div>
+    ) : (
+      <p class="name">
+        <a href={routes.home}>{site.name}</a>
+      </p>
+    )}
     <p class="role">{site.role}</p>
     <p class="tagline">{site.tagline}</p>
 
@@ -90,52 +92,26 @@ const NameTag = variant === "home" ? "h1" : "p";
     line-height: var(--leading-tight);
   }
 
-  .name-gradient {
-    background: linear-gradient(90deg, var(--shine-edge), var(--shine-mid), var(--shine-edge));
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shine 6s linear infinite;
+  /* The name takes two lines, so the paper can sit beside the shorter second one. */
+  .name-row {
+    display: flex;
+    align-items: flex-end;
   }
 
-  .name a.name-gradient {
+  .name-row .name {
+    width: min-content;
+  }
+
+  .name-row :global(.sign) {
+    margin: 0 0 calc(-1 * var(--s-3)) calc(-1 * var(--s-4));
+  }
+
+  .name a {
     transition: color var(--duration) ease;
   }
 
-  .name a.name-gradient:hover {
-    background: none;
-    -webkit-background-clip: unset;
-    background-clip: unset;
+  .name a:hover {
     color: var(--accent);
-    animation: none;
-  }
-
-  @keyframes shine {
-    to {
-      background-position: 200% center;
-    }
-  }
-
-  /* Text painted through a background vanishes when forced colours drop backgrounds. */
-  @media (prefers-reduced-motion: reduce), (forced-colors: active) {
-    .name-gradient {
-      animation: none;
-      background: none;
-      -webkit-background-clip: unset;
-      background-clip: unset;
-      color: var(--text);
-    }
-  }
-
-  @media (forced-colors: active) {
-    .name-gradient {
-      color: CanvasText;
-    }
-
-    a.name-gradient {
-      color: LinkText;
-    }
   }
 
   .role {
@@ -242,7 +218,8 @@ const NameTag = variant === "home" ? "h1" : "p";
       position: sticky;
       top: 0;
       height: 100dvh;
-      overflow-y: auto;
+      /* Hidden sideways, so the arrow's flight never adds a scrollbar. */
+      overflow: hidden auto;
       padding: var(--s-24) 0;
     }
 

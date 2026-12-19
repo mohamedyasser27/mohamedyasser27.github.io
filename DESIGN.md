@@ -52,8 +52,8 @@ changes. An inline script in `<head>` sets the theme before first paint, so ther
 flash.
 
 Per theme there are these tokens: `--bg`, `--bg-subtle`, `--line`, `--text`,
-`--text-muted`, `--accent`, `--selection`, plus `--shine-edge` / `--shine-mid` for the
-name shimmer (see Motion). The accent is a warm rust — `#9C3D17` on light, `#EF8A5F` on
+`--text-muted`, `--accent`, `--selection`, plus `--sprite-outline` for the
+paper beside the name (its other colours are the same in both themes). The accent is a warm rust — `#9C3D17` on light, `#EF8A5F` on
 dark — and it appears only on interactive elements: link hover, focus rings, the hovered
 work title.
 
@@ -82,9 +82,8 @@ that colour.
 Transitions are 225ms (`--duration`), colour and size only, plus the technology tooltip's
 fade. Eight animations are deliberate exceptions:
 
-- **The sidebar name shimmers**: a slow gradient sweep (6s loop) between `--shine-edge`
-  and `--shine-mid`. On sub pages it stops on hover, where the name is a link home. In
-  forced-colours mode it becomes plain text.
+- **A ragged paper slams down beside the name**, tilted 20° counterclockwise, on home: 380ms, a quarter second after load.
+  Then an arrow is shot into it (130ms) and quivers. It plays once. Sub pages don't have it.
 - **The Stack section logos pulse** from muted to brand colour, all together, when the
   section scrolls into view (1200ms, no stagger). Hovering mid-pulse cancels the animation
   and holds the brand colour.
@@ -114,12 +113,12 @@ Everything is disabled under `prefers-reduced-motion: reduce`.
 
 ## Do not
 
-- No cards or drop shadows. The name shimmer is the only gradient.
+- No cards or drop shadows. No gradients.
 - No border radius above 4px.
 - No second accent colour.
 - No icon grids anywhere except the Stack section. Elsewhere logos sit inline in `TagList`.
-- No animation on page load other than the name shimmer and the waving and pointing
-  characters, no scroll reveal of text, no parallax.
+- No animation on page load other than the paper beside the name and the waving
+  and pointing characters, no scroll reveal of text, no parallax.
 - No third-party fonts, analytics, or embeds without deciding it's worth the request.
 
 ## Adding a case study

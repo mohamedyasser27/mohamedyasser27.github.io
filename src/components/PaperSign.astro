@@ -1,0 +1,171 @@
+---
+/*
+  A ragged paper reading "Software Engineer" that slams down beside the name on load, then
+  gets an arrow shot into it. Pixel art drawn as SVG from the maps in src/data/paper-sign.ts.
+  Decorative: the role is in the text below. With reduced motion it is simply there.
+*/
+import { arrow, paper } from "../data/paper-sign";
+
+/** One SVG path per colour key, merging each row's runs of the same key. */
+const toPaths = (rows: string[]) => {
+  const paths = new Map<string, string>();
+  rows.forEach((row, y) => {
+    for (const { 0: run, index: x } of row.matchAll(/([^.])\1*/g)) {
+      const key = run.charAt(0);
+      paths.set(key, `${paths.get(key) ?? ""}M${x} ${y}h${run.length}v1h-${run.length}z`);
+    }
+  });
+  return [...paths];
+};
+
+const fills: Record<string, string> = {
+  "#": "outline",
+  P: "paper",
+  p: "paper-shade",
+  T: "ink",
+  S: "shaft",
+  V: "feather",
+};
+---
+
+<span class="sign" aria-hidden="true">
+  <svg class="sheet" viewBox="0 0 45 40">
+    {toPaths(paper).map(([key, d]) => (
+      <path class={fills[key]} d={d} />
+    ))}
+  </svg>
+  <svg class="arrow" viewBox="0 0 45 40">
+    {toPaths(arrow).map(([key, d]) => (
+      <path class={fills[key]} d={d} />
+    ))}
+  </svg>
+</span>
+
+<style>
+  .sign {
+    --pixel: calc(var(--character-size-small) / 20);
+    position: relative;
+    display: block;
+    flex: none;
+    width: calc(45 * var(--pixel));
+    height: calc(40 * var(--pixel));
+    /* Hangs crooked, turned around the middle of the paper. */
+    rotate: -20deg;
+    transform-origin: 50% 65%;
+    /* The paper gets jolted when the arrow lands. */
+    animation: jolt 260ms ease-out 900ms;
+  }
+
+  @media (min-width: 640px) {
+    .sign {
+      --pixel: calc(var(--character-size) / 20);
+    }
+  }
+
+  .sheet,
+  .arrow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    shape-rendering: crispEdges;
+  }
+
+  .sheet {
+    transform-origin: 50% 65%;
+    animation: slam 380ms 250ms backwards;
+  }
+
+  .arrow {
+    /* The tip, so it quivers from where it is stuck. */
+    transform-origin: 53% 46%;
+    animation:
+      shoot 130ms linear 770ms backwards,
+      quiver 420ms ease-out 900ms;
+  }
+
+  .outline {
+    fill: var(--sprite-outline);
+  }
+
+  .paper {
+    fill: var(--paper);
+  }
+
+  .paper-shade {
+    fill: var(--paper-shade);
+  }
+
+  .ink {
+    fill: var(--paper-ink);
+  }
+
+  .shaft {
+    fill: var(--arrow-shaft);
+  }
+
+  .feather {
+    fill: var(--arrow-feather);
+  }
+
+  @keyframes slam {
+    from {
+      opacity: 0;
+      transform: scale(2.6) rotate(-14deg);
+      animation-timing-function: ease-in;
+    }
+    50% {
+      opacity: 1;
+      transform: scale(0.9) rotate(3deg);
+    }
+    72% {
+      transform: scale(1.05) rotate(-1.5deg);
+    }
+  }
+
+  @keyframes shoot {
+    from {
+      opacity: 0;
+      transform: translate(260%, -260%);
+    }
+    20% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes quiver {
+    0% {
+      transform: rotate(0);
+    }
+    15% {
+      transform: rotate(7deg);
+    }
+    35% {
+      transform: rotate(-5deg);
+    }
+    55% {
+      transform: rotate(3deg);
+    }
+    75% {
+      transform: rotate(-1.5deg);
+    }
+  }
+
+  @keyframes jolt {
+    25% {
+      transform: translate(calc(-2 * var(--pixel)), var(--pixel)) rotate(-3deg);
+    }
+    60% {
+      transform: translate(var(--pixel), 0) rotate(1.5deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sign,
+    .sheet,
+    .arrow {
+      animation: none;
+    }
+  }
+</style>
