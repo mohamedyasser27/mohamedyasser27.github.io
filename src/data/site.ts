@@ -296,6 +296,16 @@ export const otherTech: StackItem[] = [
     description: "Hosting for static sites on Cloudflare's network",
     icon: "siCloudflarepages",
   },
+  {
+    name: "Cloudflare Workers",
+    description: "Runs sites and server code on Cloudflare's network",
+    icon: "siCloudflareworkers",
+  },
+  {
+    name: "Supabase",
+    description: "Hosted Postgres with auth, storage and server functions",
+    icon: "siSupabase",
+  },
   { name: "next-intl", description: "Translations for Next.js apps" },
   { name: "Octokit", description: "GitHub's official API client" },
 ];

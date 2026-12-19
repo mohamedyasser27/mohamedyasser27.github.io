@@ -7,4 +7,5 @@ export const workScenes: Partial<Record<string, SceneSheet>> = {
   "one-feature-postgres-to-pixels": "pipeline",
   "working-inside-someone-elses-codebase": "tower",
   "tools-nobody-asked-me-to-build": "workbench",
+  "os-store": "laptop-fix",
 };

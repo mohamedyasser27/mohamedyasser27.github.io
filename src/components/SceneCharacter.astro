@@ -1,20 +1,39 @@
 ---
 /*
   A pixel-art scene beside a row. Each sheet in src/assets/character holds 8 frames of
-  40×40, one sheet per theme (`<sheet>-light.png`, `<sheet>-dark.png`). Scroll position picks
-  the frame: the first as the scene comes into view, the last once it is well up the screen,
-  and backwards when scrolling up. Without JS, or with reduced motion, it shows the last
-  frame. Decorative.
+  40×40 unless `customSheets` says otherwise, one sheet per theme (`<sheet>-light.png`,
+  `<sheet>-dark.png`). Scroll position picks the frame: the first as the scene comes into
+  view, the last once it is well up the screen, and backwards when scrolling up. Without JS,
+  or with reduced motion, it shows the last frame. Decorative.
 */
 import type { ImageMetadata } from "astro";
 
-export type SceneSheet = "flash-pay" | "folder" | "laser" | "pipeline" | "tower" | "workbench";
+export type SceneSheet =
+  "flash-pay" | "folder" | "laptop-fix" | "laser" | "pipeline" | "tower" | "workbench";
+
+interface SheetSize {
+  frames: number;
+  /** Frame size in sprite pixels. */
+  width: number;
+  height: number;
+  /** Draw at the phone scale everywhere, for a scene too wide for the meta column. */
+  small?: boolean;
+}
 
 interface Props {
   sheet: SceneSheet;
 }
 
 const { sheet } = Astro.props;
+
+const customSheets: Partial<Record<SceneSheet, SheetSize>> = {
+  "laptop-fix": { frames: 22, width: 56, height: 46, small: true },
+};
+const { frames, width, height, small } = customSheets[sheet] ?? {
+  frames: 8,
+  width: 40,
+  height: 40,
+};
 
 const sheets = import.meta.glob<ImageMetadata>("../assets/character/*.png", {
   eager: true,
@@ -28,21 +47,30 @@ const sheetUrl = (theme: "light" | "dark") => {
 ---
 
 <span
-  class="scene"
-  style={{ "--sheet-light": sheetUrl("light"), "--sheet-dark": sheetUrl("dark") }}
+  class:list={["scene", { small }]}
+  style={{
+    "--sheet-light": sheetUrl("light"),
+    "--sheet-dark": sheetUrl("dark"),
+    "--frames": frames,
+    "--columns": width,
+    "--rows": height,
+  }}
   data-scene={sheet}
+  data-frames={frames}
   aria-hidden="true"
 ></span>
 
 <style>
   .scene {
-    /* The scene is two character canvases wide and tall. */
-    --size: calc(2 * var(--character-size));
+    /* One sprite pixel: a character canvas is 20 of them. */
+    --pixel: calc(var(--character-size) / 20);
+    --width: calc(var(--columns) * var(--pixel));
     display: block;
     flex: none;
-    width: var(--size);
-    height: var(--size);
-    background: var(--sheet-light) calc(var(--frame, 7) * -1 * var(--size)) 0 / 800% 100% no-repeat;
+    width: var(--width);
+    height: calc(var(--rows) * var(--pixel));
+    background: var(--sheet-light) calc(var(--frame, var(--frames) - 1) * -1 * var(--width)) 0 /
+      calc(var(--frames) * 100%) 100% no-repeat;
     image-rendering: pixelated;
   }
 
@@ -50,9 +78,13 @@ const sheetUrl = (theme: "light" | "dark") => {
     background-image: var(--sheet-dark);
   }
 
+  .small {
+    --pixel: calc(var(--character-size-small) / 20);
+  }
+
   @media (max-width: 639px) {
     .scene {
-      --size: calc(2 * var(--character-size-small));
+      --pixel: calc(var(--character-size-small) / 20);
     }
   }
 </style>
@@ -60,11 +92,10 @@ const sheetUrl = (theme: "light" | "dark") => {
 <script>
   import { reducedMotion, trackScrollProgress } from "../lib/scroll-progress";
 
-  const LAST_FRAME = 7;
-
   document.querySelectorAll<HTMLElement>("[data-scene]").forEach((scene) => {
+    const lastFrame = Number(scene.dataset.frames) - 1;
     trackScrollProgress(scene, (progress) => {
-      const frame = reducedMotion() ? LAST_FRAME : Math.round(progress * LAST_FRAME);
+      const frame = reducedMotion() ? lastFrame : Math.round(progress * lastFrame);
       scene.style.setProperty("--frame", String(frame));
     });
   });
