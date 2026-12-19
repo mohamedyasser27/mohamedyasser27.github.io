@@ -1,0 +1,65 @@
+---
+/*
+  The pixel-art character seen from above, beside the section nav. The script in
+  Sidebar.astro drives it: `data-walking` ("down" or "up") plays the steps, and a
+  translateY puts it next to the current link. Each sheet in src/assets/character holds
+  the `walk-down` or `walk-up` frames in the order 2, 3, 4, 1, so it starts from a
+  standing pose. At rest it faces the visitor.
+  Decorative, and hidden without JS, since it can't move then.
+*/
+---
+
+<span class="walker" data-nav-walker aria-hidden="true"></span>
+
+<style>
+  .walker {
+    display: none;
+    position: absolute;
+    top: 0;
+    /* The frames have four empty pixel columns on the left; this lines the character up with the name. */
+    left: calc(var(--character-size-small) * -4 / 20);
+    width: var(--character-size-small);
+    height: var(--character-size-small);
+    background: url("../assets/character/walk-down-light.png") 0 0 / 400% 100% no-repeat;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+
+  :global(.js) .walker {
+    display: block;
+  }
+
+  :global([data-theme="dark"]) .walker {
+    background-image: url("../assets/character/walk-down-dark.png");
+  }
+
+  .walker[data-walking] {
+    animation: walk 500ms steps(4) infinite;
+    /* Keep in step with MOVE_MS in Sidebar.astro. */
+    transition: transform 400ms linear;
+  }
+
+  /* Going up, it is seen from behind. With reduced motion it keeps facing the visitor. */
+  @media (prefers-reduced-motion: no-preference) {
+    .walker[data-walking="up"] {
+      background-image: url("../assets/character/walk-up-light.png");
+    }
+
+    :global([data-theme="dark"]) .walker[data-walking="up"] {
+      background-image: url("../assets/character/walk-up-dark.png");
+    }
+  }
+
+  @keyframes walk {
+    to {
+      background-position-x: calc(-4 * var(--character-size-small));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .walker[data-walking] {
+      animation: none;
+      transition: none;
+    }
+  }
+</style>

@@ -100,6 +100,14 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* The meta text and, on some rows, a character: side by side on phones, stacked from 640px. */
+.row-aside {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--gap-block);
+}
+
 .row-meta {
   padding-top: 0.2rem;
 }
@@ -119,6 +127,12 @@
   .row {
     grid-template-columns: 8rem 1fr;
     gap: var(--s-6);
+  }
+
+  .row-aside {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
   }
 }
 

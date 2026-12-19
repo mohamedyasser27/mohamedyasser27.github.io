@@ -1,0 +1,71 @@
+---
+/*
+  A pixel-art scene beside a row. Each sheet in src/assets/character holds 8 frames of
+  40×40, one sheet per theme (`<sheet>-light.png`, `<sheet>-dark.png`). Scroll position picks
+  the frame: the first as the scene comes into view, the last once it is well up the screen,
+  and backwards when scrolling up. Without JS, or with reduced motion, it shows the last
+  frame. Decorative.
+*/
+import type { ImageMetadata } from "astro";
+
+export type SceneSheet = "flash-pay" | "folder" | "laser" | "pipeline" | "tower" | "workbench";
+
+interface Props {
+  sheet: SceneSheet;
+}
+
+const { sheet } = Astro.props;
+
+const sheets = import.meta.glob<ImageMetadata>("../assets/character/*.png", {
+  eager: true,
+  import: "default",
+});
+const sheetUrl = (theme: "light" | "dark") => {
+  const image = sheets[`../assets/character/${sheet}-${theme}.png`];
+  if (!image) throw new Error(`Missing character sheet: ${sheet}-${theme}.png`);
+  return `url("${image.src}")`;
+};
+---
+
+<span
+  class="scene"
+  style={{ "--sheet-light": sheetUrl("light"), "--sheet-dark": sheetUrl("dark") }}
+  data-scene={sheet}
+  aria-hidden="true"
+></span>
+
+<style>
+  .scene {
+    /* The scene is two character canvases wide and tall. */
+    --size: calc(2 * var(--character-size));
+    display: block;
+    flex: none;
+    width: var(--size);
+    height: var(--size);
+    background: var(--sheet-light) calc(var(--frame, 7) * -1 * var(--size)) 0 / 800% 100% no-repeat;
+    image-rendering: pixelated;
+  }
+
+  :global([data-theme="dark"]) .scene {
+    background-image: var(--sheet-dark);
+  }
+
+  @media (max-width: 639px) {
+    .scene {
+      --size: calc(2 * var(--character-size-small));
+    }
+  }
+</style>
+
+<script>
+  import { reducedMotion, trackScrollProgress } from "../lib/scroll-progress";
+
+  const LAST_FRAME = 7;
+
+  document.querySelectorAll<HTMLElement>("[data-scene]").forEach((scene) => {
+    trackScrollProgress(scene, (progress) => {
+      const frame = reducedMotion() ? LAST_FRAME : Math.round(progress * LAST_FRAME);
+      scene.style.setProperty("--frame", String(frame));
+    });
+  });
+</script>

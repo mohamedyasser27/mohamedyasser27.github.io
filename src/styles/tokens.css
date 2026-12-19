@@ -52,6 +52,9 @@
   /* Small fixed sizes: stack logos, theme dot, rule marks (list dash, nav rule). */
   --icon-size: 1.125rem;
   --dot-size: 9px;
+  /* The pixel-art character: multiples of its 20px canvas, so pixels stay square. */
+  --character-size: 60px;
+  --character-size-small: 40px;
   --rule-dash: 12px;
   --rule-nav: 28px;
   --rule-nav-active: 52px;

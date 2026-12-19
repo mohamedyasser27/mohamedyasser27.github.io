@@ -1,0 +1,88 @@
+---
+/*
+  The pixel-art character in a Yanabea delivery uniform, carrying a carton across the
+  meta column of its row (the rest of the line on phones). Scroll position sets how far along
+  it is: at the left as it enters the viewport, at the right once it is well up the screen. It never stops
+  stepping: when the scroll stops, it walks in place. Each sheet in src/assets/character
+  holds the `courier-carry-right` frames in the order 2, 3, 4, 1, so reduced motion shows a
+  standing pose. Decorative; without JS it walks in place at the start.
+*/
+---
+
+<span class="track" data-courier-track aria-hidden="true">
+  <span class="courier" data-courier></span>
+</span>
+
+<style>
+  .track {
+    flex: 1;
+    position: relative;
+    height: var(--character-size);
+    pointer-events: none;
+  }
+
+  @media (min-width: 640px) {
+    .track {
+      flex: none;
+      width: 100%;
+    }
+  }
+
+  .courier {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: var(--character-size);
+    height: var(--character-size);
+    background: url("../assets/character/courier-carry-right-light.png") 0 0 / 400% 100% no-repeat;
+    image-rendering: pixelated;
+    animation: carry 500ms steps(4) infinite;
+  }
+
+  :global([data-theme="dark"]) .courier {
+    background-image: url("../assets/character/courier-carry-right-dark.png");
+  }
+
+  /* There are no carry-left frames, so going back is the same walk in reverse. */
+  .courier[data-back] {
+    animation-direction: reverse;
+  }
+
+  @keyframes carry {
+    to {
+      background-position-x: calc(-4 * var(--character-size));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .courier {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { reducedMotion, trackScrollProgress } from "../lib/scroll-progress";
+
+  /** How long after moving back it steps forward again. */
+  const SETTLE_MS = 150;
+
+  const track = document.querySelector<HTMLElement>("[data-courier-track]");
+  const courier = track?.querySelector<HTMLElement>("[data-courier]");
+
+  if (track && courier) {
+    let x = 0;
+    let settleTimer: number | undefined;
+
+    trackScrollProgress(track, (progress) => {
+      const room = Math.max(0, track.clientWidth - courier.offsetWidth);
+      const next = reducedMotion() ? 0 : Math.round(progress * room);
+      if (next === x) return;
+      courier.toggleAttribute("data-back", next < x);
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => courier.removeAttribute("data-back"), SETTLE_MS);
+      x = next;
+      courier.style.transform = `translateX(${x}px)`;
+    });
+  }
+</script>

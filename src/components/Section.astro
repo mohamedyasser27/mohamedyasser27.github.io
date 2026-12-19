@@ -1,5 +1,8 @@
 ---
-/** A home-page section: anchor target with a visible label as its heading. */
+/**
+ * A home-page section: anchor target with a visible label as its heading.
+ * The `beside-label` slot sits next to the label.
+ */
 interface Props {
   id: string;
   label: string;
@@ -10,9 +13,12 @@ const headingId = `${id}-title`;
 ---
 
 <section id={id} class="section" aria-labelledby={headingId}>
-  <h2 id={headingId} class="label section-label">
-    {label}
-  </h2>
+  <div class="section-head">
+    <h2 id={headingId} class="label">
+      {label}
+    </h2>
+    <slot name="beside-label" />
+  </div>
   <slot />
 </section>
 
@@ -26,7 +32,10 @@ const headingId = `${id}-title`;
     padding-top: var(--s-12);
   }
 
-  .section-label {
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
     margin-bottom: var(--s-4);
   }
 </style>

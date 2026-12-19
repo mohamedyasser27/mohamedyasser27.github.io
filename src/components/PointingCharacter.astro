@@ -1,0 +1,63 @@
+---
+/*
+  The pixel-art character, pointing left at the link it sits in (it must be inside an <a>).
+  Each sheet in src/assets/character holds the four 20×20 `point-back` frames side by side,
+  one sheet per theme. Decorative, so hidden from screen readers. It points for just under
+  5s, then rests with its arm out; hovering or focusing the link starts it again.
+  The "BACK" bubble (`bubble-back` frames) sits directly above and shares the animation, so
+  its arrow moves with the arm. Leave one character height free above.
+*/
+---
+
+<span class="pointer" aria-hidden="true"></span>
+
+<style>
+  .pointer {
+    flex: none;
+    position: relative;
+    /* The hand is two pixel rows below the middle of the frame; this levels it with the text. */
+    top: calc(var(--character-size) * -2 / 20);
+    width: var(--character-size);
+    height: var(--character-size);
+    /* Taller than the link, but adds no height to it. */
+    margin-block: calc(var(--character-size) / -2);
+    background: url("../assets/character/point-back-light.png") 0 0 / 400% 100% no-repeat;
+    image-rendering: pixelated;
+    animation: point 800ms steps(4) 6;
+  }
+
+  .pointer::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("../assets/character/bubble-back-light.png") 0 0 / 400% 100% no-repeat;
+    animation: inherit;
+  }
+
+  :global([data-theme="dark"]) .pointer {
+    background-image: url("../assets/character/point-back-dark.png");
+  }
+
+  :global([data-theme="dark"]) .pointer::before {
+    background-image: url("../assets/character/bubble-back-dark.png");
+  }
+
+  :global(a:is(:hover, :focus-visible)) .pointer {
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes point {
+    to {
+      background-position-x: calc(-4 * var(--character-size));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pointer {
+      animation: none;
+    }
+  }
+</style>

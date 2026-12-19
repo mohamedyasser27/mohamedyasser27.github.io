@@ -3,6 +3,7 @@ import Page from "../layouts/Page.astro";
 import ExperienceItem from "../components/ExperienceItem.astro";
 import Section from "../components/Section.astro";
 import StackGrid from "../components/StackGrid.astro";
+import WavingCharacter from "../components/WavingCharacter.astro";
 import WorkItem from "../components/WorkItem.astro";
 import { bio, experience } from "../data/site";
 import { homeJsonLd, pageMeta } from "../lib/seo";
@@ -19,6 +20,7 @@ const base = Astro.site ?? new URL(Astro.url.origin);
   jsonLd={homeJsonLd(base)}
 >
   <Section id="about" label="About">
+    <WavingCharacter slot="beside-label" />
     <div class="prose">
       {bio.map((paragraph) => (
         <p>{paragraph}</p>

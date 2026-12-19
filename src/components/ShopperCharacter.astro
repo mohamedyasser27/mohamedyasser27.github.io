@@ -1,0 +1,76 @@
+---
+/*
+  The pixel-art character pushing a full shopping cart across the meta column of its row
+  (the rest of the line on phones). Scroll position drives both his place and his steps:
+  right on the way down, turning to walk left on the way up, still when the scroll stops.
+  Each sheet in src/assets/character holds 8 frames of 30×20, one sheet per theme: the
+  `cart-right-*` pairs in the order 2, 3, 4, 1, then the `cart-left-*` pairs in the same
+  order. Decorative; without JS, or with reduced motion, he stands at the start.
+*/
+---
+
+<span class="track" data-shopper-track aria-hidden="true">
+  <span class="shopper" data-shopper></span>
+</span>
+
+<style>
+  .track {
+    flex: 1;
+    position: relative;
+    height: var(--character-size);
+    pointer-events: none;
+  }
+
+  @media (min-width: 640px) {
+    .track {
+      flex: none;
+      width: 100%;
+    }
+  }
+
+  .shopper {
+    /* He and the cart are one and a half character canvases wide. */
+    --width: calc(1.5 * var(--character-size));
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: var(--width);
+    height: var(--character-size);
+    background: url("../assets/character/cart-light.png") calc(var(--frame, 0) * -1 * var(--width))
+      0 / 800% 100% no-repeat;
+    image-rendering: pixelated;
+  }
+
+  :global([data-theme="dark"]) .shopper {
+    background-image: url("../assets/character/cart-dark.png");
+  }
+</style>
+
+<script>
+  import { reducedMotion, trackScrollProgress } from "../lib/scroll-progress";
+
+  /** Frames in one walk loop, and how many he steps through while crossing. */
+  const LOOP = 4;
+  const STEPS = 16;
+
+  const track = document.querySelector<HTMLElement>("[data-shopper-track]");
+  const shopper = track?.querySelector<HTMLElement>("[data-shopper]");
+
+  if (track && shopper) {
+    let last = 0;
+    let goingLeft = false;
+
+    trackScrollProgress(track, (progress) => {
+      const current = reducedMotion() ? 0 : progress;
+      if (current !== last) goingLeft = current < last && !reducedMotion();
+      last = current;
+
+      const room = Math.max(0, track.clientWidth - shopper.offsetWidth);
+      const step = Math.round(current * STEPS);
+      // Walking left, the steps count down, so flip them to keep the stride going forwards.
+      const frame = goingLeft ? LOOP + ((STEPS - step) % LOOP) : step % LOOP;
+      shopper.style.transform = `translateX(${Math.round(current * room)}px)`;
+      shopper.style.setProperty("--frame", String(frame));
+    });
+  }
+</script>

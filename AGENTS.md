@@ -21,7 +21,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - Plain CSS. `src/styles/global.css` imports the fonts and three files: `tokens.css`
   (every design token, plus the breakpoint list), `base.css` (reset, focus, skip link,
   reduced motion) and `primitives.css` (`.label`, `.meta`, `.muted`, `.sr-only`,
-  `.inline-link`, `.dash-list`, `.rows`/`.row*`, `.prose` incl. Markdown output).
+  `.inline-link`, `.dash-list`, `.rows`/`.row*` (incl. `.row-aside`), `.prose` incl. Markdown output).
   Components use scoped `<style>`. If a value isn't a token, it doesn't go in a component
   (see `DESIGN.md`).
 - Theme: the inline head script sets `data-theme` and adds `.js` to `<html>`; JS-only
@@ -47,8 +47,16 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   `getAdjacentWork(list, id)`. Use these instead of calling `getCollection("work")`.
 - `src/lib/tech.ts`: `getTech(name)`, the description, logo and brand colours for a
   technology.
+- `src/lib/scroll-progress.ts`: `trackScrollProgress(element, onChange)`, shared by the
+  scroll-driven characters.
 - `src/components/`: `Sidebar`, `ThemeToggle`, `StackGrid`, `Section` (home section with
-  labelled heading), `ExperienceItem`, `WorkItem`, `TagList`, `TechItem` (logo + name,
+  labelled heading), `WavingCharacter` (sprite beside the About label),
+  `WalkingCharacter` (sprite beside the section nav, driven by the script in `Sidebar`),
+  `PointingCharacter` (sprite in the sub-page back link),
+  `CourierCharacter` (sprite that crosses the Yanabea row with the scroll),
+  `ShopperCharacter` (shopping cart that crosses the United Grocers row with the scroll),
+  `SceneCharacter` (scroll-driven scene beside the Flash role and, via
+  `src/data/work-scenes.ts`, under the work rows' numbers), `ExperienceItem`, `WorkItem`, `TagList`, `TechItem` (logo + name,
   used by `StackGrid` and `TagList`), `TechTooltip` (one per page, in `Page.astro`), `WorkMeta`. `TagList` and
   `WorkMeta` accept `class` for caller-side spacing.
 - `src/data/site.ts`: profile, socials, section nav, bio, experience, stack. Stack `icon`

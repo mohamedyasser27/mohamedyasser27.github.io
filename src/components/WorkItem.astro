@@ -1,6 +1,9 @@
 ---
+import CourierCharacter from "./CourierCharacter.astro";
+import SceneCharacter from "./SceneCharacter.astro";
 import TagList from "./TagList.astro";
 import WorkMeta from "./WorkMeta.astro";
+import { workScenes } from "../data/work-scenes";
 import { routes } from "../lib/routes";
 import type { WorkEntry } from "../lib/work";
 
@@ -12,10 +15,15 @@ interface Props {
 
 const { entry, index } = Astro.props;
 const { title, summary, period, figure, stack } = entry.data;
+const sheet = workScenes[entry.id];
 ---
 
 <li class="row work-row" data-tech-hover>
-  <p class="meta row-meta">{String(index + 1).padStart(2, "0")}</p>
+  <div class="row-aside">
+    <p class="meta row-meta">{String(index + 1).padStart(2, "0")}</p>
+    {entry.id === "yanabea" && <CourierCharacter />}
+    {sheet && <SceneCharacter sheet={sheet} />}
+  </div>
   <div>
     <h3 class="row-title">
       <a href={routes.work(entry.id)} class="work-link" data-astro-prefetch>

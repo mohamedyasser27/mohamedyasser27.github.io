@@ -1,4 +1,6 @@
 ---
+import SceneCharacter from "./SceneCharacter.astro";
+import ShopperCharacter from "./ShopperCharacter.astro";
 import TagList from "./TagList.astro";
 import type { Role } from "../data/site";
 
@@ -10,9 +12,13 @@ const { role } = Astro.props;
 ---
 
 <li class="row">
-  <p class="meta row-meta">
-    {role.from} — {role.to}
-  </p>
+  <div class="row-aside">
+    <p class="meta row-meta">
+      {role.from} — {role.to}
+    </p>
+    {role.company === "Flash" && <SceneCharacter sheet="flash-pay" />}
+    {role.company === "United Grocers" && <ShopperCharacter />}
+  </div>
   <div>
     <h3 class="row-title">
       {role.title} ·{" "}

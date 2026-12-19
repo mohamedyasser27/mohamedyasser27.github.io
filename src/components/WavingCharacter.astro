@@ -1,0 +1,45 @@
+---
+/*
+  The pixel-art character, waving. Each sheet in src/assets/character holds the four
+  20×20 `wave` frames side by side, one sheet per theme. Decorative, so hidden from
+  screen readers. It waves for just under 5s, then rests; hovering starts it again.
+*/
+---
+
+<span class="character" aria-hidden="true"></span>
+
+<style>
+  .character {
+    flex: none;
+    position: relative;
+    /* The frames have one empty pixel row under the shoes. */
+    top: calc(var(--character-size) / 20);
+    width: var(--character-size);
+    height: var(--character-size);
+    /* Stands on the heading's baseline and rises into the space above, adding no height. */
+    margin-top: calc(-1 * var(--character-size));
+    background: url("../assets/character/wave-light.png") 0 0 / 400% 100% no-repeat;
+    image-rendering: pixelated;
+    animation: wave 600ms steps(4) 8;
+  }
+
+  :global([data-theme="dark"]) .character {
+    background-image: url("../assets/character/wave-dark.png");
+  }
+
+  .character:hover {
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes wave {
+    to {
+      background-position-x: calc(-4 * var(--character-size));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .character {
+      animation: none;
+    }
+  }
+</style>

@@ -80,8 +80,7 @@ that colour.
 ## Motion
 
 Transitions are 225ms (`--duration`), colour and size only, plus the technology tooltip's
-fade. Two animations are
-deliberate exceptions:
+fade. Eight animations are deliberate exceptions:
 
 - **The sidebar name shimmers**: a slow gradient sweep (6s loop) between `--shine-edge`
   and `--shine-mid`. On sub pages it stops on hover, where the name is a link home. In
@@ -89,6 +88,27 @@ deliberate exceptions:
 - **The Stack section logos pulse** from muted to brand colour, all together, when the
   section scrolls into view (1200ms, no stagger). Hovering mid-pulse cancels the animation
   and holds the brand colour.
+- **The character next to About waves**: four pixel-art frames, 600ms a wave, for just under
+  5s on load, then it rests. Hovering makes it wave again. Its outfit follows the theme.
+- **The character to the left of the section nav walks**: it steps in place while the page scrolls
+  (500ms a cycle), and walks to the next link (400ms) when a new section becomes current.
+  Scrolling up shows it from behind. When scrolling stops, it
+  stands still, facing the visitor.
+- **The character beside "Back to all work" points at the link** on sub pages, with a
+  "BACK" bubble above: 800ms a cycle for just under 5s on load, then it rests. Hovering or focusing the link starts it again.
+- **The Yanabea courier carries a carton** across the meta column, under the Yanabea row's
+  number in Selected work. Scroll position sets how far along it is, left to right on the way down and back on
+  the way up. It keeps walking in place when scrolling stops.
+- **The Yanabea courier carries a carton** across the meta column, under the Yanabea row's
+  number in Selected work. Scroll position sets how far along it is, left to right on the way down and back on
+  the way up. It keeps walking in place when scrolling stops.
+- **The character beside the Flash role pays**: he raises his phone, the machine scans it and
+  "PAID" pops up, looping every 4s. It doesn't depend on scrolling.
+- **The scenes beside the Flash role and the other work rows follow the scroll**: 8 frames
+  each, from the first as the scene comes into view to the last once it is well up the
+  screen. Scrolling up plays them backwards; they hold still when scrolling stops.
+- **The shopper beside the United Grocers role pushes a full cart** across the meta column:
+  right as the page scrolls down, left as it scrolls up. He stands still when it stops.
 
 Everything is disabled under `prefers-reduced-motion: reduce`.
 
@@ -98,8 +118,8 @@ Everything is disabled under `prefers-reduced-motion: reduce`.
 - No border radius above 4px.
 - No second accent colour.
 - No icon grids anywhere except the Stack section. Elsewhere logos sit inline in `TagList`.
-- No animation on page load other than the name shimmer, no scroll reveal of text, no
-  parallax.
+- No animation on page load other than the name shimmer and the waving and pointing
+  characters, no scroll reveal of text, no parallax.
 - No third-party fonts, analytics, or embeds without deciding it's worth the request.
 
 ## Adding a case study
