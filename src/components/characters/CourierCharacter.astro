@@ -34,7 +34,8 @@
     bottom: 0;
     width: var(--character-size);
     height: var(--character-size);
-    background: url("../assets/character/courier-carry-right-light.png") 0 0 / 400% 100% no-repeat;
+    background: url("../../assets/character/courier-carry-right-light.png") 0 0 / 400% 100%
+      no-repeat;
     image-rendering: pixelated;
   }
 
@@ -43,7 +44,7 @@
   }
 
   :global([data-theme="dark"]) .courier {
-    background-image: url("../assets/character/courier-carry-right-dark.png");
+    background-image: url("../../assets/character/courier-carry-right-dark.png");
   }
 
   /* There are no carry-left frames, so going back is the same walk in reverse. */
@@ -65,7 +66,7 @@
 </style>
 
 <script>
-  import { reducedMotion, trackScrollProgress } from "../lib/scroll-progress";
+  import { characterScroll, gsap } from "../../lib/gsap";
 
   /** How long it keeps stepping after it last moved. */
   const SETTLE_MS = 150;
@@ -74,22 +75,46 @@
   const courier = track?.querySelector<HTMLElement>("[data-courier]");
 
   if (track && courier) {
-    let x = 0;
-    let settleTimer: number | undefined;
+    const mm = gsap.matchMedia();
 
-    trackScrollProgress(track, (progress) => {
-      const room = Math.max(0, track.clientWidth - courier.offsetWidth);
-      const next = reducedMotion() ? 0 : Math.round(progress * room);
-      if (next === x) return;
-      courier.toggleAttribute("data-back", next < x);
-      courier.toggleAttribute("data-walking", true);
-      window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(() => {
-        courier.removeAttribute("data-back");
-        courier.removeAttribute("data-walking");
-      }, SETTLE_MS);
-      x = next;
-      courier.style.transform = `translateX(${x}px)`;
+    mm.add({ reduceMotion: "(prefers-reduced-motion: reduce)" }, (context) => {
+      const reduceMotion = Boolean(context.conditions?.reduceMotion);
+      let x = 0;
+      let settleTimer: number | undefined;
+      const room = () => Math.max(0, track.clientWidth - courier.offsetWidth);
+
+      const onMove = (next: number) => {
+        if (next === x) return;
+        courier.toggleAttribute("data-back", next < x);
+        courier.toggleAttribute("data-walking", true);
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => {
+          courier.removeAttribute("data-back");
+          courier.removeAttribute("data-walking");
+        }, SETTLE_MS);
+        x = next;
+      };
+
+      if (reduceMotion) {
+        gsap.set(courier, { x: 0 });
+        return () => window.clearTimeout(settleTimer);
+      }
+
+      gsap.to(courier, {
+        x: () => room(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: track,
+          ...characterScroll,
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+        onUpdate() {
+          onMove(Math.round(gsap.getProperty(courier, "x") as number));
+        },
+      });
+
+      return () => window.clearTimeout(settleTimer);
     });
   }
 </script>

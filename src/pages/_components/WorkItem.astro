@@ -1,11 +1,11 @@
 ---
-import CourierCharacter from "./CourierCharacter.astro";
-import SceneCharacter from "./SceneCharacter.astro";
-import TagList from "./TagList.astro";
-import WorkMeta from "./WorkMeta.astro";
-import { workScenes } from "../data/work-scenes";
-import { routes } from "../lib/routes";
-import type { WorkEntry } from "../lib/work";
+import CourierCharacter from "../../components/characters/CourierCharacter.astro";
+import SceneCharacter from "../../components/characters/SceneCharacter.astro";
+import TagList from "../../components/ui/TagList.astro";
+import WorkMeta from "../../components/ui/WorkMeta.astro";
+import { workScenes } from "../../data/work-scenes";
+import { routes } from "../../lib/routes";
+import type { WorkEntry } from "../../lib/work";
 
 interface Props {
   entry: WorkEntry;

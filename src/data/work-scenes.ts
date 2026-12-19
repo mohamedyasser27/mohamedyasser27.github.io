@@ -1,4 +1,4 @@
-import type { SceneSheet } from "../components/SceneCharacter.astro";
+import type { SceneSheet } from "../components/characters/SceneCharacter.astro";
 
 /** The character scene shown under a case study's number, by entry id. */
 export const workScenes: Partial<Record<string, SceneSheet>> = {

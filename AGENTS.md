@@ -17,7 +17,8 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 ## Stack
 
 - Astro 7, fully static, **no UI framework** and no islands. Small behaviours (active nav,
-  theme toggle, stack pulse) are plain `<script>` blocks in their component.
+  theme toggle, stack pulse) are plain `<script>` blocks in their component. Scroll-driven
+  character motion uses **GSAP** and **ScrollTrigger** (`src/lib/gsap.ts`).
 - Plain CSS. `src/styles/global.css` imports three files: `tokens.css`
   (every design token, plus the breakpoint list), `base.css` (reset, focus, skip link,
   reduced motion) and `primitives.css` (`.label`, `.meta`, `.muted`, `.sr-only`,
@@ -47,21 +48,21 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   `getAdjacentWork(list, id)`. Use these instead of calling `getCollection("work")`.
 - `src/lib/tech.ts`: `getTech(name)`, the description, logo and brand colours for a
   technology.
-- `src/lib/scroll-progress.ts`: `trackScrollProgress(element, onChange)`, shared by the
-  scroll-driven characters.
+- `src/lib/gsap.ts`: registers ScrollTrigger, exports `gsap`, `ScrollTrigger`, and
+  `characterScroll` (`start` / `end` for row characters and scenes).
 - `src/lib/pixel-art.ts`: `toPaths(rows)`, turns a pixel map into SVG paths. Maps live in
   `src/data/paper-sign.ts` and `src/data/pixel-icons.ts` (copy icon, "COPIED" bubble, sun to moon).
-- `src/components/`: `Sidebar`, `ThemeToggle`, `CopyEmail` (copy button beside the mailto links), `StackGrid`, `Section` (home section with
-  labelled heading), `Contact` (closing prompt on home and case studies), `PaperSign` (the paper and arrow beside the name on
-  home, SVG from the pixel maps in `src/data/paper-sign.ts`), `WavingCharacter` (sprite beside the About label),
-  `WalkingCharacter` (sprite beside the section nav, driven by the script in `Sidebar`),
-  `PointingCharacter` (sprite in the sub-page back link),
-  `CourierCharacter` (sprite that crosses the Yanabea row with the scroll),
-  `ShopperCharacter` (shopping cart that crosses the United Grocers row with the scroll),
-  `SceneCharacter` (scroll-driven scene beside the Flash role and, via
-  `src/data/work-scenes.ts`, under the work rows' numbers), `ExperienceItem`, `WorkItem`, `TagList`, `TechItem` (logo + name,
-  used by `StackGrid` and `TagList`), `TechTooltip` (one per page, in `Page.astro`), `WorkMeta`. `TagList` and
-  `WorkMeta` accept `class` for caller-side spacing.
+- `src/components/characters/`: pixel sprites — `WavingCharacter` (About label),
+  `WalkingCharacter` (section nav; script marks the active link and moves the walker),
+  `PointingCharacter` (sub-page back link), `CourierCharacter` (Yanabea row),
+  `ShopperCharacter` (United Grocers row), `SceneCharacter` (Flash role and, via
+  `src/data/work-scenes.ts`, work row numbers).
+- `src/components/ui/`: shared chrome — `Sidebar`, `ThemeToggle`, `CopyEmail`, `Section`,
+  `Contact`, `PaperSign`, `TagList`, `TechItem` (logo + name), `TechTooltip` (one per page,
+  in `Page.astro`), `WorkMeta`. `TagList` and `WorkMeta` accept `class` for caller-side spacing.
+- `src/pages/_components/`: home-only rows — `ExperienceItem`, `WorkItem`, `StackGrid`.
+- `src/pages/work/_components/`: reserved for case-study-only components (none yet; Astro
+  ignores `_components` for routing).
 - `src/data/site.ts`: profile, socials, section nav, bio, experience, stack. Stack `icon`
   is typed as a real `simple-icons` export name.
 - `src/content.config.ts` + `src/content/work/*.md`: case studies. `notes:` holds editorial

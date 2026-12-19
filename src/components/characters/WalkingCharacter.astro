@@ -1,10 +1,9 @@
 ---
 /*
-  The pixel-art character seen from above, beside the section nav. The script in
-  Sidebar.astro drives it: `data-walking` ("down" or "up") plays the steps, and a
-  translateY puts it next to the current link. Each sheet in src/assets/character holds
-  the `walk-down` or `walk-up` frames in the order 2, 3, 4, 1, so it starts from a
-  standing pose. At rest it faces the visitor.
+  The pixel-art character seen from above, beside the section nav. This component's script
+  drives it: `data-walking` ("down" or "up") plays the steps, and GSAP moves it next to the
+  current link. Each sheet in src/assets/character holds the `walk-down` or `walk-up` frames
+  in the order 2, 3, 4, 1, so it starts from a standing pose. At rest it faces the visitor.
   Decorative, and hidden without JS, since it can't move then.
 */
 ---
@@ -20,7 +19,7 @@
     left: calc(var(--character-size-small) * -4 / 20);
     width: var(--character-size-small);
     height: var(--character-size-small);
-    background: url("../assets/character/walk-down-light.png") 0 0 / 400% 100% no-repeat;
+    background: url("../../assets/character/walk-down-light.png") 0 0 / 400% 100% no-repeat;
     image-rendering: pixelated;
     pointer-events: none;
   }
@@ -30,23 +29,21 @@
   }
 
   :global([data-theme="dark"]) .walker {
-    background-image: url("../assets/character/walk-down-dark.png");
+    background-image: url("../../assets/character/walk-down-dark.png");
   }
 
   .walker[data-walking] {
     animation: walk 500ms steps(4) infinite;
-    /* Keep in step with MOVE_MS in Sidebar.astro. */
-    transition: transform 400ms linear;
   }
 
   /* Going up, it is seen from behind. With reduced motion it keeps facing the visitor. */
   @media (prefers-reduced-motion: no-preference) {
     .walker[data-walking="up"] {
-      background-image: url("../assets/character/walk-up-light.png");
+      background-image: url("../../assets/character/walk-up-light.png");
     }
 
     :global([data-theme="dark"]) .walker[data-walking="up"] {
-      background-image: url("../assets/character/walk-up-dark.png");
+      background-image: url("../../assets/character/walk-up-dark.png");
     }
   }
 
@@ -59,7 +56,109 @@
   @media (prefers-reduced-motion: reduce) {
     .walker[data-walking] {
       animation: none;
-      transition: none;
     }
   }
 </style>
+
+<script>
+  import { gsap } from "../../lib/gsap";
+
+  /** How long the character takes to reach another link. */
+  const MOVE_MS = 0.4;
+  /** How long it keeps stepping after the last scroll event. */
+  const SETTLE_MS = 150;
+
+  const walker = document.querySelector<HTMLElement>("[data-nav-walker]");
+  const items = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")].flatMap(
+    (link) => {
+      const section = document.getElementById(link.dataset.navLink ?? "");
+      return section ? [{ link, section }] : [];
+    }
+  );
+
+  /** The last section to reach the upper third; at the end of the page, the last one. */
+  const findCurrent = () => {
+    const atEnd =
+      window.scrollY > 0 &&
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atEnd) return items.at(-1);
+    const line = window.innerHeight * 0.3;
+    return items.findLast(({ section }) => section.getBoundingClientRect().top <= line) ?? items[0];
+  };
+
+  let current: (typeof items)[number] | undefined;
+
+  /** Marks the current link. Returns true when it changed. */
+  const updateCurrent = () => {
+    const next = findCurrent();
+    if (next === current) return false;
+    current?.link.removeAttribute("aria-current");
+    next?.link.setAttribute("aria-current", "location");
+    current = next;
+    return true;
+  };
+
+  /** Centres the character on the current link. */
+  const placeWalker = (animate: boolean) => {
+    if (!walker || !current) return;
+    const { offsetTop, offsetHeight } = current.link;
+    const y = offsetTop + (offsetHeight - walker.offsetHeight) / 2;
+    gsap.to(walker, {
+      y: Math.round(y),
+      duration: animate ? MOVE_MS : 0,
+      ease: "linear",
+      overwrite: true,
+    });
+  };
+
+  let stopAt = 0;
+  let stopTimer: number | undefined;
+
+  /** Plays the steps for at least `ms` more. */
+  const walk = (direction: "down" | "up", ms: number) => {
+    if (!walker || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const now = performance.now();
+    stopAt = Math.max(stopAt, now + ms);
+    walker.dataset.walking = direction;
+    window.clearTimeout(stopTimer);
+    stopTimer = window.setTimeout(() => delete walker.dataset.walking, stopAt - now);
+  };
+
+  if (items.length && walker) {
+    let lastY = window.scrollY;
+    let queued = false;
+
+    const onScroll = () => {
+      queued = false;
+      const y = window.scrollY;
+      if (y === lastY) return;
+      const direction = y > lastY ? "down" : "up";
+      lastY = y;
+      const changed = updateCurrent();
+      walk(direction, changed ? MOVE_MS * 1000 : SETTLE_MS);
+      if (changed) placeWalker(true);
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(onScroll);
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", () => {
+      updateCurrent();
+      placeWalker(false);
+    });
+
+    // The links can move when the fonts load.
+    const nav = walker.parentElement;
+    if (nav) new ResizeObserver(() => placeWalker(false)).observe(nav);
+
+    updateCurrent();
+    placeWalker(false);
+  }
+</script>

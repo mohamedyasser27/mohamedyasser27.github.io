@@ -5,11 +5,11 @@
 */
 import CopyEmail from "./CopyEmail.astro";
 import PaperSign from "./PaperSign.astro";
-import PointingCharacter from "./PointingCharacter.astro";
+import PointingCharacter from "../characters/PointingCharacter.astro";
+import WalkingCharacter from "../characters/WalkingCharacter.astro";
 import ThemeToggle from "./ThemeToggle.astro";
-import WalkingCharacter from "./WalkingCharacter.astro";
-import { site, socials, sections } from "../data/site";
-import { routes } from "../lib/routes";
+import { site, socials, sections } from "../../data/site";
+import { routes } from "../../lib/routes";
 
 interface Props {
   /** "home" shows the in-page nav; "sub" shows a back link instead. */
@@ -321,99 +321,3 @@ const { variant = "home" } = Astro.props;
     }
   }
 </style>
-
-<script>
-  /** How long the character takes to reach another link; matches WalkingCharacter.astro. */
-  const MOVE_MS = 400;
-  /** How long it keeps stepping after the last scroll event. */
-  const SETTLE_MS = 150;
-
-  const walker = document.querySelector<HTMLElement>("[data-nav-walker]");
-  const items = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")].flatMap(
-    (link) => {
-      const section = document.getElementById(link.dataset.navLink ?? "");
-      return section ? [{ link, section }] : [];
-    }
-  );
-
-  /** The last section to reach the upper third; at the end of the page, the last one. */
-  const findCurrent = () => {
-    const atEnd =
-      window.scrollY > 0 &&
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    if (atEnd) return items.at(-1);
-    const line = window.innerHeight * 0.3;
-    return items.findLast(({ section }) => section.getBoundingClientRect().top <= line) ?? items[0];
-  };
-
-  let current: (typeof items)[number] | undefined;
-
-  /** Marks the current link. Returns true when it changed. */
-  const updateCurrent = () => {
-    const next = findCurrent();
-    if (next === current) return false;
-    current?.link.removeAttribute("aria-current");
-    next?.link.setAttribute("aria-current", "location");
-    current = next;
-    return true;
-  };
-
-  /** Centres the character on the current link. */
-  const placeWalker = () => {
-    if (!walker || !current) return;
-    const { offsetTop, offsetHeight } = current.link;
-    const y = offsetTop + (offsetHeight - walker.offsetHeight) / 2;
-    walker.style.transform = `translateY(${Math.round(y)}px)`;
-  };
-
-  let stopAt = 0;
-  let stopTimer: number | undefined;
-
-  /** Plays the steps for at least `ms` more. */
-  const walk = (direction: "down" | "up", ms: number) => {
-    if (!walker) return;
-    const now = performance.now();
-    stopAt = Math.max(stopAt, now + ms);
-    walker.dataset.walking = direction;
-    window.clearTimeout(stopTimer);
-    stopTimer = window.setTimeout(() => delete walker.dataset.walking, stopAt - now);
-  };
-
-  if (items.length) {
-    let lastY = window.scrollY;
-    let queued = false;
-
-    const onScroll = () => {
-      queued = false;
-      const y = window.scrollY;
-      if (y === lastY) return;
-      const direction = y > lastY ? "down" : "up";
-      lastY = y;
-      const changed = updateCurrent();
-      walk(direction, changed ? MOVE_MS : SETTLE_MS);
-      if (changed) placeWalker();
-    };
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(onScroll);
-      },
-      { passive: true }
-    );
-
-    window.addEventListener("resize", () => {
-      updateCurrent();
-      placeWalker();
-    });
-
-    // The links can move when the fonts load.
-    const nav = walker?.parentElement;
-    if (nav) new ResizeObserver(placeWalker).observe(nav);
-
-    updateCurrent();
-    placeWalker();
-  }
-</script>

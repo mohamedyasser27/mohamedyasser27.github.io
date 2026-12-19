@@ -35,12 +35,12 @@ const { frames, width, height, small } = customSheets[sheet] ?? {
   height: 40,
 };
 
-const sheets = import.meta.glob<ImageMetadata>("../assets/character/*.png", {
+const sheets = import.meta.glob<ImageMetadata>("../../assets/character/*.png", {
   eager: true,
   import: "default",
 });
 const sheetUrl = (theme: "light" | "dark") => {
-  const image = sheets[`../assets/character/${sheet}-${theme}.png`];
+  const image = sheets[`../../assets/character/${sheet}-${theme}.png`];
   if (!image) throw new Error(`Missing character sheet: ${sheet}-${theme}.png`);
   return `url("${image.src}")`;
 };
@@ -90,13 +90,38 @@ const sheetUrl = (theme: "light" | "dark") => {
 </style>
 
 <script>
-  import { reducedMotion, trackScrollProgress } from "../lib/scroll-progress";
+  import { characterScroll, gsap } from "../../lib/gsap";
 
-  document.querySelectorAll<HTMLElement>("[data-scene]").forEach((scene) => {
-    const lastFrame = Number(scene.dataset.frames) - 1;
-    trackScrollProgress(scene, (progress) => {
-      const frame = reducedMotion() ? lastFrame : Math.round(progress * lastFrame);
-      scene.style.setProperty("--frame", String(frame));
+  const mm = gsap.matchMedia();
+
+  mm.add({ reduceMotion: "(prefers-reduced-motion: reduce)" }, (context) => {
+    const reduceMotion = Boolean(context.conditions?.reduceMotion);
+
+    document.querySelectorAll<HTMLElement>("[data-scene]").forEach((scene) => {
+      const lastFrame = Number(scene.dataset.frames) - 1;
+
+      if (reduceMotion) {
+        scene.style.setProperty("--frame", String(lastFrame));
+        return;
+      }
+
+      gsap.fromTo(
+        scene,
+        { "--frame": 0 },
+        {
+          "--frame": lastFrame,
+          ease: "none",
+          scrollTrigger: {
+            trigger: scene,
+            ...characterScroll,
+            scrub: true,
+          },
+          onUpdate() {
+            const value = Number(gsap.getProperty(scene, "--frame"));
+            scene.style.setProperty("--frame", String(Math.round(value)));
+          },
+        }
+      );
     });
   });
 </script>

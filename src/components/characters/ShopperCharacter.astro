@@ -36,18 +36,18 @@
     bottom: 0;
     width: var(--width);
     height: var(--character-size);
-    background: url("../assets/character/cart-light.png") calc(var(--frame, 0) * -1 * var(--width))
-      0 / 800% 100% no-repeat;
+    background: url("../../assets/character/cart-light.png")
+      calc(var(--frame, 0) * -1 * var(--width)) 0 / 800% 100% no-repeat;
     image-rendering: pixelated;
   }
 
   :global([data-theme="dark"]) .shopper {
-    background-image: url("../assets/character/cart-dark.png");
+    background-image: url("../../assets/character/cart-dark.png");
   }
 </style>
 
 <script>
-  import { reducedMotion, trackScrollProgress } from "../lib/scroll-progress";
+  import { characterScroll, gsap } from "../../lib/gsap";
 
   /** Frames in one walk loop, and how many he steps through while crossing. */
   const LOOP = 4;
@@ -57,20 +57,45 @@
   const shopper = track?.querySelector<HTMLElement>("[data-shopper]");
 
   if (track && shopper) {
-    let last = 0;
-    let goingLeft = false;
+    const mm = gsap.matchMedia();
+    const room = () => Math.max(0, track.clientWidth - shopper.offsetWidth);
 
-    trackScrollProgress(track, (progress) => {
-      const current = reducedMotion() ? 0 : progress;
-      if (current !== last) goingLeft = current < last && !reducedMotion();
-      last = current;
+    mm.add({ reduceMotion: "(prefers-reduced-motion: reduce)" }, (context) => {
+      const reduceMotion = Boolean(context.conditions?.reduceMotion);
+      let last = 0;
+      let goingLeft = false;
 
-      const room = Math.max(0, track.clientWidth - shopper.offsetWidth);
-      const step = Math.round(current * STEPS);
-      // Walking left, the steps count down, so flip them to keep the stride going forwards.
-      const frame = goingLeft ? LOOP + ((STEPS - step) % LOOP) : step % LOOP;
-      shopper.style.transform = `translateX(${Math.round(current * room)}px)`;
-      shopper.style.setProperty("--frame", String(frame));
+      const applyProgress = (progress: number) => {
+        const current = reduceMotion ? 0 : progress;
+        if (current !== last) goingLeft = current < last;
+        last = current;
+
+        const step = Math.round(current * STEPS);
+        const frame = goingLeft ? LOOP + ((STEPS - step) % LOOP) : step % LOOP;
+        shopper.style.setProperty("--frame", String(frame));
+      };
+
+      if (reduceMotion) {
+        gsap.set(shopper, { x: 0 });
+        applyProgress(0);
+        return;
+      }
+
+      gsap.to(shopper, {
+        x: () => room(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: track,
+          ...characterScroll,
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+        onUpdate() {
+          const travel = room();
+          const x = gsap.getProperty(shopper, "x") as number;
+          applyProgress(travel > 0 ? x / travel : 0);
+        },
+      });
     });
   }
 </script>

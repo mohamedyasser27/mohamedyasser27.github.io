@@ -18,13 +18,13 @@
     height: var(--character-size);
     /* Stands on the heading's baseline and rises into the space above, adding no height. */
     margin-top: calc(-1 * var(--character-size));
-    background: url("../assets/character/wave-light.png") 0 0 / 400% 100% no-repeat;
+    background: url("../../assets/character/wave-light.png") 0 0 / 400% 100% no-repeat;
     image-rendering: pixelated;
     animation: wave 600ms steps(4) 8;
   }
 
   :global([data-theme="dark"]) .character {
-    background-image: url("../assets/character/wave-dark.png");
+    background-image: url("../../assets/character/wave-dark.png");
   }
 
   .character:hover {

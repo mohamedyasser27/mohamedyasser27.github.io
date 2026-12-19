@@ -3,9 +3,9 @@
   Copies the email address and pops up a pixel "COPIED" bubble above the button. Sits beside
   a mailto link. Hidden without JS. If the browser refuses to copy, it opens the mail app.
 */
-import { copiedBubble, copyIcon } from "../data/pixel-icons";
-import { site } from "../data/site";
-import { toPaths } from "../lib/pixel-art";
+import { copiedBubble, copyIcon } from "../../data/pixel-icons";
+import { site } from "../../data/site";
+import { toPaths } from "../../lib/pixel-art";
 ---
 
 <button type="button" class="copy" data-copy-email={site.email}>

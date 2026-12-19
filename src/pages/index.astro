@@ -1,11 +1,11 @@
 ---
 import Page from "../layouts/Page.astro";
-import Contact from "../components/Contact.astro";
-import ExperienceItem from "../components/ExperienceItem.astro";
-import Section from "../components/Section.astro";
-import StackGrid from "../components/StackGrid.astro";
-import WavingCharacter from "../components/WavingCharacter.astro";
-import WorkItem from "../components/WorkItem.astro";
+import WavingCharacter from "../components/characters/WavingCharacter.astro";
+import Contact from "../components/ui/Contact.astro";
+import Section from "../components/ui/Section.astro";
+import ExperienceItem from "./_components/ExperienceItem.astro";
+import StackGrid from "./_components/StackGrid.astro";
+import WorkItem from "./_components/WorkItem.astro";
 import { bio, experience } from "../data/site";
 import { homeJsonLd, pageMeta } from "../lib/seo";
 import { getPublishedWork } from "../lib/work";
