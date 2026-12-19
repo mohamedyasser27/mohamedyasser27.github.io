@@ -50,7 +50,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - `src/lib/scroll-progress.ts`: `trackScrollProgress(element, onChange)`, shared by the
   scroll-driven characters.
 - `src/components/`: `Sidebar`, `ThemeToggle`, `StackGrid`, `Section` (home section with
-  labelled heading), `PaperSign` (the paper and arrow beside the name on
+  labelled heading), `Contact` (closing prompt on home and case studies), `PaperSign` (the paper and arrow beside the name on
   home, SVG from the pixel maps in `src/data/paper-sign.ts`), `WavingCharacter` (sprite beside the About label),
   `WalkingCharacter` (sprite beside the section nav, driven by the script in `Sidebar`),
   `PointingCharacter` (sprite in the sub-page back link),
@@ -65,7 +65,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - `src/content.config.ts` + `src/content/work/*.md`: case studies. `notes:` holds editorial
   to-dos and is never rendered. HTML comments in Markdown **are** rendered into the page,
   and the build guard rejects `TODO` in output, so don't use them for notes.
-- `src/pages/`: `index.astro`, `work/[slug].astro` (case study + prev/next), `404.astro`, `robots.txt.ts`.
+- `src/pages/`: `index.astro`, `work/[slug].astro` (case study + prev/next/all work), `404.astro`, `robots.txt.ts`.
 - `src/integrations/build-guards.ts`: fails `astro build` when `SITE_URL` is missing or
   built HTML contains `TODO`, `[[FILL` or `localhost:<port>`.
 - `public/og/default.png`: default 1200×630 share image.

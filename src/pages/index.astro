@@ -1,5 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
+import Contact from "../components/Contact.astro";
 import ExperienceItem from "../components/ExperienceItem.astro";
 import Section from "../components/Section.astro";
 import StackGrid from "../components/StackGrid.astro";
@@ -47,4 +48,6 @@ const base = Astro.site ?? new URL(Astro.url.origin);
   <Section id="stack" label="Stack">
     <StackGrid />
   </Section>
+
+  <Contact />
 </Page>

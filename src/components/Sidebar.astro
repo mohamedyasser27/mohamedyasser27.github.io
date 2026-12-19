@@ -138,19 +138,16 @@ const { variant = "home" } = Astro.props;
     margin-top: var(--s-16);
   }
 
-  /* In-page section links only help while the sidebar stays in view. */
+  /* Below 1024px: a plain row of links under the tagline, without rules or the character. */
   .nav--sections {
-    display: none;
     position: relative;
+    margin-top: var(--s-8);
   }
 
-  /* Room for the walking character on the left, which only shows with JS. */
-  :global(.js) .nav--sections ul {
-    padding-left: var(--character-size-small);
-  }
-
-  .nav li + li {
-    margin-top: var(--s-2);
+  .nav--sections ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s-4);
   }
 
   .nav-link {
@@ -179,6 +176,21 @@ const { variant = "home" } = Astro.props;
     text-transform: uppercase;
     color: var(--text-muted);
     transition: color var(--duration) ease;
+  }
+
+  @media (max-width: 1023.98px) {
+    .nav--sections .rule,
+    :global(.js) .nav--sections :global(.walker) {
+      display: none;
+    }
+
+    .nav--sections .nav-text {
+      color: var(--text);
+    }
+
+    .nav--sections .nav-link:hover .nav-text {
+      color: var(--accent);
+    }
   }
 
   .nav-link:hover .rule,
@@ -232,7 +244,20 @@ const { variant = "home" } = Astro.props;
     }
 
     .nav--sections {
+      margin-top: var(--s-16);
+    }
+
+    .nav--sections ul {
       display: block;
+    }
+
+    /* Room for the walking character on the left, which only shows with JS. */
+    :global(.js) .nav--sections ul {
+      padding-left: var(--character-size-small);
+    }
+
+    .nav--sections li + li {
+      margin-top: var(--s-2);
     }
   }
 
@@ -241,7 +266,7 @@ const { variant = "home" } = Astro.props;
       padding: var(--s-12) 0;
     }
 
-    .nav {
+    .nav--sections {
       margin-top: var(--s-8);
     }
   }

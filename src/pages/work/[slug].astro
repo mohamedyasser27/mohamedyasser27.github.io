@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import Page from "../../layouts/Page.astro";
+import Contact from "../../components/Contact.astro";
 import TagList from "../../components/TagList.astro";
 import WorkMeta from "../../components/WorkMeta.astro";
 import { routes } from "../../lib/routes";
@@ -49,22 +50,25 @@ const base = Astro.site ?? new URL(Astro.url.origin);
     </div>
   </article>
 
-  {(previous || next) && (
-    <nav class="pager" aria-label="More case studies">
-      {previous && (
-        <a href={routes.work(previous.id)} class="pager-link" rel="prev">
-          <span class="label">← Previous</span>
-          <span class="pager-title">{previous.data.title}</span>
-        </a>
-      )}
-      {next && (
-        <a href={routes.work(next.id)} class="pager-link pager-next" rel="next">
-          <span class="label">Next →</span>
-          <span class="pager-title">{next.data.title}</span>
-        </a>
-      )}
-    </nav>
-  )}
+  <nav class="pager" aria-label="More case studies">
+    {previous && (
+      <a href={routes.work(previous.id)} class="pager-link" rel="prev">
+        <span class="label">← Previous</span>
+        <span class="pager-title">{previous.data.title}</span>
+      </a>
+    )}
+    {next && (
+      <a href={routes.work(next.id)} class="pager-link pager-next" rel="next">
+        <span class="label">Next →</span>
+        <span class="pager-title">{next.data.title}</span>
+      </a>
+    )}
+    <a href={routes.workIndex} class="inline-link pager-all">
+      All work
+    </a>
+  </nav>
+
+  <Contact />
 </Page>
 
 <style>
@@ -116,6 +120,13 @@ const base = Astro.site ?? new URL(Astro.url.origin);
     transition: color var(--duration) ease;
   }
 
+  .pager-all {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-block-size: var(--target-min);
+  }
+
   .pager-link:hover .pager-title {
     color: var(--accent);
   }
@@ -128,6 +139,10 @@ const base = Astro.site ?? new URL(Astro.url.origin);
     .pager-next {
       grid-column: 2;
       text-align: right;
+    }
+
+    .pager-all {
+      grid-column: 1 / -1;
     }
   }
 </style>

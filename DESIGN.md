@@ -12,13 +12,14 @@ breakpoint).
 Two columns above 1024px, 44/56 split, `1140px` max width. The left column is sticky and
 full height: name, role, tagline, section nav, socials, theme toggle. On short screens
 (under 800px tall) it tightens its spacing and scrolls internally rather than clipping.
-The right column scrolls: About, Experience, Selected work, Stack.
+The right column scrolls: About, Experience, Selected work, Stack, Contact.
 
 Below 1024px it collapses to one column and the sidebar scrolls away normally. The
-section nav is hidden there, since in-page links only help while they stay in view.
+section nav becomes a plain row of links under the tagline, without the rules or the
+walking character, so Selected work is one tap away.
 
 Case studies get their own page at `/work/<slug>/`, driven by markdown in
-`src/content/work/`, and end with previous/next links. The home page only lists them.
+`src/content/work/`, and end with previous/next links, a link to all work and the same Contact prompt as home. The home page only lists them.
 This matters because every work repo is private, so the site itself has to carry the
 evidence — there's nothing to link out to.
 

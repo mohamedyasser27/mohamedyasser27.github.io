@@ -1,0 +1,40 @@
+---
+/** Closing contact prompt, the last thing on home and on every case study. */
+import Section from "./Section.astro";
+import { site, socials } from "../data/site";
+
+const profiles = socials.filter((social) => social.href.startsWith("http"));
+---
+
+<Section id="contact" label="Contact">
+  <p>Have a role in mind, or a question about my work? Send me an email.</p>
+  <ul class="links">
+    <li>
+      <a href={`mailto:${site.email}`} class="inline-link link">
+        {site.email}
+      </a>
+    </li>
+    {profiles.map((profile) => (
+      <li>
+        <a href={profile.href} target="_blank" rel="noreferrer" class="inline-link link">
+          {profile.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-item) var(--s-6);
+    margin-top: var(--gap-block);
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-min);
+  }
+</style>
