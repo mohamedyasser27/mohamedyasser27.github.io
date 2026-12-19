@@ -11,13 +11,13 @@ const groups = stack.map((group) => ({
 }));
 ---
 
-<div class="stack" data-stack>
+<div class="rows" data-stack>
   {groups.map((group) => (
-    <section class="group" aria-labelledby={group.headingId}>
+    <section class="row group" aria-labelledby={group.headingId}>
       <h3 id={group.headingId} class="meta group-label">
         {group.label}
       </h3>
-      <ul class="grid">
+      <ul class="items">
         {group.items.map(({ name }) => (
           <TechItem name={name} class="chip" data-chip />
         ))}
@@ -27,26 +27,25 @@ const groups = stack.map((group) => ({
 </div>
 
 <style>
-  .stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-8);
+  /* Shorter than the Experience and work rows: each holds only a line or two of names. */
+  .group {
+    padding: var(--s-4) 0;
   }
 
   .group-label {
-    margin-bottom: var(--s-4);
+    font-weight: 400;
   }
 
-  .grid {
-    --tech-row-gap: var(--s-4);
+  .items {
+    --tech-row-gap: var(--s-3);
     --tech-column-gap: var(--s-4);
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--tech-row-gap) var(--tech-column-gap);
   }
 
   .chip {
-    --tech-gap: var(--s-3);
+    --tech-gap: var(--s-2);
   }
 
   /* Logo colour pulse, played by every chip together when the section enters the viewport. */

@@ -133,6 +133,9 @@ fade. These animations are deliberate exceptions:
 - **Each case study plays its own scene** once, large, when it comes into view, standing on the
   header's rule (250ms a frame; the Yanabea courier crosses the column in 5s). It holds the last
   frame; hovering a scene replays it.
+- **The character next to Stack flashes his coat**, lined with eight of the stack's logos: 23 frames,
+  once, when the label comes into view (250ms a frame). It holds the last frame; hovering replays it.
+  The logos are drawn into the sprite, so redraw it in `character-frames` if one leaves the stack.
 - **Key figures count up from zero** (1200ms) the first time they scroll into view, padded with
   zeros like an arcade score ("007"). Their width is reserved, so the text doesn't move.
 - **A campfire glares at the character** under Contact, as he warms his hands: 12 frames, looping
@@ -151,7 +154,7 @@ Everything is disabled under `prefers-reduced-motion: reduce`.
 - No cards or drop shadows. No gradients.
 - No border radius above 4px.
 - No second accent colour for interactive elements. `--number` is for key figures only.
-- No icon grids anywhere except the Stack section. Elsewhere logos sit inline in `TagList`.
+- No icon grids. Logos sit inline beside their names, in `TagList` and in the Stack rows.
 - No animation on page load other than the background sky, the paper beside the name and the
   waving and pointing characters, and the case study and 404 scenes, no scroll reveal of text, no parallax.
 - No third-party fonts, analytics, or embeds without deciding it's worth the request.
@@ -170,14 +173,18 @@ the page, and the build fails if a page contains `TODO`.
 
 ## Adding a stack item
 
+The Stack section is three label rows (Frontend, Backend, Tooling) on the same columns as
+Experience. Keep it to about 16 items, each backed by Experience or a case study. Anything
+smaller belongs in `otherTech`.
+
 Add an entry to `stack` in `src/data/site.ts` with a one-line `description` (required; plain
 words, no full stop) and the export name from `simple-icons` (for example `siRedis`). The name is type-checked, so a typo fails `bun run check`. Omit
-`icon` and it renders a bordered initial instead, which is what `gqlgen` and `Zustand` do
-since they have no Simple Icons entry.
+`icon` and it renders a bordered initial instead, which is what `gqlgen` does
+since it has no Simple Icons entry.
 
 If a brand's official colour is black, near-black, or too pale to read, set a `light` or
-`dark` override on that entry. That's why Bun, Radix, Temporal, Next.js, OpenTelemetry,
-Sentry, Odoo, React, Go, Vitest, and GSAP carry overrides.
+`dark` override on that entry. That's why React, React Native, Next.js,
+Go, Temporal, Vitest, Sentry and Bun carry overrides.
 
 Experience and case study `stack` names find their logo by name, ignoring a trailing
 version ("React 19" uses "React"). For a technology that isn't in the Stack section, add it

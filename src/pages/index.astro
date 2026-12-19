@@ -1,10 +1,11 @@
 ---
 import Page from "../layouts/Page.astro";
+import SceneCharacter from "../components/characters/SceneCharacter.astro";
 import WavingCharacter from "../components/characters/WavingCharacter.astro";
 import Contact from "../components/ui/Contact.astro";
 import Section from "../components/ui/Section.astro";
 import ExperienceItem from "./_components/ExperienceItem.astro";
-import StackGrid from "./_components/StackGrid.astro";
+import StackList from "./_components/StackList.astro";
 import WorkItem from "./_components/WorkItem.astro";
 import { bio, experience } from "../data/site";
 import { homeJsonLd, pageMeta } from "../lib/seo";
@@ -46,7 +47,8 @@ const base = Astro.site ?? new URL(Astro.url.origin);
   </Section>
 
   <Section id="stack" label="Stack">
-    <StackGrid />
+    <SceneCharacter slot="beside-label" sheet="coat-dealer" besideLabel />
+    <StackList />
   </Section>
 
   <Contact />

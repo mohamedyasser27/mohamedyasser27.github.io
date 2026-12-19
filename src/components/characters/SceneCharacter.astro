@@ -5,12 +5,20 @@
   `<sheet>-dark.png`). Scroll position picks the frame: the first as the scene comes into
   view, the last once it is well up the screen, and backwards when scrolling up. With `play`
   (case studies) it is larger and plays once by itself when it comes into view; hovering
-  replays it. Without JS, or with reduced motion, it shows the last frame. Decorative.
+  replays it. `besideLabel` does the same at the normal size, standing on a section label's
+  baseline (Stack). Without JS, or with reduced motion, it shows the last frame. Decorative.
 */
 import type { ImageMetadata } from "astro";
 
 export type SceneSheet =
-  "flash-pay" | "folder" | "laptop-fix" | "laser" | "pipeline" | "tower" | "workbench";
+  | "coat-dealer"
+  | "flash-pay"
+  | "folder"
+  | "laptop-fix"
+  | "laser"
+  | "pipeline"
+  | "tower"
+  | "workbench";
 
 interface SheetSize {
   frames: number;
@@ -25,11 +33,15 @@ interface Props {
   sheet: SceneSheet;
   /** Large, and plays once by itself instead of following the scroll. */
   play?: boolean;
+  /** Plays like `play`, sized for the `beside-label` slot of Section. */
+  besideLabel?: boolean;
 }
 
-const { sheet, play = false } = Astro.props;
+const { sheet, play = false, besideLabel = false } = Astro.props;
+const playsItself = play || besideLabel;
 
 const customSheets: Partial<Record<SceneSheet, SheetSize>> = {
+  "coat-dealer": { frames: 23, width: 32, height: 24 },
   "laptop-fix": { frames: 22, width: 56, height: 46, small: true },
 };
 const { frames, width, height, small } = customSheets[sheet] ?? {
@@ -50,7 +62,7 @@ const sheetUrl = (theme: "light" | "dark") => {
 ---
 
 <span
-  class:list={["scene", { small: small && !play, play }]}
+  class:list={["scene", { small: small && !playsItself, play, "beside-label": besideLabel }]}
   style={{
     "--sheet-light": sheetUrl("light"),
     "--sheet-dark": sheetUrl("dark"),
@@ -58,8 +70,8 @@ const sheetUrl = (theme: "light" | "dark") => {
     "--columns": width,
     "--rows": height,
   }}
-  data-scene={play ? undefined : sheet}
-  data-scene-play={play ? sheet : undefined}
+  data-scene={playsItself ? undefined : sheet}
+  data-scene-play={playsItself ? sheet : undefined}
   data-frames={frames}
   aria-hidden="true"
 ></span>
@@ -94,6 +106,12 @@ const sheetUrl = (theme: "light" | "dark") => {
 
   .play {
     --pixel: calc(var(--character-size-large) / 20);
+  }
+
+  /* Rises into the space above the label, adding no height. */
+  .beside-label {
+    --pixel: calc(var(--character-size) / 20);
+    margin-top: calc(-1 * var(--rows) * var(--pixel));
   }
 </style>
 
