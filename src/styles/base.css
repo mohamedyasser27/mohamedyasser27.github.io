@@ -18,7 +18,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: var(--leading-body);
   font-synthesis-weight: none;
@@ -42,6 +42,13 @@ ul,
 ol,
 figure {
   margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
 }
 
 ul,

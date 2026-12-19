@@ -18,7 +18,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 - Astro 7, fully static, **no UI framework** and no islands. Small behaviours (active nav,
   theme toggle, stack pulse) are plain `<script>` blocks in their component.
-- Plain CSS. `src/styles/global.css` imports the fonts and three files: `tokens.css`
+- Plain CSS. `src/styles/global.css` imports three files: `tokens.css`
   (every design token, plus the breakpoint list), `base.css` (reset, focus, skip link,
   reduced motion) and `primitives.css` (`.label`, `.meta`, `.muted`, `.sr-only`,
   `.inline-link`, `.dash-list`, `.rows`/`.row*` (incl. `.row-aside`), `.prose` incl. Markdown output).
@@ -28,8 +28,8 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   controls are hidden until `.js` is present.
 - Integrations: `@astrojs/sitemap` and the local `src/integrations/build-guards.ts`.
 - Fonts: Astro Fonts API (`fonts` in `astro.config.mjs`, local provider reading the
-  latin woff2 from the `@fontsource-variable/*` packages) defines `--font-sans` and
-  `--font-mono`; `<Font>` in `Layout.astro` emits them and preloads Inter.
+  latin woff2 from the `@fontsource-variable/*` packages) defines `--font-heading`,
+  `--font-body` and `--font-mono`; `<Font>` in `Layout.astro` emits them and preloads the first two.
 - Prefetch is opt-in (`data-astro-prefetch`, hover strategy); the work list uses it.
 
 ## Where things live

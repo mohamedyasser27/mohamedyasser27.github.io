@@ -1,6 +1,7 @@
 /* Shared classes used across pages and components. */
 
 .label {
+  font-family: var(--font-heading);
   font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: var(--tracking-label);
@@ -12,7 +13,6 @@
 .page-title {
   font-size: var(--text-h1);
   font-weight: 700;
-  letter-spacing: var(--tracking-title);
   line-height: var(--leading-tight);
 }
 

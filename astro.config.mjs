@@ -19,12 +19,13 @@ const LATIN =
  * Latin only: the site is English, and one file per family keeps the preload to
  * exactly what every page needs.
  * @param {string} pkg
+ * @param {string} weight The weight range the font covers.
  * @returns {[{ src: [string]; weight: string; style: "normal"; unicodeRange: [string] }]}
  */
-const variableFont = (pkg) => [
+const variableFont = (pkg, weight) => [
   {
     src: [`@fontsource-variable/${pkg}/files/${pkg}-latin-wght-normal.woff2`],
-    weight: "100 900",
+    weight,
     style: "normal",
     unicodeRange: [LATIN],
   },
@@ -40,17 +41,24 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: "Inter",
-      cssVariable: "--font-sans",
+      name: "Pixelify Sans",
+      cssVariable: "--font-heading",
       fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
-      options: { variants: variableFont("inter") },
+      options: { variants: variableFont("pixelify-sans", "400 700") },
+    },
+    {
+      provider: fontProviders.local(),
+      name: "Nunito",
+      cssVariable: "--font-body",
+      fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
+      options: { variants: variableFont("nunito", "200 1000") },
     },
     {
       provider: fontProviders.local(),
       name: "JetBrains Mono",
       cssVariable: "--font-mono",
       fallbacks: ["ui-monospace", "SFMono-Regular", "monospace"],
-      options: { variants: variableFont("jetbrains-mono") },
+      options: { variants: variableFont("jetbrains-mono", "100 800") },
     },
   ],
   integrations: [

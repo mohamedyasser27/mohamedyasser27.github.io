@@ -27,14 +27,16 @@ max-height for the sticky sidebar. They're listed at the top of `tokens.css`.
 
 ## Type
 
-One typeface for everything: **Inter**. **JetBrains Mono** is used only for metadata —
-dates, counts, stack names. Both are self-hosted (latin subset) through Astro's Fonts API
-from the Fontsource packages, with metric-matched fallbacks, so there's no third-party
-request and minimal layout shift. Inter is preloaded.
+**Pixelify Sans** for headings and labels, to match the pixel art, and **Nunito** for text.
+**JetBrains Mono** is used only for metadata: dates, counts, stack names. Use
+`--font-heading`, `--font-body` (inherited, so rarely needed) and `--font-mono`. All are
+self-hosted (latin subset) through Astro's Fonts API from the Fontsource packages, with
+metric-matched fallbacks, so there's no third-party request and minimal layout shift.
+Pixelify Sans and Nunito are preloaded.
 
-Six sizes exist and that's all: display, h1, title, body, meta, label. Body text is
-capped at `68ch`. Tracking has three tokens: display, title (page `<h1>`) and label
-(uppercase labels).
+Eight sizes exist and that's all. Headings: display, h1, title, label. Text: lead (the
+tagline), body, small, meta. Body text is capped at `68ch`. Only uppercase labels are
+tracked (`--tracking-label`).
 
 ## Text spacing
 
@@ -95,9 +97,6 @@ fade. Eight animations are deliberate exceptions:
   stands still, facing the visitor.
 - **The character beside "Back to all work" points at the link** on sub pages, with a
   "BACK" bubble above: 800ms a cycle for just under 5s on load, then it rests. Hovering or focusing the link starts it again.
-- **The Yanabea courier carries a carton** across the meta column, under the Yanabea row's
-  number in Selected work. Scroll position sets how far along it is, left to right on the way down and back on
-  the way up. It keeps walking in place when scrolling stops.
 - **The Yanabea courier carries a carton** across the meta column, under the Yanabea row's
   number in Selected work. Scroll position sets how far along it is, left to right on the way down and back on
   the way up. It keeps walking in place when scrolling stops.

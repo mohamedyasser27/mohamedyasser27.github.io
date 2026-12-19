@@ -27,6 +27,11 @@ const { variant = "home", ...head } = Astro.props;
     padding: 0 var(--s-6);
   }
 
+  /* The arrow beside the name flies in from past the screen edge on phones. */
+  .shell {
+    overflow-x: clip;
+  }
+
   .main {
     padding-bottom: var(--s-24);
   }
