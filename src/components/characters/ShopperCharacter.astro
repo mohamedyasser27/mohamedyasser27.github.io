@@ -47,32 +47,36 @@
 </style>
 
 <script>
-  import { characterScroll, gsap } from "../../lib/gsap";
+  import {
+    bindCharacterScroll,
+    CHARACTER_CROSS_STEPS,
+    characterMatchMedia,
+    gsap,
+  } from "../../lib/gsap";
 
-  /** Frames in one walk loop, and how many he steps through while crossing. */
+  /** Frames in one walk loop. */
   const LOOP = 4;
-  const STEPS = 16;
 
   const track = document.querySelector<HTMLElement>("[data-shopper-track]");
   const shopper = track?.querySelector<HTMLElement>("[data-shopper]");
 
   if (track && shopper) {
-    const mm = gsap.matchMedia();
     const room = () => Math.max(0, track.clientWidth - shopper.offsetWidth);
+    let last = 0;
+    let goingLeft = false;
 
-    mm.add({ reduceMotion: "(prefers-reduced-motion: reduce)" }, (context) => {
-      const reduceMotion = Boolean(context.conditions?.reduceMotion);
-      let last = 0;
-      let goingLeft = false;
+    let stopScroll: (() => void) | undefined;
 
+    characterMatchMedia(({ reduceMotion }) => {
       const applyProgress = (progress: number) => {
         const current = reduceMotion ? 0 : progress;
         if (current !== last) goingLeft = current < last;
         last = current;
 
-        const step = Math.round(current * STEPS);
-        const frame = goingLeft ? LOOP + ((STEPS - step) % LOOP) : step % LOOP;
+        const step = Math.round(current * CHARACTER_CROSS_STEPS);
+        const frame = goingLeft ? LOOP + ((CHARACTER_CROSS_STEPS - step) % LOOP) : step % LOOP;
         shopper.style.setProperty("--frame", String(frame));
+        if (!reduceMotion) gsap.set(shopper, { x: Math.round(current * room()) });
       };
 
       if (reduceMotion) {
@@ -81,21 +85,8 @@
         return;
       }
 
-      gsap.to(shopper, {
-        x: () => room(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: track,
-          ...characterScroll,
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-        onUpdate() {
-          const travel = room();
-          const x = gsap.getProperty(shopper, "x") as number;
-          applyProgress(travel > 0 ? x / travel : 0);
-        },
-      });
+      stopScroll = bindCharacterScroll(track, applyProgress);
+      return () => stopScroll?.();
     });
   }
 </script>

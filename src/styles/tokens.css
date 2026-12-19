@@ -59,6 +59,12 @@
   /* The pixel-art character: multiples of its 20px canvas, so pixels stay square. */
   --character-size: 60px;
   --character-size-small: 40px;
+  /* Shared step timing for pixel sprites (walk, wave, carry, point) and the nav walker. */
+  --character-step: 500ms;
+  --character-settle: 150ms;
+  --character-move: 500ms;
+  /* On load, wave/point for just under 5s (9 cycles × 500ms). */
+  --character-intro-cycles: 9;
   --rule-dash: 12px;
   --rule-nav: 28px;
   --rule-nav-active: 52px;

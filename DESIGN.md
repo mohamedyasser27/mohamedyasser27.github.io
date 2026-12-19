@@ -95,14 +95,17 @@ fade. These animations are deliberate exceptions:
 - **The Stack section logos pulse** from muted to brand colour, all together, when the
   section scrolls into view (1200ms, no stagger). Hovering mid-pulse cancels the animation
   and holds the brand colour. The names stay muted.
-- **The character next to About waves**: four pixel-art frames, 600ms a wave, for just under
-  5s on load, then it rests. Hovering makes it wave again. Its outfit follows the theme.
+- **The character next to About waves**: four pixel-art frames, `--character-step` (500ms) a wave,
+  `--character-intro-cycles` times on load, then it rests. Hovering makes it wave again. Its outfit
+  follows the theme.
 - **The character to the left of the section nav walks**: it steps in place while the page scrolls
-  (500ms a cycle), and walks to the next link (400ms) when a new section becomes current.
+  (`--character-step` a cycle), and walks to the next link (`--character-move`) when a new section
+  becomes current.
   Scrolling up shows it from behind. When scrolling stops, it
   stands still, facing the visitor.
 - **The character beside "Back to all work" points at the link** on sub pages, with a
-  "BACK" bubble above: 800ms a cycle for just under 5s on load, then it rests. Hovering or focusing the link starts it again.
+  "BACK" bubble above: `--character-step` a cycle, `--character-intro-cycles` times on load, then it
+  rests. Hovering or focusing the link starts it again.
 - **The Yanabea courier carries a carton** across the meta column, under the Yanabea row's
   number in Selected work. Scroll position sets how far along it is, left to right on the way down and back on
   the way up. It stands still when scrolling stops.

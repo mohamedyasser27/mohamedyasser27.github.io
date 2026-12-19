@@ -69,8 +69,8 @@ const sheetUrl = (theme: "light" | "dark") => {
     flex: none;
     width: var(--width);
     height: calc(var(--rows) * var(--pixel));
-    background: var(--sheet-light) calc(var(--frame, var(--frames) - 1) * -1 * var(--width)) 0 /
-      calc(var(--frames) * 100%) 100% no-repeat;
+    background: var(--sheet-light) calc(var(--frame, calc(var(--frames) - 1)) * -1 * var(--width))
+      0 / calc(var(--frames) * 100%) 100% no-repeat;
     image-rendering: pixelated;
   }
 
@@ -90,38 +90,26 @@ const sheetUrl = (theme: "light" | "dark") => {
 </style>
 
 <script>
-  import { characterScroll, gsap } from "../../lib/gsap";
+  import { bindCharacterScroll, characterMatchMedia } from "../../lib/gsap";
 
-  const mm = gsap.matchMedia();
-
-  mm.add({ reduceMotion: "(prefers-reduced-motion: reduce)" }, (context) => {
-    const reduceMotion = Boolean(context.conditions?.reduceMotion);
+  characterMatchMedia(({ reduceMotion }) => {
+    const stop: (() => void)[] = [];
 
     document.querySelectorAll<HTMLElement>("[data-scene]").forEach((scene) => {
       const lastFrame = Number(scene.dataset.frames) - 1;
+      const paint = (progress: number) => {
+        const frame = reduceMotion ? lastFrame : Math.round(progress * lastFrame);
+        scene.style.setProperty("--frame", String(frame));
+      };
 
       if (reduceMotion) {
-        scene.style.setProperty("--frame", String(lastFrame));
+        paint(1);
         return;
       }
 
-      gsap.fromTo(
-        scene,
-        { "--frame": 0 },
-        {
-          "--frame": lastFrame,
-          ease: "none",
-          scrollTrigger: {
-            trigger: scene,
-            ...characterScroll,
-            scrub: true,
-          },
-          onUpdate() {
-            const value = Number(gsap.getProperty(scene, "--frame"));
-            scene.style.setProperty("--frame", String(Math.round(value)));
-          },
-        }
-      );
+      stop.push(bindCharacterScroll(scene, paint));
     });
+
+    return () => stop.forEach((off) => off());
   });
 </script>

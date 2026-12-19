@@ -23,7 +23,7 @@
     margin-block: calc(var(--character-size) / -2);
     background: url("../../assets/character/point-back-light.png") 0 0 / 400% 100% no-repeat;
     image-rendering: pixelated;
-    animation: point 800ms steps(4) 6;
+    animation: point var(--character-step) steps(4) var(--character-intro-cycles);
   }
 
   .pointer::before {

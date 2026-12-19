@@ -33,7 +33,7 @@
   }
 
   .walker[data-walking] {
-    animation: walk 500ms steps(4) infinite;
+    animation: walk var(--character-step) steps(4) infinite;
   }
 
   /* Going up, it is seen from behind. With reduced motion it keeps facing the visitor. */
@@ -61,12 +61,9 @@
 </style>
 
 <script>
-  import { gsap } from "../../lib/gsap";
+  import { CHARACTER_MOVE_MS, CHARACTER_SETTLE_MS, gsap } from "../../lib/gsap";
 
-  /** How long the character takes to reach another link. */
-  const MOVE_MS = 0.4;
-  /** How long it keeps stepping after the last scroll event. */
-  const SETTLE_MS = 150;
+  const MOVE_S = CHARACTER_MOVE_MS / 1000;
 
   const walker = document.querySelector<HTMLElement>("[data-nav-walker]");
   const items = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")].flatMap(
@@ -105,7 +102,7 @@
     const y = offsetTop + (offsetHeight - walker.offsetHeight) / 2;
     gsap.to(walker, {
       y: Math.round(y),
-      duration: animate ? MOVE_MS : 0,
+      duration: animate ? MOVE_S : 0,
       ease: "linear",
       overwrite: true,
     });
@@ -135,7 +132,7 @@
       const direction = y > lastY ? "down" : "up";
       lastY = y;
       const changed = updateCurrent();
-      walk(direction, changed ? MOVE_MS * 1000 : SETTLE_MS);
+      walk(direction, changed ? CHARACTER_MOVE_MS : CHARACTER_SETTLE_MS);
       if (changed) placeWalker(true);
     };
 

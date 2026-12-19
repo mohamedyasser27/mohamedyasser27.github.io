@@ -48,8 +48,9 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   `getAdjacentWork(list, id)`. Use these instead of calling `getCollection("work")`.
 - `src/lib/tech.ts`: `getTech(name)`, the description, logo and brand colours for a
   technology.
-- `src/lib/gsap.ts`: registers ScrollTrigger, exports `gsap`, `ScrollTrigger`, and
-  `characterScroll` (`start` / `end` for row characters and scenes).
+- `src/lib/gsap.ts`: registers ScrollTrigger; `bindCharacterScroll` (shared viewport progress for
+  row characters and scenes), `characterMatchMedia`, and step/move constants kept in sync with
+  `--character-step` / `--character-move` in `tokens.css`.
 - `src/lib/pixel-art.ts`: `toPaths(rows)`, turns a pixel map into SVG paths. Maps live in
   `src/data/paper-sign.ts` and `src/data/pixel-icons.ts` (copy icon, "COPIED" bubble, sun to moon).
 - `src/components/characters/`: pixel sprites — `WavingCharacter` (About label),

@@ -20,7 +20,7 @@
     margin-top: calc(-1 * var(--character-size));
     background: url("../../assets/character/wave-light.png") 0 0 / 400% 100% no-repeat;
     image-rendering: pixelated;
-    animation: wave 600ms steps(4) 8;
+    animation: wave var(--character-step) steps(4) var(--character-intro-cycles);
   }
 
   :global([data-theme="dark"]) .character {
