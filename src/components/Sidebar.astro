@@ -19,7 +19,7 @@ interface Props {
 const { variant = "home" } = Astro.props;
 ---
 
-<header class="sidebar">
+<header class:list={["sidebar", `sidebar--${variant}`]}>
   <div class="top">
     {variant === "home" ? (
       <div class="name-row">
@@ -281,6 +281,44 @@ const { variant = "home" } = Astro.props;
   /* Keeps the character's speech bubble clear of the tagline, on short screens too. */
   .nav--back {
     margin-top: var(--s-24);
+  }
+
+  /*
+    Sub pages below 1024px: just the name, back link and theme toggle, so the page's own
+    title comes first. Role, tagline and socials are on home; case studies end with Contact.
+  */
+  @media (max-width: 1023.98px) {
+    .sidebar--sub {
+      flex-direction: row;
+      gap: var(--s-4);
+      padding: var(--s-6) 0 0;
+    }
+
+    .sidebar--sub .name {
+      font-size: var(--text-title);
+    }
+
+    .sidebar--sub .name a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--target-min);
+    }
+
+    .sidebar--sub .role,
+    .sidebar--sub .tagline,
+    .sidebar--sub .socials {
+      display: none;
+    }
+
+    .sidebar--sub .nav--back {
+      --character-size: var(--character-size-small);
+      margin-top: 0;
+    }
+
+    /* The "BACK" bubble has no room above the link here. */
+    .sidebar--sub .nav--back :global(.pointer)::before {
+      display: none;
+    }
   }
 </style>
 

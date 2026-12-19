@@ -17,6 +17,8 @@ The right column scrolls: About, Experience, Selected work, Stack, Contact.
 Below 1024px it collapses to one column and the sidebar scrolls away normally. The
 section nav becomes a plain row of links under the tagline, without the rules or the
 walking character, so Selected work is one tap away.
+Sub pages shrink the header to the name, back link and theme toggle there, so the page's
+own title shows near the top; the pointing character is smaller and loses its bubble.
 
 Case studies get their own page at `/work/<slug>/`, driven by markdown in
 `src/content/work/`, and end with previous/next links, a link to all work and the same Contact prompt as home. The home page only lists them.
