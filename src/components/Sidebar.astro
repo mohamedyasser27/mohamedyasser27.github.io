@@ -103,7 +103,14 @@ const { variant = "home" } = Astro.props;
   }
 
   .name-row :global(.sign) {
-    margin: 0 0 calc(-1 * var(--s-3)) calc(-1 * var(--s-4));
+    /* Pulled in so the paper overlaps the end of the name's first line. */
+    margin: 0 0 var(--s-2) calc(-1 * var(--s-12));
+  }
+
+  @media (min-width: 640px) {
+    .name-row :global(.sign) {
+      margin: 0 0 0 calc(-1 * var(--s-16));
+    }
   }
 
   .name a {
