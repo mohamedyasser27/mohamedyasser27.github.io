@@ -68,19 +68,14 @@ calls, building it, and still being the person maintaining it a year later.
 
 ### Longer (About page)
 
-I'm Mohamed, a full-stack engineer at Flash in Egypt, where I've spent two years building
-the company's web applications.
+I'm a full-stack engineer at Flash in Egypt. I started five of the company's web
+applications from empty repositories, and I still maintain them.
 
-Most of my work is ownership rather than ticket completion. Five of our applications
-began as empty repositories that I set up, chose the architecture for, and still
-maintain, and I'm the largest contributor to a sixth that started two years before I
-joined. The work runs the full depth of each one: the React and TypeScript people
-actually use, the GraphQL layer in the middle, and the Go and Postgres underneath.
+I work through the whole stack: React and TypeScript on the surface, GraphQL in the
+middle, Go and Postgres underneath.
 
-I'm drawn to the start of things — picking the stack, setting the conventions, writing
-the first architecture doc. What I've learned is that the interesting part comes after.
-Living with a project for two years is what tells you which of your early decisions were
-real and which were just taste.
+I'm drawn to the start of things, but living with a project for two years is what tells
+you which early decisions were real and which were just taste.
 
 [[FILL: one sentence on what you want next — the kind of team or problem you're after.
 Recruiters read this line hardest.]]
